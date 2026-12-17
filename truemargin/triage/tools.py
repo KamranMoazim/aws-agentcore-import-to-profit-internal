@@ -16,6 +16,7 @@ from dataclasses import dataclass
 SEPARATOR = "___"
 READ_TARGET = "triage-read"
 PROPOSE_TARGET = "triage-propose"
+RESOLVE_TARGET = "triage-resolve"        # day 23: only inside the decision rights, checked twice
 
 
 @dataclass(frozen=True)
@@ -28,7 +29,7 @@ class Tool:
 
     @property
     def writes(self) -> bool:
-        return self.target == PROPOSE_TARGET
+        return self.target != READ_TARGET
 
 
 _ID = {"type": "integer", "description": "The exception's id in the inbox"}
@@ -68,6 +69,21 @@ TOOLS: tuple[Tool, ...] = (
           "evidence": {"type": "array", "items": {"type": "string"},
                        "description": "Refs from the read tools, like document:5 or po_line:PO-1042/2"}},
          ("exception_id", "resolution", "reasoning", "evidence"), PROPOSE_TARGET),
+    Tool("resolve_within_tolerance",
+         "Day 23. Accept a small variance without a person, only where the decision rights allow it: "
+         "quantity under 2% and under 200.00 USD, unit price under 1% and under 50.00 USD a line, freight "
+         "under 5% and under 300.00 USD. Give the variance in basis points and its USD amount exactly as the "
+         "read tools returned them. The Gateway's policy and the tool both check; anything else is refused "
+         "and you should propose instead.",
+         {"exception_id": _ID,
+          "exception_type": {"type": "string", "description": "The type get_exception returned, like match.price"},
+          "variance_bp": {"type": "integer", "description": "The variance in basis points (182 is 1.82%)"},
+          "amount_usd_minor": {"type": "integer", "description": "The variance in US cents"},
+          "reasoning": {"type": "string", "description": "Why this is inside the limits, for the owner"},
+          "evidence": {"type": "array", "items": {"type": "string"},
+                       "description": "Refs from the read tools, like variance:3"}},
+         ("exception_id", "exception_type", "variance_bp", "amount_usd_minor", "reasoning", "evidence"),
+         RESOLVE_TARGET),
 )
 BY_NAME = {t.name: t for t in TOOLS}
 READ_TOOLS = tuple(t.name for t in TOOLS if not t.writes)

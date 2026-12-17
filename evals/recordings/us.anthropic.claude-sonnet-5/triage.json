@@ -1,10 +1,10 @@
 {
   "agent": "triage",
   "model_id": "us.anthropic.claude-sonnet-5",
-  "prompt_fingerprint": "sha256:b9f34db1878ef7e5",
+  "prompt_fingerprint": "sha256:98a7a5fca2db5865",
   "recorded_on": "2026-12-17",
   "captured": "synthetic",
-  "_note": "Synthetic recordings, written by hand from the agent contracts and the running example to stand in for outputs of the pinned model. Not captured from a live model: scripts/live_evals.py replaces them once the day 5 and 25 agents are deployed and day 22's triage agent is deployed and recorded.",
+  "_note": "Synthetic recordings, written by hand from the agent contracts and the running example to stand in for outputs of the pinned model. Not captured from a live model: scripts/live_evals.py replaces them once the day 5 and 25 agents are deployed and day 22's triage agent is deployed and recorded. Re-stamped on day 23, when the prompt gained resolve_within_tolerance; the outputs are unchanged.",
   "outputs": {
     "TR-01": {
       "tool_calls": [

@@ -927,6 +927,52 @@ def day22(bare: bool = False) -> Path:
     return d.write()
 
 
+def day23(bare: bool = False) -> Path:
+    d = Diagram("day23-decision-rights-in-cedar", 1500, 900, bare=bare)
+    d.title("TrueMargin day 23: which decisions the system makes without asking",
+            "Cedar on the Gateway judges the call; the tool re-reads the numbers, counts, and caps the day")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 100, 1270, 630, "cloud")
+    d.client("clerk", "AP clerk<br>(Cognito token)", 60, 330)
+
+    d.icon("runtime", "AgentCore Runtime<br>triage agent<br>(day 22)", "bedrock_agentcore", 330, 330)
+    d.icon("gw", "AgentCore Gateway<br>MCP, Cognito JWT<br>three Lambda targets", "bedrock_agentcore", 620, 330)
+    d.icon("policy", "AgentCore Policy engine<br>8 Cedar policies, default deny<br>LOG_ONLY, then ENFORCE",
+           "bedrock_agentcore", 620, 130, side="left")
+    d.icon("read", "triage-read Lambda<br>5 read tools", "lambda", 930, 150)
+    d.icon("prop", "triage-propose Lambda<br>a person decides", "lambda", 930, 330)
+    d.icon("res", "triage-resolve Lambda<br>re-reads the numbers,<br>90 day count, daily cap", "lambda", 930, 510)
+    d.icon("aurora", "Aurora PostgreSQL<br>variance, exception,<br>decision_record", "aurora", 1250, 330)
+
+    d.edge("clerk", "runtime", "Triage", "1", badge_at=-0.7)
+    d.edge("runtime", "gw", "tool call", "2")
+    d.edge("gw", "policy", "is this call<br>allowed?", "3", badge_at=-0.6)
+    d.edge("gw", "read", "", "4", exit_=(1, 0.25), entry=(0, 0.5), points=[(800, 180)])
+    d.edge("gw", "prop", "", "5")
+    d.edge("gw", "res", "inside the<br>limits only", "6", exit_=(1, 0.75), entry=(0, 0.5), points=[(800, 540)],
+           badge_at=-0.3)
+    d.edge("read", "aurora", "", "", exit_=(1, 0.5), entry=(0.5, 0), points=[(1280, 180)])
+    d.edge("prop", "aurora", "proposal", "")
+    d.edge("res", "aurora", "lock, recount,<br>auto_resolution record", "7", exit_=(1, 0.5), entry=(0.5, 1),
+           points=[(1280, 540)], badge_at=-0.8)
+
+    d.note("<b>Cedar judges the call.</b> Freight under 5% and $300: permit.<br>"
+           "Duty, bank, fraud: forbid. Any tool outside the three<br>"
+           "triage targets: forbid, even if someone permits it.",
+           30, 750, 470, 80)
+    d.note("<b>The tool judges the facts.</b> It re-reads the variance,<br>"
+           "refuses numbers that don't match, counts the supplier's<br>"
+           "last 90 days and keeps the fleet under $1,000 a day.",
+           520, 750, 450, 80)
+    d.note("<b>The running example.</b> Lamps, 5% and $110: a person.<br>"
+           "Bluewater BWF-88213, 7.3% and $232: a person.<br>"
+           "A $95.40 freight difference at 3%: settled, recorded.",
+           990, 750, 470, 80)
+    d.note("<b>Steps</b>: 1 the clerk asks for triage 2 the agent calls a tool 3 the Gateway asks the policy engine "
+           "4 read 5 propose 6 settle, only inside the limits 7 under a lock: re-read, count, cap, record, resolve",
+           30, 840, 1430, 40)
+    return d.write()
+
+
 def day27(bare: bool = False) -> Path:
     d = Diagram("day27-release-gates-from-cases-people-wrote", 1500, 920, bare=bare)
     d.title("TrueMargin day 27: release gates built from cases people wrote",
@@ -1129,7 +1175,7 @@ def day15(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 23: day23, 26: day26, 27: day27}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

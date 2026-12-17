@@ -5,6 +5,7 @@
      ├──propose (agent, day 22)──> proposed ──send_for_approval──> awaiting_approval
      │                                 └──withdraw──> open             │
      ├──resolve──> resolved <─────────────────approve (day 24)─────────┘
+     ├──auto_resolve (system:decision-rights only, day 23)──> resolved
      ├──dismiss──> dismissed                         reject ──> open
      └──reassign / comment (any open state)
     resolved | dismissed ──reopen (controller)──> open
@@ -12,6 +13,7 @@
 Rules that hold for every type:
   * only the owner role or the controller acts on an exception; anyone signed in may comment
   * agents may only propose; they never resolve, dismiss, approve or reassign
+  * only system:decision-rights settles without a person, and only as accepted_variance (day 23)
   * a resolution must be one the type allows, with the fields that resolution needs
   * only the controller reassigns and reopens
   * while an exception is `waiting` (on a supplier, a forwarder, a broker) its SLA clock stops
@@ -42,19 +44,24 @@ FROM = {
     "approve": ("awaiting_approval",),
     "reject": ("awaiting_approval",),
     "resolve": ("open", "proposed"),
+    "auto_resolve": ("open", "proposed"),
     "dismiss": ("open", "proposed"),
     "reassign": OPEN_STATUSES,
     "reopen": CLOSED,
 }
 TO = {"wait": "waiting", "resume": "open", "propose": "proposed", "withdraw": "open",
       "send_for_approval": "awaiting_approval", "approve": "resolved", "reject": "open",
-      "resolve": "resolved", "dismiss": "dismissed", "reopen": "open"}
+      "resolve": "resolved", "auto_resolve": "resolved", "dismiss": "dismissed", "reopen": "open"}
 
 AGENT_ACTIONS = ("propose", "comment")
 # The approval workflow (day 24) records approvals and rejections for the person who made them,
 # after checking that person's limits; nobody approves through the plain inbox API.
 SYSTEM_ACTIONS = ("send_for_approval", "withdraw", "approve", "reject")
 CONTROLLER_ONLY = ("reassign", "reopen")
+# Day 23: only the decision-rights check settles an exception without a person, and only as an
+# accepted variance inside the limits (truemargin/triage/decision_rights.py checks those first).
+AUTO_ACTIONS = ("auto_resolve",)
+DECISION_RIGHTS = "system:decision-rights"
 
 
 class Refused(Exception):
@@ -96,6 +103,17 @@ def check(row: dict, ev: Event, actor: Actor) -> None:
         raise Refused(f"unknown action {ev.action!r}")
     if status not in FROM[ev.action]:
         raise Refused(f"cannot {ev.action} an exception that is {status}", "state")
+    if ev.action in AUTO_ACTIONS or actor.id == DECISION_RIGHTS:
+        if actor.kind != "system" or actor.id != DECISION_RIGHTS or ev.action not in AUTO_ACTIONS:
+            raise Refused("only the decision-rights check settles an exception without a person", "forbidden")
+        if ev.resolution != "accepted_variance" or ev.resolution not in taxonomy.get(row["type"]).resolutions:
+            raise Refused("the system settles only as accepted_variance, on a type that allows it")
+        missing = taxonomy.missing_fields(ev.resolution, ev.details)
+        if missing:
+            raise Refused(f"{ev.resolution} needs {', '.join(missing)}")
+        if not ev.note:
+            raise Refused("auto_resolve needs a note saying which limit it is inside")
+        return
     if actor.kind == "agent":
         if ev.action not in AGENT_ACTIONS:
             raise Refused(f"agents may only propose; {ev.action} needs a person", "forbidden")
@@ -149,7 +167,7 @@ def apply(row: dict, ev: Event, actor: Actor, now: datetime) -> dict:
         out["due_at"] = aging.add_business_seconds(due_of(row), paused)
         out["waiting_on"] = None
         out["waiting_since"] = None
-    if ev.action in ("resolve", "dismiss", "approve"):
+    if ev.action in ("resolve", "dismiss", "approve", "auto_resolve"):
         out["resolved_at"] = now
         out["resolution"] = ev.resolution or row.get("resolution")
         out["resolved_by"] = actor.id

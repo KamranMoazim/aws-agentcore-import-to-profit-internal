@@ -138,7 +138,9 @@ class AppStack(Stack):
             f.node.add_dependency(self.schema)
         # Day 22: the triage agent reads the evidence through a Gateway and proposes; a person decides.
         self.triage = Triage(self, "Triage", fn=fn, api=self.exceptions.api, users=self.exceptions.users,
-                             client=self.exceptions.client, model_id=self.node.try_get_context("agent_model_id"))
+                             client=self.exceptions.client, model_id=self.node.try_get_context("agent_model_id"),
+                             # Day 23: the decision rights start in LOG_ONLY; -c policy_mode=ENFORCE turns them on
+                             policy_mode=self.node.try_get_context("policy_mode") or "LOG_ONLY")
         for f in self.triage.functions:
             f.node.add_dependency(self.schema)
         # Day 8: duty estimated at departure, rates from the USITC, the broker's 7501 checked against it.

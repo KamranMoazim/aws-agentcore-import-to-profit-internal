@@ -267,6 +267,20 @@ COVERS = {
                             "No DB, email or Lambda rights"]),
         ],
     },
+    23: {
+        "subtitle": "Which decisions can the system make without asking?",
+        "panels": [
+            ("Domain", ["Freight under 5% and $300: alone",
+                        "Duty, bank, first SKU: never",
+                        "All agents: under $1,000 a day"]),
+            ("AWS", ["AgentCore Policy on the Gateway",
+                     "8 Cedar policies, default deny",
+                     "LOG_ONLY first, then ENFORCE"]),
+            ("Guardrails", ["Tool re-reads the agent's numbers",
+                            "Cedar and Python agree: 1,690 cases",
+                            "Settled by the rules, not the agent"]),
+        ],
+    },
     26: {
         "subtitle": "The agent can't pay anyone. Here's the whole path to money.",
         "panels": [

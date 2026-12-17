@@ -338,6 +338,22 @@ It still can't be the one to settle it.
 Day 22 of 30 👇
 ```
 
+## 23. [Which Decisions Can the System Make Without Asking? Decision Rights as Cedar on an Amazon Bedrock AgentCore Gateway](23-which-decisions-can-the-system-make-without-asking.md)
+
+![Cover 23](covers/cover-23.png)
+
+Share post:
+
+```
+Which decisions should your back office make without asking anyone?
+I wrote the table down, then made it the only thing the agent can do.
+- freight under 5% and $300: settled alone
+- duty, bank details, a first SKU match: never
+- Cedar on the Gateway judges the call
+- the tool re-reads the numbers and caps the day at $1,000
+Day 23 of 30 👇
+```
+
 ## 26. [The Agent Can't Pay Anyone. Here's the Whole Path to Money - Payment Runs, Mercury Approval Requests and Step Functions](26-the-agent-cant-pay-anyone.md)
 
 ![Cover 26](covers/cover-26.png)

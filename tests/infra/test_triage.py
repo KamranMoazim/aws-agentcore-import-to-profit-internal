@@ -128,11 +128,12 @@ def _fn_id(name):
     return next(k for k, r in by_type("AWS::Lambda::Function").items() if r.get("FunctionName") == name)
 
 
-def test_two_gateway_targets_one_reads_and_one_proposes():
+def test_gateway_targets_one_reads_one_proposes_and_day_23s_settles():
     gid, _ = gateway()
     targets = {t["Name"]: t for t in by_type("AWS::BedrockAgentCore::GatewayTarget").values()}
-    assert set(targets) == {tools.READ_TARGET, tools.PROPOSE_TARGET}
-    for name, fn in ((tools.READ_TARGET, "truemargin-triage-read"), (tools.PROPOSE_TARGET, "truemargin-triage-propose")):
+    assert set(targets) == {tools.READ_TARGET, tools.PROPOSE_TARGET, tools.RESOLVE_TARGET}
+    for name, fn in ((tools.READ_TARGET, "truemargin-triage-read"), (tools.PROPOSE_TARGET, "truemargin-triage-propose"),
+                     (tools.RESOLVE_TARGET, "truemargin-triage-resolve")):
         t = targets[name]
         assert t["GatewayIdentifier"] == {"Fn::GetAtt": [gid, "GatewayIdentifier"]}
         assert t["CredentialProviderConfigurations"] == [{"CredentialProviderType": "GATEWAY_IAM_ROLE"}]
@@ -144,17 +145,21 @@ def test_two_gateway_targets_one_reads_and_one_proposes():
     assert propose["InputSchema"]["Properties"]["evidence"]["Items"] == {"Type": "string"}
 
 
-def test_the_gateway_role_invokes_its_two_tool_lambdas_and_nothing_else():
+def test_the_gateway_role_invokes_its_tool_lambdas_and_nothing_else():
     _, gw = gateway()
     role = gw["RoleArn"]["Fn::GetAtt"][0]
-    sts = statements_of(role)
-    assert [st["Action"] for st in sts] == ["lambda:InvokeFunction"]
+    sts = [st for st in statements_of(role) if st["Action"] == "lambda:InvokeFunction"]
+    assert len(sts) == 1
     assert sts[0]["Resource"] == [{"Fn::GetAtt": [_fn_id("truemargin-triage-read"), "Arn"]},
-                                  {"Fn::GetAtt": [_fn_id("truemargin-triage-propose"), "Arn"]}]
+                                  {"Fn::GetAtt": [_fn_id("truemargin-triage-propose"), "Arn"]},
+                                  {"Fn::GetAtt": [_fn_id("truemargin-triage-resolve"), "Arn"]}]
+    others = {a for st in statements_of(role) if st is not sts[0] for a in _list(st["Action"])}
+    assert others <= {"bedrock-agentcore:GetPolicyEngine", "bedrock-agentcore:AuthorizeAction",
+                      "bedrock-agentcore:PartiallyAuthorizeActions"}      # day 23: asking the policy engine
 
 
 def test_the_tool_lambdas_read_the_database_and_cannot_call_a_model_or_send():
-    for fn in ("truemargin-triage-read", "truemargin-triage-propose"):
+    for fn in ("truemargin-triage-read", "truemargin-triage-propose", "truemargin-triage-resolve"):
         actions = _role_actions(app_template(), fn)
         assert DATA_API <= actions
         assert not {a for a in actions if a.startswith(("bedrock", "ses:", "sns:", "s3:", "lambda:"))}

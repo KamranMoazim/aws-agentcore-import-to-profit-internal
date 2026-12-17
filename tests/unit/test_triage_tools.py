@@ -8,12 +8,14 @@ from truemargin.triage import tools
 def test_five_tools_read_and_one_proposes():
     assert tools.READ_TOOLS == ("get_exception", "get_documents", "get_purchase_order", "get_shipment",
                                 "get_supplier_history")
-    assert [t.name for t in tools.TOOLS if t.writes] == ["propose_resolution"]
+    # day 23 adds the one tool that settles, on its own target, behind the decision rights
+    assert [t.name for t in tools.TOOLS if t.writes] == ["propose_resolution", "resolve_within_tolerance"]
+    assert tools.BY_NAME["resolve_within_tolerance"].target == tools.RESOLVE_TARGET
 
 
-def test_no_tool_resolves_pays_or_sends():
+def test_no_tool_pays_or_sends_and_only_the_decision_rights_tool_resolves():
     words = ("resolve_", "approve", "pay", "send", "email", "bank", "delete", "dismiss")
-    assert not [t.name for t in tools.TOOLS if any(w in t.name for w in words)]
+    assert [t.name for t in tools.TOOLS if any(w in t.name for w in words)] == ["resolve_within_tolerance"]
 
 
 def test_each_gateway_target_carries_only_its_own_tools():

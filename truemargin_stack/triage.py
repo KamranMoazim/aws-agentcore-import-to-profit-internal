@@ -4,7 +4,9 @@
                                                                         │ same token
                                                                         ▼
                          Gateway (checks the JWT) ──IAM role──> triage-read Lambda   (five read tools)
-                                                              └> triage-propose Lambda (decision record)
+                            │                                 ├> triage-propose Lambda (decision record)
+                            │                                 └> triage-resolve Lambda (day 23: settle alone)
+                            └─ Policy engine (day 23): one Cedar policy per decision right; default deny
 
 The Runtime role can call the model, write its logs and use its own Memory. It has no database,
 S3, Secrets Manager, email or payment rights, and none to invoke a Lambda: everything it learns
@@ -25,13 +27,18 @@ from aws_cdk import aws_lambda as lambda_
 from aws_cdk import IgnoreMode
 from constructs import Construct
 
-from truemargin.triage import memory_rules, tools
+from truemargin.triage import cedar, memory_rules, tools
 from truemargin_stack.delays import DEFAULT_MODEL, ROOT, model_arns
 
 RUNTIME_NAME = "truemargin_triage"
 GATEWAY_NAME = "truemargin-triage"
 MEMORY_NAME = "truemargin_triage_memory"
 MCP_VERSION = "2025-03-26"
+POLICY_ENGINE_NAME = "truemargin_decision_rights"
+POLICY_MODES = ("LOG_ONLY", "ENFORCE")
+# The Gateway asks the policy engine about every tool call; without these it can't attach the engine.
+POLICY_ACTIONS = ("bedrock-agentcore:GetPolicyEngine", "bedrock-agentcore:AuthorizeAction",
+                  "bedrock-agentcore:PartiallyAuthorizeActions")
 AGENT_IMAGE_FILES = ["*", "!agents/triage/**", "!truemargin/__init__.py", "!truemargin/triage/__init__.py",
                      "!truemargin/triage/agent_contract.py", "!truemargin/triage/memory_rules.py"]
 # Everything the agent's role may do. tests/infra/test_triage.py checks the role against this list.
@@ -65,26 +72,45 @@ def _jwt(pool: cognito.IUserPool, client: cognito.IUserPoolClient, stack: Stack)
 
 class Triage(Construct):
     def __init__(self, scope: Construct, cid: str, *, fn: Callable[..., lambda_.Function], api: apigw.HttpApi,
-                 users: cognito.IUserPool, client: cognito.IUserPoolClient, model_id: str | None = None) -> None:
+                 users: cognito.IUserPool, client: cognito.IUserPoolClient, model_id: str | None = None,
+                 policy_mode: str = "LOG_ONLY") -> None:
         super().__init__(scope, cid)
         stack = Stack.of(self)
         model_id = model_id or DEFAULT_MODEL
         self.model_id = model_id
+        if policy_mode not in POLICY_MODES:
+            raise ValueError(f"policy_mode must be one of {', '.join(POLICY_MODES)}, not {policy_mode!r}")
+        self.policy_mode = policy_mode
 
-        # ---- the tools: two Lambdas, so reading and proposing are separate Gateway targets ----------
+        # ---- the tools: one Lambda per Gateway target, so reading, proposing and settling stay apart
         self.read_fn = fn("TriageRead", "triage_read", timeout_s=30, name="triage-read")
         self.propose_fn = fn("TriagePropose", "triage_propose", timeout_s=30, name="triage-propose",
                              env={"MODEL_ID": model_id})
+        self.resolve_fn = fn("TriageResolve", "triage_resolve", timeout_s=30, name="triage-resolve",
+                             env={"MODEL_ID": model_id})
+
+        # ---- day 23: decision rights, judged by Cedar on every tool call --------------------------
+        self.policy_engine = agentcore.CfnPolicyEngine(
+            self, "PolicyEngine", name=POLICY_ENGINE_NAME,
+            description="What the triage agent may do through the Gateway: read, propose, and settle a "
+                        "small variance inside PLAN.md's decision rights. Everything else is denied.")
 
         gateway_role = iam.Role(self, "GatewayRole", assumed_by=iam.ServicePrincipal(
             "bedrock-agentcore.amazonaws.com", conditions={"StringEquals": {"aws:SourceAccount": stack.account}}),
-            description="The triage Gateway: invoke its two tool Lambdas, nothing else")
+            description="The triage Gateway: invoke its tool Lambdas and ask its policy engine, nothing else")
         gateway_role.add_to_policy(iam.PolicyStatement(
-            actions=["lambda:InvokeFunction"], resources=[self.read_fn.function_arn, self.propose_fn.function_arn]))
+            actions=["lambda:InvokeFunction"],
+            resources=[self.read_fn.function_arn, self.propose_fn.function_arn, self.resolve_fn.function_arn]))
+        # The gateway's own ARN by pattern: naming self.gateway here would make the role wait on the gateway
+        # that waits on the role.
+        gateway_arns = stack.format_arn(service="bedrock-agentcore", resource="gateway",
+                                        resource_name=f"{GATEWAY_NAME}-*")
+        gateway_role.add_to_policy(iam.PolicyStatement(
+            actions=list(POLICY_ACTIONS), resources=[self.policy_engine.attr_policy_engine_arn, gateway_arns]))
 
         self.gateway = agentcore.CfnGateway(
             self, "Gateway", name=GATEWAY_NAME, role_arn=gateway_role.role_arn, protocol_type="MCP",
-            description="The triage agent's only door: five read tools and one proposal tool",
+            description="The triage agent's only door: five read tools, one proposal tool, one settle tool",
             authorizer_type="CUSTOM_JWT",
             authorizer_configuration=agentcore.CfnGateway.AuthorizerConfigurationProperty(
                 custom_jwt_authorizer=agentcore.CfnGateway.CustomJWTAuthorizerConfigurationProperty(
@@ -93,11 +119,27 @@ class Triage(Construct):
                 mcp=agentcore.CfnGateway.MCPGatewayConfigurationProperty(
                     supported_versions=[MCP_VERSION],
                     instructions="Tools for triaging TrueMargin exceptions. Read tools return records with refs; "
-                                 "propose_resolution records a proposal for a person to decide.")))
+                                 "propose_resolution records a proposal for a person to decide; "
+                                 "resolve_within_tolerance settles a small variance inside the decision rights.")),
+            policy_engine_configuration=agentcore.CfnGateway.GatewayPolicyEngineConfigurationProperty(
+                arn=self.policy_engine.attr_policy_engine_arn, mode=policy_mode))
         self.gateway.node.add_dependency(gateway_role)
 
+        # One policy per statement in policies/decision_rights.cedar, each naming this gateway.
+        self.policies = {}
+        for pid, statement in cedar.statements():
+            self.policies[pid] = agentcore.CfnPolicy(
+                self, f"Policy{pid.title().replace('_', '')}", name=pid,
+                policy_engine_id=self.policy_engine.attr_policy_engine_id,
+                description=f"Decision rights: {pid.replace('_', ' ')}",
+                definition=agentcore.CfnPolicy.PolicyDefinitionProperty(
+                    cedar=agentcore.CfnPolicy.CedarPolicyProperty(
+                        statement=cedar.render(statement, self.gateway.attr_gateway_arn))),
+                validation_mode="FAIL_ON_ANY_FINDINGS")
+
         self.targets = {}
-        for target, f in ((tools.READ_TARGET, self.read_fn), (tools.PROPOSE_TARGET, self.propose_fn)):
+        for target, f in ((tools.READ_TARGET, self.read_fn), (tools.PROPOSE_TARGET, self.propose_fn),
+                          (tools.RESOLVE_TARGET, self.resolve_fn)):
             t = agentcore.CfnGatewayTarget(
                 self, f"Target{target.title().replace('-', '')}", name=target,
                 gateway_identifier=self.gateway.attr_gateway_identifier,
@@ -177,4 +219,4 @@ class Triage(Construct):
 
     @property
     def functions(self) -> list[lambda_.Function]:
-        return [self.read_fn, self.propose_fn, self.worker_fn, self.api_fn]
+        return [self.read_fn, self.propose_fn, self.resolve_fn, self.worker_fn, self.api_fn]
