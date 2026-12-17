@@ -50,7 +50,9 @@ def test_key_rotates_and_secret_is_encrypted_with_it():
 def test_lambdas_are_arm64_python313_and_outside_the_vpc():
     _, app = templates()
     fns = [f for f in resources(app, "AWS::Lambda::Function") if f.get("FunctionName", "").startswith("truemargin-")]
-    assert {f["FunctionName"] for f in fns} == {"truemargin-migrate", "truemargin-po-api"}
+    assert {f["FunctionName"] for f in fns} == {
+        "truemargin-migrate", "truemargin-po-api", "truemargin-doc-intake", "truemargin-doc-extract-start",
+        "truemargin-doc-extract-check", "truemargin-doc-extract-failed", "truemargin-doc-normalize"}
     for f in fns:
         assert f["Runtime"] == "python3.13"
         assert f["Architectures"] == ["arm64"]

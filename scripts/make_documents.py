@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the running example's paperwork as PDFs, the way a small importer receives it.
 
-Day 1 makes the two purchase orders. Later days add the commercial invoices, packing lists,
+Day 1 makes the two purchase orders, day 2 the two commercial invoices. Later days add packing lists,
 bill of lading, freight invoice, arrival notice and entry summary to the same registry.
 
     python3 scripts/make_documents.py docs/examples/shipment-1042
@@ -104,9 +104,61 @@ def purchase_order(po_file: str, out: Path) -> Path:
     return path
 
 
+def commercial_invoice(ci_file: str, out: Path) -> Path:
+    """The factory's invoice, laid out the way small Guangdong exporters usually do it."""
+    ci = json.loads((EXAMPLE / ci_file).read_text())
+    path = out / ci["file"]
+    doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm,
+                            topMargin=12 * mm, bottomMargin=12 * mm, invariant=1,
+                            title=f"Commercial invoice {ci['invoice_number']}", author=ci["seller_name"])
+    cur = ci["currency"]
+    story = [
+        Paragraph(ci["seller_name"].upper(), TITLE),
+        Paragraph(ci["seller_address"], SMALL),
+        Spacer(1, 4 * mm),
+        Paragraph("<b>COMMERCIAL INVOICE</b>", STYLES["Heading2"]),
+        _grid([
+            [Paragraph(f"<b>Sold to / Buyer</b><br/>{ci['buyer_name']}<br/>{ci['buyer_address']}", SMALL),
+             Paragraph(f"<b>Invoice No.:</b> {ci['invoice_number']}<br/><b>Date:</b> {ci['invoice_date']}"
+                       f"<br/><b>Your order:</b> {ci['po_number']}", SMALL)],
+            [Paragraph(f"<b>Consignee</b><br/>{ci['consignee_name']}", SMALL),
+             Paragraph(f"<b>Trade terms:</b> {ci['incoterm']} {ci['named_place']}<br/><b>Currency:</b> {cur}", SMALL)],
+            [Paragraph(f"<b>Port of loading:</b> {ci['port_of_loading']}", SMALL),
+             Paragraph(f"<b>Port of discharge:</b> {ci['port_of_discharge']}", SMALL)],
+        ], [92 * mm, 90 * mm], header=False),
+        Spacer(1, 4 * mm),
+    ]
+    rows = [["Item No.", "Description", "HS code", "Origin", "Qty", "Unit", f"Unit price ({cur})", f"Amount ({cur})"]]
+    for li in ci["line_items"]:
+        rows.append([li["item_code"], Paragraph(li["description"], SMALL), li["hs_code"], li["country_of_origin"],
+                     li["quantity"], li["unit"], li["unit_price"], li["amount"]])
+    rows.append(["", "", "", "", "", "", "TOTAL", f"{cur} {ci['total_amount']}"])
+    story.append(_grid(rows, [22 * mm, 52 * mm, 16 * mm, 14 * mm, 12 * mm, 10 * mm, 24 * mm, 32 * mm]))
+    story.append(Spacer(1, 3 * mm))
+    story.append(_grid([
+        ["Payment terms", ci["payment_terms"]],
+        ["Deposit received", f"{cur} {ci['deposit_received']}"],
+        ["Balance due", f"{cur} {ci['balance_due']}"],
+    ], [40 * mm, 142 * mm], header=False))
+    story.append(Spacer(1, 3 * mm))
+    b = ci["bank"]
+    story.append(Paragraph(
+        f"<b>Bank information</b><br/>Beneficiary: {b['beneficiary']}<br/>Bank: {b['bank_name']}<br/>"
+        f"SWIFT: {b['swift_code']}<br/>A/C No.: {b['account_number']}", SMALL))
+    story.append(Spacer(1, 3 * mm))
+    story.append(Paragraph(f"<b>Shipping marks:</b> {ci['marks']}", SMALL))
+    story.append(Spacer(1, 2 * mm))
+    story.append(Paragraph("We hereby certify that the goods described above are of Chinese origin and that "
+                           "this invoice is true and correct. (Sample document for TrueMargin; fictional companies.)", SMALL))
+    doc.build(story)
+    return path
+
+
 DOCUMENTS = [
     ("PO-1042 purchase order", lambda out: purchase_order("po_1042.json", out)),
     ("PO-1043 purchase order", lambda out: purchase_order("po_1043.json", out)),
+    ("Foshan commercial invoice (USD)", lambda out: commercial_invoice("ci_fsly_260918.json", out)),
+    ("Dongguan commercial invoice (CNY)", lambda out: commercial_invoice("ci_dgbw_bw261107.json", out)),
 ]
 
 

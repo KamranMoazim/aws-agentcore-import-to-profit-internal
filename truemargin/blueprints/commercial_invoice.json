@@ -1,0 +1,163 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Commercial invoice from an overseas factory to a US importer, for goods shipped by sea. One invoice covers one shipment and quotes the buyer's purchase order number.",
+  "class": "Commercial invoice",
+  "type": "object",
+  "definitions": {
+    "LineItem": {
+      "type": "object",
+      "properties": {
+        "item_code": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "The seller's item or model number for this line, exactly as printed."
+        },
+        "description": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "The goods description for this line, exactly as printed."
+        },
+        "hs_code": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "The HS or tariff code printed for this line, digits and dots only. Empty if none is printed."
+        },
+        "country_of_origin": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Country of origin printed for this line or for the whole invoice."
+        },
+        "quantity": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Quantity shipped on this line, as printed, without the unit."
+        },
+        "unit": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Unit of measure for the quantity, such as PCS, SETS or CTNS."
+        },
+        "unit_price": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Unit price exactly as printed, with thousands separators and decimals, without the currency."
+        },
+        "amount": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Line amount exactly as printed, without the currency."
+        }
+      }
+    },
+    "Bank": {
+      "type": "object",
+      "properties": {
+        "beneficiary": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Beneficiary or account name for payment."
+        },
+        "bank_name": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Name of the beneficiary's bank."
+        },
+        "swift_code": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "SWIFT or BIC code of the beneficiary's bank."
+        },
+        "account_number": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Beneficiary account number or IBAN, as printed."
+        }
+      }
+    }
+  },
+  "properties": {
+    "invoice_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The invoice number."
+    },
+    "invoice_date": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The invoice date exactly as printed."
+    },
+    "po_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The buyer's purchase order number quoted on the invoice, such as PO-1042."
+    },
+    "seller_name": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Legal name of the seller or exporter issuing the invoice."
+    },
+    "buyer_name": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Legal name of the buyer or importer."
+    },
+    "consignee_name": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Name of the consignee if printed separately from the buyer."
+    },
+    "incoterm": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The three-letter Incoterms rule in the trade or delivery terms, such as FOB or CIF."
+    },
+    "named_place": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The place or port named after the Incoterms rule, exactly as printed."
+    },
+    "currency": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Invoice currency as printed, such as USD, RMB or CNY."
+    },
+    "port_of_loading": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Port of loading."
+    },
+    "port_of_discharge": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Port of discharge or destination port."
+    },
+    "line_items": {
+      "type": "array",
+      "instruction": "Every goods line on the invoice, in printed order. Do not include totals, freight or deposit lines.",
+      "items": { "$ref": "#/definitions/LineItem" }
+    },
+    "total_amount": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The invoice total exactly as printed, without the currency."
+    },
+    "payment_terms": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Payment terms text, such as 30% T/T deposit, 70% against B/L copy."
+    },
+    "deposit_received": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Deposit already received, as printed without the currency. Empty if not printed."
+    },
+    "balance_due": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Balance still due on this invoice, as printed without the currency. Empty if not printed."
+    },
+    "bank": {
+      "$ref": "#/definitions/Bank"
+    }
+  }
+}

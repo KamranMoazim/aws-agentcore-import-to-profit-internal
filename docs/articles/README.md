@@ -21,3 +21,19 @@ The PO says FOB, so: when it's loaded in China.
 - Aurora pauses at 0 ACU
 Day 1 of 30 👇
 ```
+
+## 2. [A Factory Invoice Is a Contract. Read It Like One - Bedrock Data Automation, Step Functions and a Hash](02-a-factory-invoice-is-a-contract.md)
+
+![Cover 2](covers/cover-02.png)
+
+Share post:
+
+```
+"We changed banks, please pay the balance here."
+The most expensive email an importer gets.
+- BDA blueprint reads factory invoices
+- every value keeps its page and box
+- held against the PO, line by line
+- new bank details hold the payment
+Day 2 of 30 👇
+```

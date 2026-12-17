@@ -15,4 +15,18 @@ COVERS = {
                             "IAM-signed API, ~$3/month idle"]),
         ],
     },
+    2: {
+        "subtitle": "A factory invoice is a contract. Read it like one.",
+        "panels": [
+            ("Domain", ["RMB is CNY; FOB Shenzhen isn't Yantian",
+                        "Price, qty, Incoterm held to the PO",
+                        "New bank details stop payment"]),
+            ("AWS", ["SES inbound to S3, EventBridge",
+                     "Step Functions polls BDA per file",
+                     "Custom blueprint, page + box kept"]),
+            ("Guardrails", ["Same PDF twice: one BDA job",
+                            "Money read as text, never float",
+                            "Account number cut to last 4"]),
+        ],
+    },
 }

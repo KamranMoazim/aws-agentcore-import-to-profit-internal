@@ -12,7 +12,9 @@
       "address": "No. 18 Lecong Avenue, Shunde District, Foshan, Guangdong, China",
       "default_currency": "USD",
       "default_incoterm": "FOB",
-      "default_named_place": "Yantian, Shenzhen"
+      "default_named_place": "Yantian, Shenzhen",
+      "bank_swift": "PRDBCNSZXXX",
+      "bank_account_last4": "4587"
     },
     {
       "code": "DGBW",
@@ -21,7 +23,9 @@
       "address": "23 Songshan Lake Road, Dongguan, Guangdong, China",
       "default_currency": "CNY",
       "default_incoterm": "FOB",
-      "default_named_place": "Yantian, Shenzhen"
+      "default_named_place": "Yantian, Shenzhen",
+      "bank_swift": "SLKBCNDGXXX",
+      "bank_account_last4": "2093"
     }
   ],
   "skus": [

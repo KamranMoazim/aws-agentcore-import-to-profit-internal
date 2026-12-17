@@ -27,3 +27,15 @@ def test_output_is_deterministic(tmp_path):
     a = _script().main(str(tmp_path / "a"))
     b = _script().main(str(tmp_path / "b"))
     assert [p.read_bytes() for p in a] == [p.read_bytes() for p in b]
+
+
+def test_recorded_bda_output_matches_what_is_printed_on_the_invoices(tmp_path):
+    import json
+    from truemargin import bda
+    made = {p.name: p for p in _script().main(str(tmp_path))}
+    for pdf, result in (("ci-fsly-260918.pdf", "ci_fsly_260918"), ("ci-dgbw-bw261107.pdf", "ci_dgbw_bw261107")):
+        text = " ".join(PdfReader(made[pdf]).pages[0].extract_text().split())
+        ex = bda.normalize(json.loads((ROOT / "tests" / "fixtures" / "bda" / f"{result}.result.json").read_text()))
+        for f in ex.fields:
+            if f.value and not f.value.startswith("****"):
+                assert " ".join(f.value.split()) in text, (pdf, f.path, f.value)

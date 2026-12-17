@@ -9,7 +9,7 @@ from tests.conftest import reset_schema
 def test_apply_is_idempotent(pg_conn):
     reset_schema(pg_conn)
     ex = PsycopgExecutor(pg_conn)
-    assert migrate.apply(ex) == [1, 2]
+    assert migrate.apply(ex) == [m.version for m in migrate.load()]
     assert migrate.apply(ex) == []
     tables = {r["t"] for r in ex.execute(
         "SELECT table_schema || '.' || table_name AS t FROM information_schema.tables "

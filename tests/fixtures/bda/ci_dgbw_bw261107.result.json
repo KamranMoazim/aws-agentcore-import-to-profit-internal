@@ -1,0 +1,632 @@
+{
+  "matched_blueprint": {
+    "arn": "arn:aws:bedrock:us-east-1:111122223333:blueprint/commercial-invoice",
+    "name": "truemargin-commercial-invoice",
+    "confidence": 0.96
+  },
+  "document_class": {
+    "type": "Commercial invoice"
+  },
+  "split_document": {
+    "page_indices": [
+      0
+    ]
+  },
+  "inference_result": {
+    "invoice_number": "BW2026-1107",
+    "invoice_date": "2026/10/24",
+    "po_number": "PO-1043",
+    "seller_name": "Dongguan Brightway Textiles Co., Ltd.",
+    "buyer_name": "Oakline Home Co.",
+    "consignee_name": "Oakline Home Co.",
+    "incoterm": "FOB",
+    "named_place": "SHENZHEN",
+    "currency": "RMB",
+    "port_of_loading": "Shenzhen",
+    "port_of_discharge": "Newark",
+    "line_items": [
+      {
+        "item_code": "BW-TH-13017",
+        "description": "Stonewashed linen throw 130x170 oatmeal",
+        "hs_code": "6301.90",
+        "country_of_origin": "China",
+        "quantity": "400",
+        "unit": "PCS",
+        "unit_price": "68.00",
+        "amount": "27,200.00"
+      },
+      {
+        "item_code": "BW-TH-15020",
+        "description": "Stonewashed linen throw 150x200 oatmeal",
+        "hs_code": "6301.90",
+        "country_of_origin": "China",
+        "quantity": "200",
+        "unit": "PCS",
+        "unit_price": "85.50",
+        "amount": "17,100.00"
+      }
+    ],
+    "total_amount": "44,300.00",
+    "payment_terms": "30% T/T in advance, balance 70% T/T before release of original B/L",
+    "deposit_received": "13,290.00",
+    "balance_due": "31,010.00",
+    "bank": {
+      "beneficiary": "Dongguan Brightway Textiles Co., Ltd.",
+      "bank_name": "Songshan Lake Rural Commercial Bank",
+      "swift_code": "SLKBCNDGXXX",
+      "account_number": "4400 1857 3300 2093"
+    }
+  },
+  "explainability_info": [
+    {
+      "invoice_number": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.62,
+              "top": 0.08
+            }
+          }
+        ],
+        "value": "BW2026-1107"
+      },
+      "invoice_date": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.62,
+              "top": 0.105
+            }
+          }
+        ],
+        "value": "2026/10/24"
+      },
+      "po_number": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.62,
+              "top": 0.13
+            }
+          }
+        ],
+        "value": "PO-1043"
+      },
+      "seller_name": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.06,
+              "top": 0.05
+            }
+          }
+        ],
+        "value": "Dongguan Brightway Textiles Co., Ltd."
+      },
+      "buyer_name": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.06,
+              "top": 0.17
+            }
+          }
+        ],
+        "value": "Oakline Home Co."
+      },
+      "consignee_name": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.06,
+              "top": 0.21
+            }
+          }
+        ],
+        "value": "Oakline Home Co."
+      },
+      "incoterm": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.06,
+              "top": 0.27
+            }
+          }
+        ],
+        "value": "FOB"
+      },
+      "named_place": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.14,
+              "top": 0.27
+            }
+          }
+        ],
+        "value": "SHENZHEN"
+      },
+      "currency": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.62,
+              "top": 0.27
+            }
+          }
+        ],
+        "value": "RMB"
+      },
+      "port_of_loading": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.06,
+              "top": 0.3
+            }
+          }
+        ],
+        "value": "Shenzhen"
+      },
+      "port_of_discharge": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.4,
+              "top": 0.3
+            }
+          }
+        ],
+        "value": "Newark"
+      },
+      "total_amount": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.78,
+              "top": 0.6
+            }
+          }
+        ],
+        "value": "44,300.00"
+      },
+      "payment_terms": {
+        "success": true,
+        "confidence": 0.91,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.06,
+              "top": 0.66
+            }
+          }
+        ],
+        "value": "30% T/T in advance, balance 70% T/T before release of original B/L"
+      },
+      "deposit_received": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.78,
+              "top": 0.69
+            }
+          }
+        ],
+        "value": "13,290.00"
+      },
+      "balance_due": {
+        "success": true,
+        "confidence": 0.97,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.2,
+              "height": 0.018,
+              "left": 0.78,
+              "top": 0.72
+            }
+          }
+        ],
+        "value": "31,010.00"
+      },
+      "line_items": [
+        {
+          "item_code": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.06,
+                  "top": 0.42
+                }
+              }
+            ],
+            "value": "BW-TH-13017"
+          },
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.17,
+                  "top": 0.42
+                }
+              }
+            ],
+            "value": "Stonewashed linen throw 130x170 oatmeal"
+          },
+          "hs_code": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.45,
+                  "top": 0.42
+                }
+              }
+            ],
+            "value": "6301.90"
+          },
+          "country_of_origin": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.53,
+                  "top": 0.42
+                }
+              }
+            ],
+            "value": "China"
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.61,
+                  "top": 0.42
+                }
+              }
+            ],
+            "value": "400"
+          },
+          "unit": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.67,
+                  "top": 0.42
+                }
+              }
+            ],
+            "value": "PCS"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.73,
+                  "top": 0.42
+                }
+              }
+            ],
+            "value": "68.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.84,
+                  "top": 0.42
+                }
+              }
+            ],
+            "value": "27,200.00"
+          }
+        },
+        {
+          "item_code": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.06,
+                  "top": 0.47
+                }
+              }
+            ],
+            "value": "BW-TH-15020"
+          },
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.17,
+                  "top": 0.47
+                }
+              }
+            ],
+            "value": "Stonewashed linen throw 150x200 oatmeal"
+          },
+          "hs_code": {
+            "success": true,
+            "confidence": 0.55,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.45,
+                  "top": 0.47
+                }
+              }
+            ],
+            "value": "6301.90"
+          },
+          "country_of_origin": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.53,
+                  "top": 0.47
+                }
+              }
+            ],
+            "value": "China"
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.61,
+                  "top": 0.47
+                }
+              }
+            ],
+            "value": "200"
+          },
+          "unit": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.67,
+                  "top": 0.47
+                }
+              }
+            ],
+            "value": "PCS"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.73,
+                  "top": 0.47
+                }
+              }
+            ],
+            "value": "85.50"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.1,
+                  "height": 0.018,
+                  "left": 0.84,
+                  "top": 0.47
+                }
+              }
+            ],
+            "value": "17,100.00"
+          }
+        }
+      ],
+      "bank": {
+        "beneficiary": {
+          "success": true,
+          "confidence": 0.94,
+          "geometry": [
+            {
+              "page": 1,
+              "boundingBox": {
+                "width": 0.4,
+                "height": 0.018,
+                "left": 0.06,
+                "top": 0.8
+              }
+            }
+          ],
+          "value": "Dongguan Brightway Textiles Co., Ltd."
+        },
+        "bank_name": {
+          "success": true,
+          "confidence": 0.94,
+          "geometry": [
+            {
+              "page": 1,
+              "boundingBox": {
+                "width": 0.4,
+                "height": 0.018,
+                "left": 0.06,
+                "top": 0.825
+              }
+            }
+          ],
+          "value": "Songshan Lake Rural Commercial Bank"
+        },
+        "swift_code": {
+          "success": true,
+          "confidence": 0.94,
+          "geometry": [
+            {
+              "page": 1,
+              "boundingBox": {
+                "width": 0.4,
+                "height": 0.018,
+                "left": 0.06,
+                "top": 0.85
+              }
+            }
+          ],
+          "value": "SLKBCNDGXXX"
+        },
+        "account_number": {
+          "success": true,
+          "confidence": 0.94,
+          "geometry": [
+            {
+              "page": 1,
+              "boundingBox": {
+                "width": 0.4,
+                "height": 0.018,
+                "left": 0.06,
+                "top": 0.875
+              }
+            }
+          ],
+          "value": "4400 1857 3300 2093"
+        }
+      }
+    }
+  ]
+}

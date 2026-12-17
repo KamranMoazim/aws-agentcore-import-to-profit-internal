@@ -56,7 +56,55 @@ def day1(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1}
+def day2(bare: bool = False) -> Path:
+    d = Diagram("day02-reading-a-factory-invoice", 1500, 900, bare=bare)
+    d.title("TrueMargin day 2: reading a factory invoice with Bedrock Data Automation",
+            "Mail in, one workflow per file, every value stored with the page and box it came from")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 100, 1270, 600, "cloud")
+    d.vertex("Foshan Lianyi (USD)<br>Dongguan Brightway (CNY)<br>email CI + PL", EXTERNAL, 10, 160, 160, 70, "factory")
+    d.client("clerk", "Buyer uploads<br>a PDF by hand", 60, 440)
+
+    d.icon("ses", "Amazon SES inbound<br>invoices@ your domain<br>spam + virus scan", "simple_email_service", 250, 165)
+    d.icon("inbox", "Amazon S3 inbox<br>mail/ uploads/<br>documents/ bda-output/", "simple_storage_service", 420, 330)
+    d.icon("bus", "Amazon EventBridge<br>Object Created,<br>mail/ or uploads/", "eventbridge", 600, 330)
+    d.icon("sfn", "AWS Step Functions<br>Map per document,<br>poll every 15 s", "step_functions", 780, 330)
+    d.icon("intake", "Intake Lambda<br>SHA-256, If-None-Match,<br>seen before? skip", "lambda", 1000, 170)
+    d.icon("extract", "Extract Lambdas<br>start async job,<br>check status", "lambda", 1000, 330)
+    d.icon("normalize", "Normalize Lambda<br>parse, check vs PO,<br>mask account no.", "lambda", 1000, 500)
+    d.icon("bda", "Bedrock Data Automation<br>commercial invoice<br>blueprint", "bedrock", 1330, 330)
+    d.icon("aurora", "Aurora docs schema<br>fields, page, box,<br>checks", "aurora", 1330, 560)
+
+    d.edge("factory", "ses", "", "1")
+    d.edge("ses", "inbox", "raw MIME", "2", exit_=(0.5, 1), entry=(0, 0.5), points=[(280, 360)])
+    d.edge("clerk", "inbox", "uploads/", dashed=True, exit_=(1, 0.5), entry=(0.5, 1), points=[(450, 470)])
+    d.edge("inbox", "bus", "", "3")
+    d.edge("bus", "sfn", "", "4")
+    d.edge("sfn", "intake", "", "5", exit_=(0.5, 0), entry=(0, 0.5), points=[(810, 200)])
+    d.edge("sfn", "extract", "", "6")
+    d.edge("extract", "bda", "", "7", badge_at=0)
+    d.edge("sfn", "normalize", "", "8", exit_=(0.5, 1), entry=(0, 0.5), points=[(810, 530)])
+    d.edge("normalize", "aurora", "Data API,<br>one transaction", "9", exit_=(1, 0.5), entry=(0, 0.5),
+           points=[(1200, 530), (1200, 590)], badge_at=-0.5)
+
+    d.note("<b>The same PDF twice is one document.</b><br>"
+           "Files are stored under their SHA-256 and registered by it, so a forwarded copy<br>"
+           "is a second sighting, not a second BDA job. A re-exported PDF with the same<br>"
+           "invoice number is caught by a unique key and goes to a person.",
+           30, 720, 560, 90)
+    d.note("<b>Read it like a contract.</b> Currency, Incoterm, prices and quantities<br>"
+           "are held against the PO. A changed bank account stops payment.<br>"
+           "Money comes back from BDA as text, never as a float.",
+           610, 720, 470, 90)
+    d.note("<b>Sourced.</b> Each value keeps page,<br>box and confidence; below 0.80 on<br>"
+           "a money field, a person checks it.",
+           1100, 720, 360, 90)
+    d.note("<b>Steps</b>: 1 factory emails 2 SES stores the mail 3 S3 event 4 one execution per object "
+           "5 register by hash 6 start and poll BDA 7 blueprint extraction 8 normalize 9 store with sources",
+           30, 830, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

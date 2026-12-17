@@ -1,4 +1,4 @@
-"""App stack, day 1: document inbox, schema migrations, and the PO API."""
+"""App stack: document inbox, schema migrations, the PO API (day 1) and the document pipeline (day 2)."""
 from __future__ import annotations
 
 from aws_cdk import CustomResource, Duration, RemovalPolicy, Stack
@@ -15,6 +15,7 @@ from constructs import Construct
 from db import migrate
 from truemargin_stack.bundle import lambda_code
 from truemargin_stack.data_stack import DB_NAME, DataStack
+from truemargin_stack.documents import DocumentPipeline
 
 
 class AppStack(Stack):
@@ -36,21 +37,28 @@ class AppStack(Stack):
 
         db_env = {"CLUSTER_ARN": cluster.cluster_arn, "SECRET_ARN": secret.secret_arn, "DB_NAME": DB_NAME}
 
-        def fn(name: str, handler_dir: str, timeout_s: int, memory: int = 256) -> lambda_.Function:
+        code_cache: dict[str, lambda_.Code] = {}
+
+        def fn(cid: str, handler_dir: str, timeout_s: int, memory: int = 256, *, handler: str = "handler.handler",
+               name: str | None = None, env: dict | None = None, needs_db: bool = True) -> lambda_.Function:
+            if handler_dir not in code_cache:
+                code_cache[handler_dir] = lambda_code(handler_dir)
+            name = name or handler_dir.replace("_", "-")
             f = lambda_.Function(
-                self, name,
-                function_name=f"truemargin-{handler_dir.replace('_', '-')}",
+                self, cid,
+                function_name=f"truemargin-{name}",
                 runtime=lambda_.Runtime.PYTHON_3_13,
                 architecture=lambda_.Architecture.ARM_64,
-                handler="handler.handler",
-                code=lambda_code(handler_dir),
+                handler=handler,
+                code=code_cache[handler_dir],
                 timeout=Duration.seconds(timeout_s),
                 memory_size=memory,
-                environment=db_env,
-                log_group=logs.LogGroup(self, f"{name}Logs", retention=logs.RetentionDays.ONE_WEEK,
+                environment={**(db_env if needs_db else {}), **(env or {})},
+                log_group=logs.LogGroup(self, f"{cid}Logs", retention=logs.RetentionDays.ONE_WEEK,
                                         removal_policy=RemovalPolicy.DESTROY),
             )
-            grant_data_api(f, data)
+            if needs_db:
+                grant_data_api(f, data)
             return f
 
         # Schema migrations, applied at deploy through the Data API.
@@ -70,6 +78,14 @@ class AppStack(Stack):
         po_int = integ.HttpLambdaIntegration("PoIntegration", po_fn)
         self.api.add_routes(path="/purchase-orders", methods=[apigw.HttpMethod.POST], integration=po_int)
         self.api.add_routes(path="/purchase-orders/{poNumber}", methods=[apigw.HttpMethod.GET], integration=po_int)
+
+        # Day 2: documents in, read by Bedrock Data Automation, checked against the PO.
+        self.documents = DocumentPipeline(
+            self, "Documents", inbox=self.inbox, fn=fn,
+            inbox_domain=self.node.try_get_context("inbox_domain"),
+            bda_profile=self.node.try_get_context("bda_profile") or "us.data-automation-v1")
+        for f in (self.documents.intake, self.documents.start, self.documents.fail, self.documents.normalize):
+            f.node.add_dependency(self.schema)
 
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:
