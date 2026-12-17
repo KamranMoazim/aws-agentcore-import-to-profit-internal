@@ -23,3 +23,6 @@ live-cin7:
 
 live-frankfurter:
 	python3 scripts/live_frankfurter.py --from 2026-10-17 --to 2026-10-24
+
+replay-shopify:
+	python3 scripts/replay_shopify.py

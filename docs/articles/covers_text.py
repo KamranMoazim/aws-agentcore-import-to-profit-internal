@@ -155,4 +155,18 @@ COVERS = {
                             "Exceptions keyed, never doubled"]),
         ],
     },
+    19: {
+        "subtitle": "The profit you reported before the freight bill arrived",
+        "panels": [
+            ("Domain", ["Margin per order at landed cost",
+                        "Estimated at sale, final later",
+                        "Sold share of the bill to COGS"]),
+            ("AWS", ["Shopify on EventBridge",
+                     "Sales Lambda behind SQS",
+                     "Versioned margins in Aurora"]),
+            ("Guardrails", ["Every split ties to the cent",
+                            "Margins append, never edit",
+                            "Final only with no accruals"]),
+        ],
+    },
 }

@@ -537,7 +537,54 @@ def day12(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18}
+
+def day19(bare: bool = False) -> Path:
+    d = Diagram("day19-profit-before-the-freight-bill", 1500, 900, bare=bare)
+    d.title("TrueMargin day 19: the profit you reported before the freight bill arrived",
+            "Margin per Shopify order at sale, and a true-up that splits each landed cost variance")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 200, 100, 1080, 600, "cloud")
+    d.vertex("Shopify dev store<br>orders/create<br>refunds/create", EXTERNAL, 10, 160, 175, 80, "shopify")
+    d.client("owner", "Owner<br>margin at sale<br>and final", 60, 590)
+
+    d.icon("partner", "EventBridge partner bus<br>aws.partner/shopify.com<br>rule: 2 topics", "eventbridge",
+           300, 170)
+    d.icon("bus", "EventBridge default bus<br>Goods Received,<br>Freight Billed, 7501", "eventbridge", 300, 430)
+    d.icon("queue", "Amazon SQS<br>truemargin-sales<br>DLQ after 20 tries", "sqs", 560, 300)
+    d.icon("sales", "Sales Lambda<br>estimate at sale,<br>true-up after a bill", "lambda", 820, 300)
+    d.icon("posting", "Posting Lambda (day 17)<br>books the bill first", "lambda", 560, 560)
+    d.icon("aurora", "Aurora PostgreSQL<br>sales.order_margin<br>sales.true_up<br>ledger.journal_line",
+           "aurora", 1100, 430)
+
+    d.edge("shopify", "partner", "", "1")
+    d.edge("partner", "queue", "", "2", exit_=(1, 0.5), entry=(0, 0.3), points=[(470, 200), (470, 318)])
+    d.edge("bus", "posting", "", "3", exit_=(0.5, 1), entry=(0, 0.5), points=[(330, 590)])
+    d.edge("posting", "aurora", "Dr 1310 $285.00", "4", exit_=(1, 0.5), entry=(0.5, 1), points=[(1130, 590)])
+    d.edge("bus", "queue", "", "5", exit_=(1, 0.5), entry=(0, 0.7), points=[(470, 460), (470, 342)])
+    d.edge("queue", "sales", "batch of 1", "6")
+    d.edge("sales", "aurora", "margin versions,<br>Dr 5010 the sold share", "7", exit_=(1, 0.5), entry=(0.5, 0),
+           points=[(1130, 330)])
+    d.edge("sales", "queue", "bill not booked yet: wait", "", dashed=True, exit_=(0.5, 0), entry=(0.5, 0),
+           points=[(850, 255), (590, 255)], badge_at=-0.5)
+    d.edge("owner", "aurora", "", "8", dashed=True, exit_=(1, 0.5), entry=(0.75, 1), points=[(160, 680), (1145, 680)])
+
+    d.note("<b>At sale, then final.</b> #1001 sold Dec 6: $144.32 on the estimate.<br>"
+           "BWF-INV-26-4471 lands Dec 28, $285.00 over. 11 of 935 units sold:<br>"
+           "$4.02 to 5010, $280.98 stays in stock. #1001 is now $142.06.",
+           40, 720, 610, 80)
+    d.note("<b>Nothing is overwritten.</b> order_margin keeps every version (sale,<br>"
+           "true-up, refund) with its reason. The split ties to the cent: by SKU on<br>"
+           "volume, then sold vs on hand, then by order line.",
+           680, 720, 600, 80)
+    d.note("<b>Steps</b>: 1 a Shopify webhook 2 orders and refunds to the queue 3 a bill is booked "
+           "4 the variance lands on Inventory 5 receipts and bills to the queue 6 one at a time "
+           "7 margins and the true-up 8 the owner compares at sale and final",
+           40, 820, 1240, 40)
+    return d.write()
+
+
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

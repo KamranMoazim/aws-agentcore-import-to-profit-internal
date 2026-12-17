@@ -1,5 +1,5 @@
 {
-  "_note": "The running example's events from PO to receipt, as EventBridge delivers them. The freight and duty estimates and actuals, are illustrative stand-ins until days 8-10 (duty, freight, landed cost) produce them. PO-1043's yuan balance is booked at the ECB rate in force on its invoice date (rate_date), from master.fx_rate (day 18).",
+  "_note": "The running example's events from PO to receipt, as EventBridge delivers them. The freight and duty estimates and actuals, are illustrative stand-ins until days 8-10 (duty, freight, landed cost) produce them. The receipt's layers (landed cost per SKU, adding up to the 29,848.45 the receipt puts into Inventory) stand in for days 10 and 14 (landed cost per unit, WAC layers): freight spread by volume, duty by goods value. PO-1043's yuan balance is booked at the ECB rate in force on its invoice date (rate_date), from master.fx_rate (day 18).",
   "events": [
     {"id": "eb-0001", "source": "truemargin", "detail-type": "Deposit Paid",
      "detail": {"event_id": "pay:MCY-260905-01", "po_number": "PO-1042", "supplier_code": "FSLY",
@@ -27,7 +27,12 @@
     {"id": "eb-0007", "source": "truemargin", "detail-type": "Goods Received",
      "detail": {"event_id": "receipt:SHP-1042", "shipment_ref": "SHP-1042", "received_on": "2026-12-02",
                 "short": [{"po_number": "PO-1042", "supplier_code": "FSLY", "sku": "LAMP-CER-SAGE",
-                           "quantity": 5, "claim_amount": "110.00"}]}},
+                           "quantity": 5, "claim_amount": "110.00"}],
+                "layers": [
+                  {"sku": "OAK-SIDE-NAT", "units": 240, "landed": "18624.49", "volume": "49.440", "value": "11640.00"},
+                  {"sku": "LAMP-CER-SAGE", "units": 95, "landed": "2974.30", "volume": "3.857", "value": "2090.00"},
+                  {"sku": "THROW-LIN-130", "units": 400, "landed": "5056.11", "volume": "2.160", "value": "3804.48"},
+                  {"sku": "THROW-LIN-150", "units": 200, "landed": "3193.55", "volume": "1.560", "value": "2391.79"}]}},
     {"id": "eb-0008", "source": "truemargin", "detail-type": "Freight Billed",
      "detail": {"event_id": "bill:BWF-INV-26-4471", "shipment_ref": "SHP-1042", "vendor": "Bluewater Freight",
                 "bill_ref": "BWF-INV-26-4471", "billed_on": "2026-12-28", "amount": "4485.00", "final": true}}

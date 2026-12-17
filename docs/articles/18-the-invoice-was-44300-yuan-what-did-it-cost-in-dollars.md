@@ -4,7 +4,7 @@ Dec 17, 2026 · @Kamran Moazim
 
 [Before posting: this hasn't run on AWS yet. Deploy day 18, backfill the rates, put the events, run both revaluations, check the "What you should see" table, and take the screenshots marked Image. The rates in this article are stand-ins until the backfill runs against the real ECB rates.]
 
-Dongguan Brightway's invoice for PO-1043 says CNY 44,300.00. Oakline paid the 30% deposit in September and the balance in December. Ask what the lamps cost in dollars and you can get four answers, depending on which day's rate you pick.
+Dongguan Brightway's invoice for PO-1043 says CNY 44,300.00. Oakline paid the 30% deposit in September and the balance in December. Ask what the linen throws cost in dollars and you can get four answers, depending on which day's rate you pick.
 
 The deposit cost $1,865.26 on Sep 8. The balance was $4,331.01 on the invoice date, $4,354.11 at the end of October, $4,337.67 at the end of November, and $4,364.53 on the day the bank paid it.
 
@@ -25,7 +25,7 @@ Oakline keeps its books in dollars (in US GAAP, ASC 830 calls that the functiona
 Two ideas carry it:
 
 - **The yuan owed don't change, their dollar value does.** Brightway is owed CNY 31,010.00 from October to December. What changes is how many dollars that is. A month-end revaluation moves the dollars and leaves the yuan alone.
-- **FX is not the cost of the goods.** The lamps went into inventory at the booking rate. If the yuan get dearer before Oakline pays, that's a currency loss, not more expensive lamps. It goes on its own line in the P&L.
+- **FX is not the cost of the goods.** The throws went into inventory at the booking rate. If the yuan get dearer before Oakline pays, that's a currency loss, not more expensive throws. It goes on its own line in the P&L.
 
 A deposit is different. CNY 13,290.00 paid in September is settled in goods, not cash, so it is not revalued. It stays at what it cost.
 
@@ -204,8 +204,8 @@ Cost: two Lambdas that run for a second or two, about 23 times a month, and two 
 
 ## Close
 
-The invoice was 44,300 yuan. The lamps cost $6,196.27 in dollars, the day title passed. Paying for them cost $33.52 more, and that's on its own line, where someone can see it.
+The invoice was 44,300 yuan. The throws cost $6,196.27 in dollars, the day title passed. Paying for them cost $33.52 more, and that's on its own line, where someone can see it.
 
-Tomorrow: the first lamps sold before Bluewater's freight bill arrived. The margin reported that day was wrong by a share of $285.00. Day 19 fixes the past without rewriting it.
+Tomorrow: the first tables, lamps and throws sold before Bluewater's freight bill arrived. The margin reported that day was wrong by a share of $285.00. Day 19 fixes the past without rewriting it.
 
 When you pay suppliers in their currency, do you book the invoice at the bank's rate or a reference rate?

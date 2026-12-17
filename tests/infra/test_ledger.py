@@ -92,3 +92,80 @@ def test_fx_lambdas_use_the_data_api_only():
     for name in ("truemargin-fx-rates", "truemargin-fx-revalue"):
         acts = _role_actions(app, name)
         assert acts and all(a.startswith(("rds-data:", "secretsmanager:", "kms:", "logs:")) for a in acts), acts
+
+
+# ---- day 19: Shopify sales
+
+def _shopify_template(source="aws.partner/shopify.com/7654321/truemargin-dev", accept=None):
+    import aws_cdk as cdk
+    from aws_cdk.assertions import Template
+
+    from truemargin_stack.app_stack import AppStack
+    from truemargin_stack.data_stack import DataStack
+    ctx = {"shopify_event_source": source} if source else {}
+    if accept is not None:
+        ctx["shopify_accept_test_orders"] = accept
+    app = cdk.App(context=ctx)
+    env = cdk.Environment(account="111122223333", region="us-east-1")
+    data = DataStack(app, "TrueMarginData", env=env)
+    return Template.from_stack(AppStack(app, "TrueMarginApp", data=data, env=env))
+
+
+def test_sales_rule_takes_receipts_and_bills_from_the_default_bus():
+    _, app = templates()
+    rule = next(r for r in resources(app, "AWS::Events::Rule") if r.get("Name") == "truemargin-sales")
+    assert rule["EventPattern"] == {"source": ["truemargin"],
+                                    "detail-type": ["Entry Summary Filed", "Freight Billed", "Goods Received"]}
+    assert "EventBusName" not in rule
+
+
+def test_without_a_shopify_source_there_is_no_partner_bus():
+    _, app = templates()
+    assert resources(app, "AWS::Events::EventBus") == []
+    assert not [r for r in resources(app, "AWS::Events::Rule") if r.get("Name") == "truemargin-shopify-sales"]
+
+
+def test_the_shopify_bus_is_named_after_the_partner_source_and_filters_topics():
+    tpl = _shopify_template()
+    bus = resources(tpl, "AWS::Events::EventBus")
+    assert bus == [{"Name": "aws.partner/shopify.com/7654321/truemargin-dev",
+                    "EventSourceName": "aws.partner/shopify.com/7654321/truemargin-dev"}]
+    rule = next(r for r in resources(tpl, "AWS::Events::Rule") if r.get("Name") == "truemargin-shopify-sales")
+    assert rule["EventPattern"] == {
+        "source": [{"prefix": "aws.partner/shopify.com/"}], "detail-type": ["shopifyWebhook"],
+        "detail": {"metadata": {"X-Shopify-Topic": ["orders/create", "refunds/create"]}}}
+    assert len(rule["Targets"]) == 1
+
+
+def test_only_the_shopify_rule_and_the_sales_rule_can_send_to_the_sales_queue():
+    tpl = _shopify_template()
+    pols = [p for p in resources(tpl, "AWS::SQS::QueuePolicy")
+            if any("truemargin-shopify-sales" in str(st.get("Condition")) for st in p["PolicyDocument"]["Statement"])]
+    assert len(pols) == 1
+    st = next(s for s in pols[0]["PolicyDocument"]["Statement"] if "truemargin-shopify-sales" in str(s.get("Condition")))
+    assert st["Action"] == "sqs:SendMessage" and st["Principal"] == {"Service": "events.amazonaws.com"}
+
+
+def test_a_source_that_is_not_shopify_is_refused_at_synth():
+    import pytest
+    with pytest.raises(ValueError, match="aws.partner/shopify.com/"):
+        _shopify_template("aws.partner/example.com/1/x")
+
+
+def test_test_orders_are_off_unless_the_context_says_so():
+    def env(tpl):
+        fn = next(r for r in resources(tpl, "AWS::Lambda::Function") if r.get("FunctionName") == "truemargin-sales")
+        return fn["Environment"]["Variables"]["ACCEPT_TEST_ORDERS"]
+    assert env(_shopify_template(None)) == "false"
+    assert env(_shopify_template(accept="true")) == "true"
+
+
+def test_sales_lambda_reads_its_queue_and_the_data_api_only():
+    _, app = templates()
+    acts = _role_actions(app, "truemargin-sales")
+    assert {a for a in acts if not a.startswith(("rds-data:", "secretsmanager:", "kms:"))} == {
+        "sqs:ReceiveMessage", "sqs:ChangeMessageVisibility", "sqs:GetQueueUrl", "sqs:DeleteMessage",
+        "sqs:GetQueueAttributes"}
+    queues = {q["QueueName"]: q for q in resources(app, "AWS::SQS::Queue")}
+    assert queues["truemargin-sales"]["RedrivePolicy"]["maxReceiveCount"] == 20
+    assert queues["truemargin-sales"]["VisibilityTimeout"] >= 180

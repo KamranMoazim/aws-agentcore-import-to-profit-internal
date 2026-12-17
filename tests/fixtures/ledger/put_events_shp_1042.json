@@ -32,7 +32,7 @@
  {
   "Source": "truemargin",
   "DetailType": "Goods Received",
-  "Detail": "{\"event_id\":\"receipt:SHP-1042\",\"shipment_ref\":\"SHP-1042\",\"received_on\":\"2026-12-02\",\"short\":[{\"po_number\":\"PO-1042\",\"supplier_code\":\"FSLY\",\"sku\":\"LAMP-CER-SAGE\",\"quantity\":5,\"claim_amount\":\"110.00\"}]}"
+  "Detail": "{\"event_id\":\"receipt:SHP-1042\",\"shipment_ref\":\"SHP-1042\",\"received_on\":\"2026-12-02\",\"short\":[{\"po_number\":\"PO-1042\",\"supplier_code\":\"FSLY\",\"sku\":\"LAMP-CER-SAGE\",\"quantity\":5,\"claim_amount\":\"110.00\"}],\"layers\":[{\"sku\":\"OAK-SIDE-NAT\",\"units\":240,\"landed\":\"18624.49\",\"volume\":\"49.440\",\"value\":\"11640.00\"},{\"sku\":\"LAMP-CER-SAGE\",\"units\":95,\"landed\":\"2974.30\",\"volume\":\"3.857\",\"value\":\"2090.00\"},{\"sku\":\"THROW-LIN-130\",\"units\":400,\"landed\":\"5056.11\",\"volume\":\"2.160\",\"value\":\"3804.48\"},{\"sku\":\"THROW-LIN-150\",\"units\":200,\"landed\":\"3193.55\",\"volume\":\"1.560\",\"value\":\"2391.79\"}]}"
  },
  {
   "Source": "truemargin",

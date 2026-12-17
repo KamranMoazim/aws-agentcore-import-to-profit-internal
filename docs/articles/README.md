@@ -180,3 +180,19 @@ In dollars it was 4 different numbers, all of them right.
 - booked + FX = exactly what left the bank
 Day 18 of 30 👇
 ```
+
+## 19. [The Profit You Reported Before the Freight Bill Arrived - Margin per Shopify Order and a Landed Cost True-Up on AWS](19-the-profit-you-reported-before-the-freight-bill-arrived.md)
+
+![Cover 19](covers/cover-19.png)
+
+Share post:
+
+```
+Order #1001 made $144.32. Then the freight bill came in $285 higher.
+The margin you reported still stands. The real one sits next to it.
+- margin per Shopify order at landed cost
+- the bill split: sold units to COGS, the rest stays in stock
+- every split ties to the cent
+- a margin is final only when no accrual is open
+Day 19 of 30 👇
+```
