@@ -463,3 +463,18 @@ Every policy check passed. The stop did nothing.
 - one person stops, two restart
 Day 29 of 30 👇
 ```
+
+## 30. [Know Your Agent, Then Prove It - a Month-End Close, a Hash-Chain Check and an Evidence Pack on S3 Object Lock](30-know-your-agent-then-prove-it.md)
+
+![Cover 30](covers/cover-30.png)
+
+Share post:
+
+```
+Last day: my agents' decisions, packed monthly where nobody can delete them.
+The month-end close found a payment that left the bank, not the books.
+- 8 close checks, each a file an auditor can check by SHA-256
+- the hash chain catches a changed, deleted or moved record
+- it can't see a column the hash never covered, and says so
+Day 30 of 30 👇
+```

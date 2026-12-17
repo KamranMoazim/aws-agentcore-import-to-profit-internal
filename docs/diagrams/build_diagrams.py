@@ -1424,7 +1424,46 @@ def day29(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 5: day5, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 23: day23, 24: day24, 25: day25, 26: day26, 27: day27, 28: day28, 29: day29}
+def day30(bare: bool = False) -> Path:
+    d = Diagram("day30-know-your-agent-then-prove-it", 1500, 840, bare=bare)
+    d.title("TrueMargin day 30: a monthly evidence pack an auditor can check without trusting us",
+            "The close checklist, the decision log's hash chain and every version that decided, written once to Object Lock")
+    d.vertex("AWS Cloud (us-east-1), stack TrueMarginEvidence", CLOUD, 220, 100, 1110, 540, "cloud")
+    d.client("controller", "Controller<br>reads the checklist<br>in the pack", 60, 420)
+    d.client("auditor", "Auditor<br>downloads the pack,<br>checks every SHA-256", 1390, 180)
+
+    d.icon("sched", "Amazon EventBridge<br>1st of the month,<br>07:00 UTC", "eventbridge", 300, 180)
+    d.icon("fn", "Lambda<br>truemargin-evidence-pack<br>chain check + close + pack", "lambda", 620, 180)
+    d.icon("bucket", "Amazon S3, Object Lock<br>COMPLIANCE, 7 years<br>packs/2026-12/", "simple_storage_service",
+           1000, 180)
+
+    d.icon("db", "Aurora (Data API)<br>decision log, ledger,<br>payments, stock, costs", "aurora", 440, 420)
+    d.icon("flag", "AWS AppConfig<br>day 29's switch:<br>every deployment", "appconfig", 760, 420)
+    d.icon("kms", "AWS KMS<br>evidence key,<br>rotated", "key_management_service", 1000, 420)
+
+    d.edge("sched", "fn", "", "1")
+    d.edge("fn", "db", "read only", "2", exit_=(0.25, 1), entry=(0.5, 0))
+    d.edge("fn", "flag", "", "3", exit_=(0.75, 1), entry=(0.5, 0))
+    d.edge("fn", "bucket", "20 objects, manifest last", "4", badge_at=-0.5)
+    d.edge("bucket", "kms", "", "", dashed=True)
+    d.edge("bucket", "auditor", "GetObject", "5")
+    d.edge("bucket", "fn", "last month's anchor", "6", dashed=True, exit_=(0.5, 0), entry=(0.5, 0),
+           points=[(1030, 140), (650, 140)], badge_at=0.5)
+    d.edge("controller", "db", "post the fixes", "7", exit_=(1, 0.5), entry=(0, 0.5), badge_at=-0.5)
+
+    d.note("<b>In the pack</b>: the close checklist (8 items, one file each), the chain check and its anchor,<br>"
+           "decisions by type, overrides, Cedar files by hash, the stop switch history, models.json and<br>"
+           "the eval gate, cost per shipment, payment runs, README, manifest.json with a SHA-256 per file.", 40, 670, 690, 80)
+    d.note("<b>What the hash does not cover</b>: module 5 hashes the record's body only. actor_kind is never in it,<br>"
+           "evidence only in proposals. A cut tail or a rewritten chain looks intact on its own: last<br>"
+           "month's anchor, stored where nobody can delete it, is what catches both.", 760, 670, 600, 80)
+    d.note("<b>Steps</b>: 1 the monthly rule 2 read the log, the books and the sub-ledgers 3 read the stop switch's history "
+           "4 write the pack once, with a checksum per object 5 the auditor verifies the manifest 6 next month checks "
+           "the chain against this month's head 7 the controller posts the fixes, then a second run writes the month's final pack beside the first", 40, 760, 1320, 56)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 5: day5, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 23: day23, 24: day24, 25: day25, 26: day26, 27: day27, 28: day28, 29: day29, 30: day30}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

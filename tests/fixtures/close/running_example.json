@@ -1,0 +1,33 @@
+{
+  "_note": "Hand-written for day 30: what the running example's operational records say at the November and December 2026 month ends, beside the ledger events of days 17-19 (tests/fixtures/ledger) and the December Shopify orders (tests/fixtures/shopify/december_events.json). Synthetic, not from any live system. The free time record is day 9's terminal record for ONEU7039187; the payment requests follow day 26's tables; the ledger keys are the entries day 17's posting rules write for each release.",
+  "shipments": [
+    {"ref": "SHP-1042", "incoterm": "FOB", "cargo_ready": "2026-10-20", "on_board": "2026-10-28", "arrived": "2026-12-01", "received": "2026-12-02"},
+    {"ref": "SHP-1044", "incoterm": "FOB", "cargo_ready": "2027-01-15", "on_board": null, "arrived": null, "received": null}
+  ],
+  "free_time": [
+    {"shipment_ref": "SHP-1042", "container": "ONEU7039187", "demurrage_days": 2, "demurrage": "300.00",
+     "detention_days": 2, "detention": "250.00", "full_out": "2026-12-10", "empty_in": "2026-12-16",
+     "bill": {"ref": "BWF-INV-27-0009", "billed_on": "2027-01-08", "amount": "675.00"}}
+  ],
+  "debit_notes": [
+    {"number": "DN-2026-0001", "supplier_code": "FSLY", "shipment_ref": "SHP-1042", "status": "approved", "amount": "110.00",
+     "_note": "5 ceramic lamps short at 22.00; approved by the controller, to come off PO-1044's balance in 2027"}
+  ],
+  "payments": [
+    {"run_ref": "PR-2026-09-04", "source_ref": "PO-1042/deposit", "payee": "FSLY", "amount": "4152.00", "currency": "USD",
+     "status": "released", "approved_on": "2026-09-04", "released_on": "2026-09-05", "ledger_key": "event:pay:MCY-260905-01"},
+    {"run_ref": "PR-2026-09-04", "source_ref": "PO-1043/deposit", "payee": "DGBW", "amount": "13290.00", "currency": "CNY",
+     "status": "released", "approved_on": "2026-09-04", "released_on": "2026-09-08", "ledger_key": "event:pay:MCY-260908-01"},
+    {"run_ref": "PR-2026-10-29", "source_ref": "PO-1042/balance", "payee": "FSLY", "amount": "9688.00", "currency": "USD",
+     "status": "released", "approved_on": "2026-10-29", "released_on": "2026-10-30", "ledger_key": "event:pay:MCY-261030-01"},
+    {"run_ref": "PR-2026-12-07", "source_ref": "PO-1043/balance", "payee": "DGBW", "amount": "31010.00", "currency": "CNY",
+     "status": "released", "approved_on": "2026-12-07", "released_on": "2026-12-08", "ledger_key": "event:pay:MCY-261208-01"},
+    {"run_ref": "PR-2026-12-07", "bill": ["KEYSTONE", "KCB-2611274"], "payee": "KEYSTONE", "amount": "5722.18", "currency": "USD",
+     "status": "released", "approved_on": "2026-12-07", "released_on": "2026-12-09", "ledger_key": null,
+     "_note": "day 26 announces a paid bill as Supplier Bill Paid; no posting rule takes that event yet"},
+    {"run_ref": "PR-2026-12-30", "bill": ["BLUEWATER", "BWF-INV-26-4471"], "payee": "BLUEWATER", "amount": "4485.00", "currency": "USD",
+     "status": "approved", "approved_on": "2026-12-30", "released_on": null, "ledger_key": null}
+  ],
+  "damaged": [{"sku": "OAK-SIDE-NAT", "units": 3, "bin": "DAMAGED"}],
+  "warehouse": "HARBORVIEW-NJ"
+}

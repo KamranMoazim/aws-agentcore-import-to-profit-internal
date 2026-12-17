@@ -407,4 +407,18 @@ COVERS = {
                             "Unreadable flag counts as drained"]),
         ],
     },
+    30: {
+        "subtitle": "Know your agent, then prove it",
+        "panels": [
+            ("Domain", ["Month-end close: 8 checks, 8 files",
+                        "Accruals, FX, true-ups, payments",
+                        "What an auditor asks, and where"]),
+            ("AWS", ["S3 Object Lock, COMPLIANCE, 7 years",
+                     "Monthly Lambda, KMS, no delete",
+                     "SHA-256 manifest per pack"]),
+            ("Guardrails", ["Hash chain checked every month",
+                            "Last month's head as the anchor",
+                            "Gaps in the hash named, not hidden"]),
+        ],
+    },
 }

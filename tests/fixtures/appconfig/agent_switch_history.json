@@ -1,0 +1,22 @@
+{
+  "_note": "Hand-written from the documented response shapes of AppConfig ListDeployments (Items of DeploymentSummary) and GetHostedConfigurationVersion (Content is the hosted document, here day 29's feature-flags JSON). Not captured from AWS. Version 1 is the deploy-time default (drain off); versions 2 and 3 are day 29's game day: stop at 10:02, restart at 11:40.",
+  "list_deployments": {"Items": [
+    {"DeploymentNumber": 1, "ConfigurationName": "agent-switch", "ConfigurationVersion": "1", "DeploymentDurationInMinutes": 0,
+     "GrowthType": "LINEAR", "GrowthFactor": 100.0, "FinalBakeTimeInMinutes": 0, "State": "COMPLETE", "PercentageComplete": 100.0,
+     "StartedAt": "2026-12-01T09:00:00Z", "CompletedAt": "2026-12-01T09:00:01Z"},
+    {"DeploymentNumber": 2, "ConfigurationName": "agent-switch", "ConfigurationVersion": "2", "DeploymentDurationInMinutes": 0,
+     "GrowthType": "LINEAR", "GrowthFactor": 100.0, "FinalBakeTimeInMinutes": 0, "State": "COMPLETE", "PercentageComplete": 100.0,
+     "StartedAt": "2026-12-15T10:02:00Z", "CompletedAt": "2026-12-15T10:02:01Z"},
+    {"DeploymentNumber": 3, "ConfigurationName": "agent-switch", "ConfigurationVersion": "3", "DeploymentDurationInMinutes": 0,
+     "GrowthType": "LINEAR", "GrowthFactor": 100.0, "FinalBakeTimeInMinutes": 0, "State": "COMPLETE", "PercentageComplete": 100.0,
+     "StartedAt": "2026-12-15T11:40:00Z", "CompletedAt": "2026-12-15T11:40:01Z"}
+  ]},
+  "hosted_versions": {
+    "1": {"VersionNumber": 1, "ContentType": "application/json", "Description": "deploy default",
+          "Content": {"version": "1", "flags": {"drain_agents": {"name": "drain_agents"}}, "values": {"drain_agents": {"enabled": false, "reason": ""}}}},
+    "2": {"VersionNumber": 2, "ContentType": "application/json", "Description": "stop",
+          "Content": {"version": "1", "flags": {"drain_agents": {"name": "drain_agents"}}, "values": {"drain_agents": {"enabled": true, "reason": "Game day: stop every agent and drain to people"}}}},
+    "3": {"VersionNumber": 3, "ContentType": "application/json", "Description": "restart",
+          "Content": {"version": "1", "flags": {"drain_agents": {"name": "drain_agents"}}, "values": {"drain_agents": {"enabled": false, "reason": "Restart: evals pass, every engine ENFORCE, backlog owned"}}}}
+  }
+}
