@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 import uuid
 
-from db import exceptions_repo, triage_repo
+from db import agent_switch_aws, agent_switch_repo, exceptions_repo, triage_repo
 from db.runtime import data_api_from_env
 from truemargin.exceptions import lifecycle
 from truemargin.exceptions.people import actor_from, bearer
@@ -89,6 +89,8 @@ def handler(event, _context=None):
     if route == "POST /exceptions/{id}/triage":
         if row["status"] != "open":
             return _resp(409, {"errors": [f"the agent proposes only on open exceptions; this one is {row['status']}"]})
+        if agent_switch_aws.agents_drained():         # day 29: agents are stopped; the owner decides
+            return _resp(409, {"errors": [agent_switch_aws.MESSAGE], "drained": True})
         token = bearer(event)
         if not token:
             return _resp(401, {"errors": ["sign in again"]})
@@ -104,6 +106,8 @@ def worker(event, _context=None):
     """Run the agent once and put its answer on the exception as the agent's comment."""
     db = database()
     ex_id = int(event["exceptionId"])
+    if agent_switch_aws.agents_drained():             # day 29: stopped after the ask was queued
+        return agent_switch_repo.note_drained(db, ex_id, triage_repo.AGENT.id, event.get("askedBy"))
     try:
         answer = invoke_agent(event["token"], ex_id, event.get("supplierCode"))
         note = (answer.get("text") or "The agent gave no answer.").strip()[:2000]

@@ -393,4 +393,18 @@ COVERS = {
                             "Transaction Search opt-in"]),
         ],
     },
+    29: {
+        "subtitle": "Test the stop, not just the start",
+        "panels": [
+            ("Domain", ["38 exception types, each to an owner",
+                        "Agent proposals withdrawn, evidence kept",
+                        "Payments and QuickBooks: no agent"]),
+            ("AWS", ["Cedar forbid on the policy engine",
+                     "AppConfig flag drain_agents",
+                     "Step Functions sweep every 15 min"]),
+            ("Guardrails", ["One person stops, two restart",
+                            "LOG_ONLY logs a Deny, lets it through",
+                            "Unreadable flag counts as drained"]),
+        ],
+    },
 }

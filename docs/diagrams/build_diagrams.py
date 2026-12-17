@@ -1377,7 +1377,54 @@ def day28(bare: bool = False) -> Path:
 
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 5: day5, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 23: day23, 24: day24, 25: day25, 26: day26, 27: day27, 28: day28}
+def day29(bare: bool = False) -> Path:
+    d = Diagram("day29-test-the-stop", 1500, 940, bare=bare)
+    d.title("TrueMargin day 29: one switch that stops every agent, and a drain that hands their work to people",
+            "Stop: a Cedar forbid on the Gateways' policy engine. Drain: an AppConfig flag the agent-starting Lambdas read")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 220, 100, 1110, 640, "cloud")
+    d.client("stopper", "Anyone on the inbox<br>pulls the switch,<br>alone, with a reason", 60, 180)
+    d.client("restart", "Controller + a second<br>person restart it,<br>with MFA and checks", 1390, 180)
+
+    d.icon("engine", "AgentCore Policy engine<br>day 23's, plus stop_&lt;gateway&gt;<br>forbid (principal, action, gateway)",
+           "bedrock_agentcore", 440, 180)
+    d.icon("gws", "AgentCore Gateways<br>triage, supplier comms,<br>reviewer: every tool Deny", "bedrock_agentcore", 760, 180)
+    d.icon("agents", "AgentCore Runtime<br>triage, comms, reviewer,<br>delay impact", "bedrock_agentcore", 1080, 180)
+
+    d.icon("flag", "AWS AppConfig<br>drain_agents on,<br>with the reason", "appconfig", 440, 400)
+    d.icon("starters", "Lambda x5<br>triage api/worker, comms api/worker,<br>delay impact: skip the agent", "lambda", 760, 400)
+    d.icon("db", "Aurora (Data API)<br>exception inbox:<br>owner, evidence, note", "aurora", 1080, 400)
+
+    d.icon("sched", "Amazon EventBridge<br>every 15 minutes", "eventbridge", 300, 600)
+    d.icon("drain", "Step Functions<br>truemargin-agent-drain<br>find, hand over, verify", "step_functions", 580, 600)
+    d.icon("drainfn", "Lambda<br>truemargin-agent-drain", "lambda", 860, 600)
+
+    d.edge("stopper", "engine", "CreatePolicy", "1", exit_=(1, 0.3), entry=(0, 0.3))
+    d.edge("engine", "gws", "", "2")
+    d.edge("gws", "agents", "no tool call reaches a tool", "", dashed=True)
+    d.edge("stopper", "flag", "StartDeployment", "3", exit_=(1, 0.75), entry=(0, 0.5),
+           points=[(300, 225), (300, 430)], badge_at=0.2)
+    d.edge("flag", "starters", "", "4")
+    d.edge("starters", "db", "409, note: owner decides", "5", badge_at=-0.85)
+    d.edge("sched", "drain", "", "6")
+    d.edge("drain", "drainfn", "", "7")
+    d.edge("drainfn", "db", "withdraw, comment", "8", exit_=(1, 0.5), entry=(1, 0.5),
+           points=[(1240, 630), (1240, 430)], badge_at=-0.7)
+    d.edge("restart", "engine", "DeletePolicy stop_*, then drain off", "9", dashed=True, exit_=(0.5, 0),
+           entry=(0.5, 0), points=[(1420, 140), (470, 140)], badge_at=-0.2)
+
+    d.note("<b>What stops</b>: every tool call at every Gateway whose engine holds the stop and is in ENFORCE.<br>"
+           "In LOG_ONLY the Deny is only logged: the first game day finds triage there. The delay agent has<br>"
+           "no tools, so drain is its only stop. Day 26 payments and day 20's QuickBooks outbox have no agent.", 40, 770, 690, 80)
+    d.note("<b>What drains</b>: nothing asks an agent. A proposal nobody has looked at is withdrawn; every<br>"
+           "exception an agent held goes to its owner with the agent's evidence. Day 24 approvals already<br>"
+           "wait for a person and are left alone. Restart: two people, one the controller, four checks.", 760, 770, 600, 80)
+    d.note("<b>Steps</b>: 1 add the stop policies 2 the engine denies at every Gateway 3 turn drain on 4 the five Lambdas "
+           "read it 5 they refuse the ask and note it 6 the sweep 7 the drain steps 8 hand each held exception to its "
+           "owner 9 restart, by two people: take the stop policies off, then turn drain off", 40, 860, 1320, 56)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 5: day5, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 23: day23, 24: day24, 25: day25, 26: day26, 27: day27, 28: day28, 29: day29}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

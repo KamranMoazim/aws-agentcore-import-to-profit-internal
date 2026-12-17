@@ -12,7 +12,7 @@ import logging
 import os
 import uuid
 
-from db import delay_service
+from db import agent_switch_aws, delay_service
 
 log = logging.getLogger()
 log.setLevel(logging.INFO)
@@ -72,7 +72,8 @@ def handler(event, _context=None, *, db=None, shop=..., agent=...):
         shop = shop_from_secret() if os.environ.get("SHOPIFY_SECRET_ARN") else None
     if agent is ...:
         arn = os.environ.get("AGENT_RUNTIME_ARN")
-        agent = agentcore_call(arn, delay_id) if arn else None
+        # day 29: while drained the facts are stored for a person, as when no agent is configured
+        agent = agentcore_call(arn, delay_id) if arn and not agent_switch_aws.agents_drained() else None
     out = delay_service.explain(db, delay_id, ref, shop, agent)
     log.info("delay %s on %s: %s", delay_id, ref, out["status"])
     return {"shipmentRef": ref, "delayId": delay_id, "impactId": out["impactId"], "status": out["status"],

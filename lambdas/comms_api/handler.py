@@ -18,7 +18,7 @@ import urllib.parse
 import urllib.request
 import uuid
 
-from db import comms_repo, exceptions_repo
+from db import agent_switch_aws, agent_switch_repo, comms_repo, exceptions_repo
 from db.runtime import data_api_from_env
 from truemargin.comms import letters
 from truemargin.exceptions import lifecycle
@@ -120,6 +120,8 @@ def _exception_route(event, actor, db, route: str) -> dict:
     facts = comms_repo.letter_facts(db, row["id"], kind)
     if facts["missing"]:
         return _resp(409, {"errors": [f"the letter can't be written yet: {', '.join(facts['missing'])} missing"]})
+    if agent_switch_aws.agents_drained():             # day 29: agents are stopped; a person writes it
+        return _resp(409, {"errors": [agent_switch_aws.MESSAGE], "drained": True})
     token = bearer(event)
     if not token:
         return _resp(401, {"errors": ["sign in again"]})
@@ -187,6 +189,8 @@ def worker(event, _context=None):
     db = database()
     ex_id, kind = int(event["exceptionId"]), event["kind"]
     title = letters.get(kind).title
+    if agent_switch_aws.agents_drained():             # day 29: stopped after the ask was queued
+        return agent_switch_repo.note_drained(db, ex_id, "agent:supplier-comms", event.get("askedBy"))
     try:
         answer = invoke_agent(event["token"], ex_id, kind)
         drafts = [r for r in comms_repo.letters_for(db, ex_id) if r["kind"] == kind and r["status"] == "drafted"]

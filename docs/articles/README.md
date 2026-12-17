@@ -448,3 +448,18 @@ I tagged every agent span with its shipment and exception.
 - untagged spend shows up, it doesn't vanish
 Day 28 of 30 👇
 ```
+
+## 29. [Test the Stop, Not Just the Start - a Cedar Kill Switch, AppConfig Drain Mode and a Game Day for AI Agents](29-test-the-stop-not-just-the-start.md)
+
+![Cover 29](covers/cover-29.png)
+
+Share post:
+
+```
+I built a stop switch for 4 AI agents, then tested it on a calm day.
+Every policy check passed. The stop did nothing.
+- the engine was in LOG_ONLY: it logs a Deny, lets the call through
+- drain hands 38 exception types to their owners
+- one person stops, two restart
+Day 29 of 30 👇
+```

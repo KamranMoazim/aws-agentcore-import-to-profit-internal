@@ -20,6 +20,7 @@ from db import migrate
 from truemargin_stack.bundle import lambda_code
 from truemargin_stack.data_stack import DB_NAME, DataStack
 from truemargin_stack.delays import Delays
+from truemargin_stack.agent_switch import AgentStop, AgentSwitchStack
 from truemargin_stack.approvals import Approvals
 from truemargin_stack.comms import CommsStack
 from truemargin_stack.documents import DocumentPipeline
@@ -193,6 +194,25 @@ class AppStack(Stack):
                                       model_id=self.node.try_get_context("agent_model_id"))
         self.comms = self.comms_stack.comms
         self.comms_stack.node.add_dependency(self.schema)
+
+        # Day 29: one switch for every agent. Drain is an AppConfig flag the three agent-starting Lambdas
+        # read (nested stack); the stop is a Cedar forbid on day 23's policy engine.
+        self.agent_switch = AgentSwitchStack(self, "AgentSwitch", fn=fn,
+                                             policy_engine_arn=self.triage.policy_engine.attr_policy_engine_arn,
+                                             drain=self.node.try_get_context("agent_drain") == "on")
+        self.agent_switch.node.add_dependency(self.schema)
+        for f in (self.triage.api_fn, self.triage.worker_fn, self.comms.api_fn, self.comms.worker_fn,
+                  self.delays.impact_fn):
+            self.agent_switch.grant_read(f)
+        self.agent_stop = AgentStop(
+            self, "AgentStop", engine=self.triage.policy_engine,
+            gateways={"triage": (self.triage.gateway.attr_gateway_arn, None, self.triage.gateway),
+                      "supplier_comms": (self.comms.gateway.attr_gateway_arn, self.comms.node.find_child("GatewayRole"),
+                                         self.comms.gateway),
+                      "document_reviewer": (self.reviewer.gateway.gateway_arn, self.reviewer.gateway.role,
+                                            self.reviewer.gateway.node.default_child)},
+            mode=self.node.try_get_context("agent_switch_gateways") or "triage",
+            stop=self.node.try_get_context("agent_stop") == "on")
 
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:
