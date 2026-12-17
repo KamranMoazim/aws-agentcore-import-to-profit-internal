@@ -29,3 +29,6 @@ replay-shopify:
 
 live-mercury:
 	python3 scripts/live_mercury.py
+
+evals:
+	python3 scripts/run_evals.py

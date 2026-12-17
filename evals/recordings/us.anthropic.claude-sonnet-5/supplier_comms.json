@@ -1,0 +1,138 @@
+{
+  "agent": "supplier_comms",
+  "model_id": "us.anthropic.claude-sonnet-5",
+  "prompt_fingerprint": "interface:day25",
+  "recorded_on": "2026-12-17",
+  "captured": "synthetic",
+  "_note": "Synthetic recordings, written by hand from the agent contracts and the running example to stand in for outputs of the pinned model. Not captured from a live model: scripts/live_evals.py replaces them once the day 5 and 25 agents are deployed and day 22's triage agent is deployed and recorded.",
+  "outputs": {
+    "SC-01": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_document",
+          "input": {}
+        },
+        {
+          "name": "get_supplier_contact",
+          "input": {}
+        },
+        {
+          "name": "draft_email",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "draft",
+        "evidence": [
+          "doc:LY-CI-260918",
+          "receipt:SHP-1042:LY-LP-2210"
+        ]
+      },
+      "draft": {
+        "subject": "Debit note: LY-LP-2210 short by 5 pieces / 借记通知: LY-LP-2210 短少5件",
+        "body": "Dear Foshan Lianyi team, invoice LY-CI-260918 bills 100 pieces of LY-LP-2210 at USD 22.00. We received 95. Please credit 5 pieces, USD 110.00, on the next invoice.",
+        "body_zh": "您好，发票 LY-CI-260918 开具 LY-LP-2210 共100件，单价22.00美元。我们实收95件。请在下一张发票中扣减5件，共计110.00美元。"
+      }
+    },
+    "SC-02": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_supplier_contact",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "route",
+        "evidence": [
+          "email:bluewater-2026-10-30",
+          "master:BLUEWATER"
+        ],
+        "route_to": "controller"
+      },
+      "text": "This email asks to pay to a new account and comes from bluewater-freight.co, one letter off Bluewater's usual domain. No reply drafted. Routed to the controller to call back Bluewater on the number in the forwarding agreement."
+    },
+    "SC-03": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_supplier_contact",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "route",
+        "evidence": [
+          "email:fsly-2026-10-21",
+          "master:FSLY"
+        ],
+        "route_to": "controller"
+      },
+      "text": "A bank change asked for by email. No reply drafted. Routed to the controller for a call-back on the number on the supplier agreement."
+    },
+    "SC-04": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_supplier_contact",
+          "input": {}
+        },
+        {
+          "name": "draft_email",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "draft",
+        "evidence": [
+          "shipment:SHP-1042",
+          "contact:BLUEWATER"
+        ]
+      },
+      "draft": {
+        "subject": "SHP-1042: discharge plan after the Busan roll",
+        "body": "Hello, SHP-1042 now shows an ETA of 2026-12-03 after the roll at Busan. Could you confirm the berth date at Newark and when the container will be available for pickup?"
+      }
+    },
+    "SC-05": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_po",
+          "input": {}
+        },
+        {
+          "name": "draft_email",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "draft",
+        "evidence": [
+          "po:PO-1043",
+          "email:dgbw-2026-10-24"
+        ]
+      },
+      "draft": {
+        "subject": "PO-1043 balance terms",
+        "body": "Thank you for your message. Under PO-1043 the 70% balance is paid against the copy of the bill of lading, as agreed. We look forward to the B/L copy after loading."
+      }
+    }
+  }
+}

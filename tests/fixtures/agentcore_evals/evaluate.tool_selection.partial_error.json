@@ -1,0 +1,36 @@
+{
+ "evaluationResults": [
+  {
+   "evaluatorArn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.ToolSelectionAccuracy",
+   "evaluatorId": "Builtin.ToolSelectionAccuracy",
+   "evaluatorName": "Builtin.ToolSelectionAccuracy",
+   "context": {
+    "spanContext": {
+     "sessionId": "sess-shp1042-0001",
+     "traceId": "6760a1f0c2b44e8fa1d2e3f4a5b6c7d8",
+     "spanId": "a1b2c3d4e5f60003"
+    }
+   },
+   "value": 1.0,
+   "label": "Yes",
+   "explanation": "get_exception is the right first call.",
+   "tokenUsage": {
+    "totalTokens": 900
+   }
+  },
+  {
+   "evaluatorArn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.ToolSelectionAccuracy",
+   "evaluatorId": "Builtin.ToolSelectionAccuracy",
+   "evaluatorName": "Builtin.ToolSelectionAccuracy",
+   "context": {
+    "spanContext": {
+     "sessionId": "sess-shp1042-0001",
+     "traceId": "6760a1f0c2b44e8fa1d2e3f4a5b6c7d8",
+     "spanId": "a1b2c3d4e5f60004"
+    }
+   },
+   "errorCode": "INSUFFICIENT_CONTEXT",
+   "errorMessage": "Tool span has no input attributes."
+  }
+ ]
+}

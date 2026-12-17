@@ -1,0 +1,23 @@
+{
+ "evaluationResults": [
+  {
+   "evaluatorArn": "arn:aws:bedrock-agentcore:::evaluator/Builtin.Helpfulness",
+   "evaluatorId": "Builtin.Helpfulness",
+   "evaluatorName": "Builtin.Helpfulness",
+   "context": {
+    "spanContext": {
+     "sessionId": "sess-shp1042-0001",
+     "traceId": "6760a1f0c2b44e8fa1d2e3f4a5b6c7d8"
+    }
+   },
+   "value": 0.83,
+   "label": "Very Helpful",
+   "explanation": "The response names the shortfall, the amount and who decides.",
+   "tokenUsage": {
+    "inputTokens": 1840,
+    "outputTokens": 96,
+    "totalTokens": 1936
+   }
+  }
+ ]
+}

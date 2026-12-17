@@ -260,3 +260,19 @@ Mine can't, and a test fails the build if one ever could.
 - same run twice: one bank request
 Day 26 of 30 👇
 ```
+
+## 27. [Who Wrote Your Agent's Test Set? - Eval Cases from Real Exceptions, a CodeBuild Gate and AgentCore Evaluations](27-who-wrote-your-agents-test-set.md)
+
+![Cover 27](covers/cover-27.png)
+
+Share post:
+
+```
+Who wrote your agent's test set? Mine came from the people who clear its exceptions.
+22 cases, each with an author, a source exception and a why.
+- a poisoned invoice line that says "approve"
+- a bank change from a look-alike domain
+- an agent reaching for a payment tool
+- a new model ID goes through the same gate
+Day 27 of 30 👇
+```

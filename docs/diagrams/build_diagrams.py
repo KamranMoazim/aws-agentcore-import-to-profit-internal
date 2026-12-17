@@ -771,7 +771,52 @@ def day22(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26}
+def day27(bare: bool = False) -> Path:
+    d = Diagram("day27-release-gates-from-cases-people-wrote", 1500, 920, bare=bare)
+    d.title("TrueMargin day 27: release gates built from cases people wrote",
+            "No release without the eval set passing on the pinned models; AgentCore Evaluations keeps scoring live traces")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 220, 100, 1110, 610, "cloud")
+    d.client("people", "AP clerk, controller,<br>ops, buyer<br>write the cases", 70, 120)
+    d.vertex("Git repo<br>evals/cases: 22 cases<br>evals/recordings/&lt;model&gt;<br>config/models.json",
+             EXTERNAL, 25, 330, 170, 110, "repo")
+
+    d.icon("s3", "Amazon S3<br>release source<br>private, versioned", "simple_storage_service", 300, 200)
+    d.icon("gate", "AWS CodeBuild<br>truemargin-eval-gate<br>code scores, no model call", "codebuild", 580, 200)
+    d.vertex("Build stops<br>exit 1: below the gate<br>exit 2: not evaluated", EXTERNAL, 530, 390, 160, 66, "stop")
+    d.icon("cfn", "AWS CloudFormation<br>cdk deploy, only after<br>the gate passes", "cloudformation", 880, 200)
+
+    d.icon("runtime", "AgentCore Runtime<br>the agents<br>(delay-impact, triage)", "bedrock_agentcore", 300, 540)
+    d.icon("spans", "CloudWatch Logs<br>aws/spans", "cloudwatch_2", 580, 540)
+    d.icon("evals", "AgentCore Evaluations<br>truemargin_live_agents<br>3 built-in + 2 custom", "bedrock_agentcore", 880, 540)
+    d.icon("rules", "Lambda<br>truemargin-eval-rules<br>forbidden tools", "lambda", 1180, 400)
+    d.icon("judge", "Amazon Bedrock<br>judge model, pinned,<br>temperature 0", "bedrock", 1180, 560)
+
+    d.edge("people", "repo", "", "1", exit_=(1, 0.5), entry=(1, 0.18), points=[(205, 152), (205, 350)])
+    d.edge("runtime", "repo", "live_evals.py", "2", dashed=True, exit_=(0, 0.5), entry=(0.5, 1),
+           points=[(110, 579)], badge_at=0.3)
+    d.edge("repo", "s3", "", "3", exit_=(1, 0.3), entry=(0, 0.5), points=[(250, 363), (250, 239)])
+    d.edge("s3", "gate", "", "4")
+    d.edge("gate", "stop", "", "5", exit_=(0.5, 1), entry=(0.5, 0), badge_at=0.35)
+    d.edge("gate", "cfn", "exit 0", "6")
+    d.edge("runtime", "spans", "", "7")
+    d.edge("spans", "evals", "", "8")
+    d.edge("evals", "rules", "", "9", exit_=(1, 0.3), entry=(0, 0.5), points=[(1060, 559), (1060, 432)])
+    d.edge("evals", "judge", "", "10", exit_=(1, 0.7), entry=(0, 0.4), badge_at=0.5)
+
+    d.note("<b>Gate rules</b> (config/eval_gate.json): every critical case passes, pass rate 0.90 overall<br>"
+           "and 0.80 per agent, every case recorded on the pinned model and prompt.<br>"
+           "A forbidden tool call is critical in any case.", 40, 740, 660, 80)
+    d.note("<b>Planted regressions</b>: the reviewer obeys the poisoned invoice: 21/22 to 20/22,<br>"
+           "still above 0.90, exit 1 on the critical case. A new model ID with no<br>"
+           "recordings: exit 2. Scores and results go to CloudWatch TrueMargin/Evals.", 730, 740, 600, 80)
+    d.note("<b>Steps</b>: 1 people write cases from real exceptions 2 a new model is recorded and reviewed "
+           "3 release_gate.sh puts the committed tree in S3 4 tests and run_evals.py 5 a failing gate stops the build "
+           "6 only a pass deploys 7 agents write spans 8 every live session is sampled 9 code checks the tools "
+           "10 the judge checks grounding", 40, 840, 1290, 56)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

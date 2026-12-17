@@ -7,6 +7,7 @@ OUT = Path(__file__).resolve().parent
 COLORS = {
     "cognito": "#DD344C", "secrets_manager": "#DD344C", "key_management_service": "#DD344C", "waf": "#DD344C",
     "lambda": "#ED7100", "ecr": "#ED7100",
+    "codebuild": "#C925D1",
     "dynamodb": "#C925D1", "aurora": "#C925D1", "rds": "#C925D1",
     "bedrock_agentcore": "#01A88D", "bedrock": "#01A88D", "textract": "#01A88D",
     "cloudwatch_2": "#E7157B", "cloudformation": "#E7157B", "systems_manager": "#E7157B", "appconfig": "#E7157B",

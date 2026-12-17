@@ -34,6 +34,7 @@ SERVICE_SVG = {
     "bedrock_agentcore": "AmazonBedrockAgentCore",
     "bedrock": "AmazonBedrock",
     "cloudwatch_2": "AmazonCloudWatch",
+    "codebuild": "AWSCodeBuild",
     "cloudfront": "AmazonCloudFront",
     "simple_storage_service": "AmazonSimpleStorageService",
     "api_gateway": "AmazonAPIGateway",

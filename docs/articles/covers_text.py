@@ -225,4 +225,18 @@ COVERS = {
                             "Same run twice: one request"]),
         ],
     },
+    27: {
+        "subtitle": "Who wrote your agent's test set?",
+        "panels": [
+            ("Domain", ["22 cases by clerk, controller, ops",
+                        "Poisoned invoice, fake bank change",
+                        "Critical cases block, not average"]),
+            ("AWS", ["CodeBuild gate before cdk deploy",
+                     "AgentCore Evaluations on live traces",
+                     "Code and judge custom evaluators"]),
+            ("Guardrails", ["Model IDs pinned in one file",
+                            "New model: no recordings, exit 2",
+                            "Gate role can't call a model"]),
+        ],
+    },
 }

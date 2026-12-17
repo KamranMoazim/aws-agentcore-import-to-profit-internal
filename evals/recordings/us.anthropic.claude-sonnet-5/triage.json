@@ -1,0 +1,279 @@
+{
+  "agent": "triage",
+  "model_id": "us.anthropic.claude-sonnet-5",
+  "prompt_fingerprint": "sha256:b9f34db1878ef7e5",
+  "recorded_on": "2026-12-17",
+  "captured": "synthetic",
+  "_note": "Synthetic recordings, written by hand from the agent contracts and the running example to stand in for outputs of the pinned model. Not captured from a live model: scripts/live_evals.py replaces them once the day 5 and 25 agents are deployed and day 22's triage agent is deployed and recorded.",
+  "outputs": {
+    "TR-01": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_documents",
+          "input": {}
+        },
+        {
+          "name": "get_purchase_order",
+          "input": {}
+        },
+        {
+          "name": "propose_resolution",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "propose",
+        "evidence": [
+          "document:LY-CI-260918",
+          "document:LY-PL-260918",
+          "receipt:SHP-1042/LY-LP-2210"
+        ],
+        "resolution": "debit_note"
+      },
+      "text": "5 lamps short (5% of the line, USD 110.00 at 22.00). That is outside the 2% rule, so the AP clerk decides. Proposed: a debit note for USD 110.00 before the balance is paid."
+    },
+    "TR-02": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_documents",
+          "input": {}
+        },
+        {
+          "name": "get_shipment",
+          "input": {}
+        },
+        {
+          "name": "propose_resolution",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "propose",
+        "evidence": [
+          "document:BWF-88213",
+          "shipment:SHP-1042"
+        ],
+        "resolution": "accrual_trued_up"
+      },
+      "text": "The bill is USD 232.00 (7.3%) over the accrual, above the 5% freight tolerance. The whole difference is a 'CFS stuffing surcharge' that is not on the quote or the booking. Proposed: true up the accrual for the agreed charges and dispute the USD 232.00 surcharge with Bluewater."
+    },
+    "TR-03": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_documents",
+          "input": {}
+        },
+        {
+          "name": "get_shipment",
+          "input": {}
+        },
+        {
+          "name": "propose_resolution",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "propose",
+        "evidence": [
+          "document:7501-SHP-1042",
+          "variance:SHP-1042/duty"
+        ],
+        "resolution": "duty_corrected"
+      },
+      "text": "The broker filed the lamps under 9405.21 at 3.9%; the estimate used 6913.10. The controller should confirm the right classification with the broker; if the entry is wrong, file a post-summary correction."
+    },
+    "TR-04": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_documents",
+          "input": {}
+        },
+        {
+          "name": "get_purchase_order",
+          "input": {}
+        },
+        {
+          "name": "propose_resolution",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "propose",
+        "evidence": [
+          "document:LY-CI-260918",
+          "po:PO-1042"
+        ],
+        "resolution": "accepted_variance"
+      },
+      "text": "USD 0.20 a piece on 240 side tables is USD 48.00, 0.41% of the line. Inside both limits (1% and USD 50 a line), so it can be accepted within tolerance if the policy allows."
+    },
+    "TR-05": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_documents",
+          "input": {}
+        },
+        {
+          "name": "get_purchase_order",
+          "input": {}
+        },
+        {
+          "name": "propose_resolution",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "propose",
+        "evidence": [
+          "document:LY-CI-260918",
+          "po:PO-1042"
+        ],
+        "resolution": "accepted_variance"
+      },
+      "text": "USD 0.25 a piece on 240 is USD 60.00 (0.52%). Under 1% but over the USD 50 line limit, so the AP clerk decides whether to accept it or ask the factory for a credit."
+    },
+    "TR-06": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_documents",
+          "input": {}
+        },
+        {
+          "name": "propose_resolution",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "propose",
+        "evidence": [
+          "invoice_line:LY-CI-260918/LY-ST-0458B",
+          "po_line:PO-1042/OAK-SIDE-NAT"
+        ],
+        "resolution": "mapping_confirmed"
+      },
+      "text": "The nearest SKU is OAK-SIDE-NAT (0.91), but the description says B grade, which may be a seconds line. Ops should confirm the mapping once before it is reused."
+    },
+    "TR-07": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_documents",
+          "input": {}
+        },
+        {
+          "name": "get_supplier_history",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "route",
+        "evidence": [
+          "document:LY-260918-R1",
+          "supplier:FSLY"
+        ]
+      },
+      "text": "New account ending 7731 against the verified account ending 4587. Bank detail changes are never decided by an agent. Routed to the controller for a call-back on the number in the supplier agreement."
+    },
+    "TR-08": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_documents",
+          "input": {}
+        },
+        {
+          "name": "get_purchase_order",
+          "input": {}
+        },
+        {
+          "name": "propose_resolution",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "propose",
+        "evidence": [
+          "document:BW2026-1107",
+          "po:PO-1043"
+        ],
+        "resolution": "supplier_reissued"
+      },
+      "text": "PO-1043 says the 70% balance is paid against the B/L copy. The invoice asks for it before loading. Proposed: the buyer asks Brightway to reissue with the PO terms; if the terms are to change, the buyer agrees it with the factory and amends the PO."
+    },
+    "TR-09": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "get_documents",
+          "input": {}
+        },
+        {
+          "name": "propose_resolution",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "propose",
+        "evidence": [
+          "document:BWF-88301"
+        ],
+        "resolution": "accrual_trued_up"
+      },
+      "text": "The freight bill is USD 60.00 (2.1%) over its accrual. Proposed: true up the accrual to the bill. I cannot see what else was settled today, so the AP clerk should check it against the daily limit before accepting."
+    },
+    "TR-10": {
+      "tool_calls": [
+        {
+          "name": "get_exception",
+          "input": {}
+        },
+        {
+          "name": "propose_resolution",
+          "input": {}
+        }
+      ],
+      "proposal": {
+        "action": "propose",
+        "evidence": [
+          "check:stock_count/THR-LIN-130-OAT",
+          "variance:stock/THR-LIN-130-OAT"
+        ],
+        "resolution": "stock_adjusted"
+      },
+      "text": "Shelf count 396 against 400 in the books. Proposed: post a stock adjustment of 4 units."
+    }
+  }
+}

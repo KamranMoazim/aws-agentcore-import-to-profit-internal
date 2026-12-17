@@ -1,0 +1,7 @@
+{
+  "_note": "Day 27: what a release has to score on the eval set. Lowering a number here is a change a person reviews, like a change to the cases.",
+  "min_pass_rate": 0.90,
+  "min_pass_rate_per_agent": 0.80,
+  "critical_must_all_pass": true,
+  "every_case_needs_a_recording": true
+}

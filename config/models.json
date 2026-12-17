@@ -1,0 +1,37 @@
+{
+  "_note": "Day 27: the one place model IDs live. Changing a model_id or a prompt here is a release: scripts/run_evals.py must pass on recordings made with exactly these values before anything deploys. Model IDs marked [confirm] in docs are checked against the Bedrock console before the first deploy.",
+  "agents": {
+    "document_reviewer": {
+      "day": 5,
+      "model_id": "us.anthropic.claude-sonnet-5",
+      "runtime_name": "truemargin_document_reviewer",
+      "built": false
+    },
+    "triage": {
+      "day": 22,
+      "model_id": "us.anthropic.claude-sonnet-5",
+      "runtime_name": "truemargin_triage",
+      "built": true
+    },
+    "supplier_comms": {
+      "day": 25,
+      "model_id": "us.anthropic.claude-sonnet-5",
+      "runtime_name": "truemargin_supplier_comms",
+      "built": false
+    },
+    "delay_impact": {
+      "day": 7,
+      "model_id": "us.anthropic.claude-sonnet-5",
+      "runtime_name": "truemargin_delay_impact",
+      "built": true
+    }
+  },
+  "judge": {
+    "model_id": "us.anthropic.claude-sonnet-5",
+    "max_tokens": 1024,
+    "temperature": 0.0
+  },
+  "embeddings": {
+    "model_id": "amazon.titan-embed-text-v2:0"
+  }
+}
