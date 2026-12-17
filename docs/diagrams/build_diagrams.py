@@ -291,7 +291,51 @@ def day11(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 11: day11, 16: day16}
+def day17(bare: bool = False) -> Path:
+    d = Diagram("day17-every-event-is-a-journal-entry", 1500, 900, bare=bare)
+    d.title("TrueMargin day 17: every event in the container's life is a journal entry",
+            "Posting rules as data: event type to journal template, posted once per event ID")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 200, 100, 1080, 600, "cloud")
+    d.vertex("Days 6-15 producers<br>Deposit Paid, Loaded On<br>Board, Goods Received ...", EXTERNAL, 10, 170, 175, 80,
+             "producers")
+    d.client("controller", "Controller<br>works the<br>exception inbox", 60, 590)
+
+    d.icon("bus", "Amazon EventBridge<br>default bus, rule:<br>source truemargin,<br>7 detail-types", "eventbridge",
+           300, 180)
+    d.icon("queue", "Amazon SQS<br>truemargin-posting<br>retry for ~1 hour", "sqs", 560, 180)
+    d.icon("dlq", "Amazon SQS<br>dead-letter queue", "sqs", 560, 400, "right")
+    d.icon("posting", "Posting Lambda<br>advisory lock, facts,<br>rule, post", "lambda", 820, 180)
+    d.icon("aurora", "Aurora PostgreSQL<br>ledger.journal_entry<br>ledger.journal_line<br>ops.exception",
+           "aurora", 1100, 400)
+
+    d.edge("producers", "bus", "", "1")
+    d.edge("bus", "queue", "", "2")
+    d.edge("queue", "posting", "batch of 1", "3")
+    d.edge("posting", "aurora", "facts + entry,<br>one transaction", "4", exit_=(1, 0.5), entry=(0.5, 0),
+           points=[(1130, 210)])
+    d.edge("posting", "queue", "not ready: back to the queue", "5", dashed=True, exit_=(0.5, 0), entry=(0.5, 0),
+           points=[(850, 135), (590, 135)], badge_at=-0.5)
+    d.edge("queue", "dlq", "after 20 tries", "", dashed=True)
+    d.edge("posting", "aurora", "never postable:<br>ops.exception", "6", dashed=True, exit_=(0.5, 1), entry=(0, 0.5),
+           points=[(850, 430)], badge_at=-0.4)
+    d.edge("controller", "aurora", "", "7", dashed=True, exit_=(1, 0.5), entry=(0.5, 1), points=[(1130, 620)])
+
+    d.note("<b>Rules are data.</b> Loaded On Board: Dr Goods in transit, Cr Supplier deposits<br>"
+           "(at what they cost), Cr Accounts payable (the 70%). Each rule names its lines;<br>"
+           "the only code per rule is the arithmetic that fills them.",
+           40, 720, 610, 80)
+    d.note("<b>Answered from the key first.</b> A redelivered receipt is found by its<br>"
+           "event ID before the rule runs again: by then nothing is in transit,<br>"
+           "and recomputing would wait forever.",
+           680, 720, 600, 80)
+    d.note("<b>Steps</b>: 1 a module puts a business event 2 the rule matches 3 one message at a time "
+           "4 read the books, fill the template, post 5 earlier event missing: try later 6 bad event: a person "
+           "7 the controller resolves it",
+           40, 820, 1240, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 11: day11, 16: day16, 17: day17}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

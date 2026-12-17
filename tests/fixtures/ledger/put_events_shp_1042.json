@@ -1,0 +1,42 @@
+[
+ {
+  "Source": "truemargin",
+  "DetailType": "Deposit Paid",
+  "Detail": "{\"event_id\":\"pay:MCY-260905-01\",\"po_number\":\"PO-1042\",\"supplier_code\":\"FSLY\",\"paid_on\":\"2026-09-05\",\"currency\":\"USD\",\"amount\":\"4152.00\"}"
+ },
+ {
+  "Source": "truemargin",
+  "DetailType": "Deposit Paid",
+  "Detail": "{\"event_id\":\"pay:MCY-260908-01\",\"po_number\":\"PO-1043\",\"supplier_code\":\"DGBW\",\"paid_on\":\"2026-09-08\",\"currency\":\"CNY\",\"amount\":\"13290.00\",\"usd_paid\":\"1865.26\"}"
+ },
+ {
+  "Source": "truemargin",
+  "DetailType": "Loaded On Board",
+  "Detail": "{\"event_id\":\"bl:BWFSZX26100817\",\"shipment_ref\":\"SHP-1042\",\"bl_number\":\"BWFSZX26100817\",\"on_board_date\":\"2026-10-28\",\"pos\":[{\"po_number\":\"PO-1042\",\"supplier_code\":\"FSLY\",\"currency\":\"USD\",\"goods_value\":\"13840.00\",\"deposit\":\"4152.00\"},{\"po_number\":\"PO-1043\",\"supplier_code\":\"DGBW\",\"currency\":\"CNY\",\"goods_value\":\"44300.00\",\"deposit\":\"13290.00\",\"rate\":\"7.1600\",\"rate_date\":\"2026-10-24\"}]}"
+ },
+ {
+  "Source": "truemargin",
+  "DetailType": "Costs Accrued",
+  "Detail": "{\"event_id\":\"accrual:SHP-1042:departure\",\"shipment_ref\":\"SHP-1042\",\"accrued_on\":\"2026-10-28\",\"freight\":\"4200.00\",\"duty\":\"5600.00\",\"mpf\":\"69.40\",\"hmf\":\"25.05\"}"
+ },
+ {
+  "Source": "truemargin",
+  "DetailType": "Balance Paid",
+  "Detail": "{\"event_id\":\"pay:MCY-261030-01\",\"po_number\":\"PO-1042\",\"supplier_code\":\"FSLY\",\"paid_on\":\"2026-10-30\",\"currency\":\"USD\",\"amount\":\"9688.00\"}"
+ },
+ {
+  "Source": "truemargin",
+  "DetailType": "Entry Summary Filed",
+  "Detail": "{\"event_id\":\"7501:KCB-2611274\",\"shipment_ref\":\"SHP-1042\",\"entry_number\":\"KCB-2611274\",\"filed_on\":\"2026-11-27\",\"duty\":\"5627.73\",\"mpf\":\"69.40\",\"hmf\":\"25.05\"}"
+ },
+ {
+  "Source": "truemargin",
+  "DetailType": "Goods Received",
+  "Detail": "{\"event_id\":\"receipt:SHP-1042\",\"shipment_ref\":\"SHP-1042\",\"received_on\":\"2026-12-02\",\"short\":[{\"po_number\":\"PO-1042\",\"supplier_code\":\"FSLY\",\"sku\":\"LAMP-CER-SAGE\",\"quantity\":5,\"claim_amount\":\"110.00\"}]}"
+ },
+ {
+  "Source": "truemargin",
+  "DetailType": "Freight Billed",
+  "Detail": "{\"event_id\":\"bill:BWF-INV-26-4471\",\"shipment_ref\":\"SHP-1042\",\"vendor\":\"Bluewater Freight\",\"bill_ref\":\"BWF-INV-26-4471\",\"billed_on\":\"2026-12-28\",\"amount\":\"4485.00\",\"final\":true}"
+ }
+]

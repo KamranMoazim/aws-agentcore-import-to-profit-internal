@@ -50,6 +50,7 @@ SERVICE_SVG = {
     "systems_manager": "AWSSystemsManager",
     "appconfig": "AWSAppConfig",
     "budgets": "AWSBudgets",
+    "sqs": "AmazonSimpleQueueService",
 }
 
 GROUP_SVG = {

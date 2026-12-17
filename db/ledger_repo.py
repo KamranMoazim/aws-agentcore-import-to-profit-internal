@@ -59,12 +59,13 @@ def post(db: Executor, entry: ledger.Entry) -> Posted:
         with db.transaction() as tx:
             rows = tx.execute("""
                 INSERT INTO ledger.journal_entry (idempotency_key, request_hash, entry_date, description,
-                                                  source, source_ref, reversal_of)
-                VALUES (:key, :hash, :d, :descr, :src, :ref, :rev)
+                                                  source, source_ref, reversal_of, event_hash)
+                VALUES (:key, :hash, :d, :descr, :src, :ref, :rev, :ev)
                 ON CONFLICT (idempotency_key) DO NOTHING
                 RETURNING id""",
                 {"key": entry.key, "hash": h, "d": entry.entry_date, "descr": entry.description,
-                 "src": entry.source, "ref": entry.source_ref, "rev": entry.reversal_of})
+                 "src": entry.source, "ref": entry.source_ref, "rev": entry.reversal_of,
+                 "ev": entry.meta.get("event_hash")})
             if not rows:
                 first = tx.execute("SELECT id, request_hash FROM ledger.journal_entry WHERE idempotency_key = :k",
                                    {"k": entry.key})[0]
@@ -142,9 +143,8 @@ def trial_balance(db: Executor, as_of: date | None = None) -> list[ledger.Balanc
 
 def balance(db: Executor, account: str, as_of: date | None = None, **dims) -> Money:
     """An account's balance on its normal side, in USD."""
-    acct = ledger.ACCOUNTS[account]
     tb = ledger.trial_balance(lines(db, to=as_of, account=account, **dims))
-    return Money(tb[0].balance if tb else 0, ledger.FUNCTIONAL) if acct else Money(0, ledger.FUNCTIONAL)
+    return Money(tb[0].balance if tb else 0, ledger.FUNCTIONAL)
 
 
 def tb_json(balances: list[ledger.Balance]) -> dict:

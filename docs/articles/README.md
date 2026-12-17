@@ -100,3 +100,19 @@ The $4,152 deposit is now on the books twice.
 - yuan payables keep both amounts
 Day 16 of 30 👇
 ```
+
+## 17. [Every Event in the Container's Life Is a Journal Entry - Posting Rules as Data with EventBridge, SQS and Aurora PostgreSQL](17-every-event-in-the-containers-life-is-a-journal-entry.md)
+
+![Cover 17](covers/cover-17.png)
+
+Share post:
+
+```
+The receipt event came twice.
+The second one waited an hour for goods already on the shelf.
+- 8 business events, 8 journal entries, no typing
+- posting rules are data an accountant can read
+- events wait for what they depend on
+- event ID + hash: posted once, in any order
+Day 17 of 30 👇
+```

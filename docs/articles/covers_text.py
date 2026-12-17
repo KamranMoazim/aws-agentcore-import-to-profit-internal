@@ -85,4 +85,18 @@ COVERS = {
                             "No short until the PO is closed"]),
         ],
     },
+    17: {
+        "subtitle": "Every event in the container's life is a journal entry.",
+        "panels": [
+            ("Domain", ["Deposit to transit to inventory",
+                        "Freight, duty accrued at departure",
+                        "Bills clear the estimate"]),
+            ("AWS", ["EventBridge rule to SQS",
+                     "Posting Lambda, batch of 1",
+                     "Advisory lock in Aurora"]),
+            ("Guardrails", ["Rules as data, one per event",
+                            "Waits for the events it needs",
+                            "Event ID + hash: posts once"]),
+        ],
+    },
 }

@@ -15,6 +15,7 @@ COLORS = {
     "cloudfront": "#8C4FFF",
     "simple_storage_service": "#7AA116",
     "budgets": "#7AA116",
+    "sqs": "#E7157B",
 }
 
 ICON = (
