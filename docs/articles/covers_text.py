@@ -57,6 +57,20 @@ COVERS = {
                             "Size, colour, plug checked"]),
         ],
     },
+    6: {
+        "subtitle": "One state machine per container.",
+        "panels": [
+            ("Domain", ["Master B/L is tracked, house isn't",
+                        "Discharge can come before arrival",
+                        "Last free day: demurrage starts"]),
+            ("AWS", ["Step Functions waitForTaskToken",
+                     "Webhook + Scheduler poll, one path",
+                     "HMAC route outside IAM"]),
+            ("Guardrails", ["ISO 6346 check digit at entry",
+                            "Events keyed by id: retries are free",
+                            "Each token sent back exactly once"]),
+        ],
+    },
     16: {
         "subtitle": "Port the ledger rules into the database.",
         "panels": [

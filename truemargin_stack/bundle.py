@@ -23,5 +23,7 @@ def lambda_code(handler_dir: str, shared: tuple[str, ...] = SHARED) -> lambda_.C
         shutil.rmtree(out)
     shutil.copytree(src, out, ignore=_IGNORE)
     for pkg in shared:
+        if not (ROOT / pkg).is_dir():
+            continue
         shutil.copytree(ROOT / pkg, out / pkg, ignore=_IGNORE)
     return lambda_.Code.from_asset(str(out))

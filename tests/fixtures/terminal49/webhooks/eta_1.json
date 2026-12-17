@@ -1,0 +1,65 @@
+{
+  "data": {
+    "id": "f85a80e9-a86b-5395-b9b4-65c840c42b1e",
+    "type": "webhook_notification",
+    "attributes": {
+      "id": "f85a80e9-a86b-5395-b9b4-65c840c42b1e",
+      "event": "shipment.estimated.arrival",
+      "delivery_status": "pending",
+      "created_at": "2026-11-02T03:00:00Z"
+    },
+    "relationships": {
+      "reference_object": {
+        "data": {
+          "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+          "type": "shipment"
+        }
+      },
+      "webhook": {
+        "data": {
+          "id": "ddaa6d4c-7db0-5417-a142-31709088c367",
+          "type": "webhook"
+        }
+      }
+    }
+  },
+  "included": [
+    {
+      "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+      "type": "shipment",
+      "attributes": {
+        "bill_of_lading_number": "ONEYSZXF07316500",
+        "shipping_line_scac": "ONEY",
+        "shipping_line_name": "Ocean Network Express",
+        "port_of_lading_locode": "CNYTN",
+        "port_of_discharge_locode": "USEWR",
+        "pod_eta_at": "2026-11-30T08:00:00-05:00",
+        "pod_original_eta_at": "2026-11-28T08:00:00-05:00",
+        "ref_numbers": [
+          "SHP-1042"
+        ]
+      },
+      "relationships": {
+        "containers": {
+          "data": [
+            {
+              "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+              "type": "container"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "af6cb63a-8262-5e98-9d02-01e312add19b",
+      "type": "port",
+      "attributes": {
+        "name": "Newark",
+        "code": "USEWR",
+        "state_abbr": null,
+        "country_code": "US",
+        "time_zone": "America/New_York"
+      }
+    }
+  ]
+}

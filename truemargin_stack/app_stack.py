@@ -1,5 +1,6 @@
 """App stack: document inbox, schema migrations, the PO API (day 1), the document pipeline (day 2),
-the shipment API with packing list checks (day 3), and the item API for SKU mapping (day 4)."""
+the shipment API with packing list checks (day 3), the item API for SKU mapping (day 4)
+and container tracking (day 6)."""
 from __future__ import annotations
 
 from aws_cdk import CustomResource, Duration, RemovalPolicy, Stack
@@ -20,6 +21,7 @@ from truemargin_stack.documents import DocumentPipeline
 from truemargin_stack.items import grant_embeddings
 from truemargin_stack.ledger import Books
 from truemargin_stack.receiving import Receiving
+from truemargin_stack.tracking import Tracking
 
 
 class AppStack(Stack):
@@ -113,6 +115,10 @@ class AppStack(Stack):
         # Day 11: receipts from the 3PL's Cin7 Core, checked against the packing lists.
         self.receiving = Receiving(self, "Receiving", fn=fn, api=self.api, depends_on=self.schema)
 
+        # Day 6: containers, bills of lading and milestones, one workflow per container.
+        self.tracking = Tracking(self, "Tracking", fn=fn, api=self.api)
+        for f in self.tracking.functions:
+            f.node.add_dependency(self.schema)
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:
     """Data API access written as identity policies in this stack.

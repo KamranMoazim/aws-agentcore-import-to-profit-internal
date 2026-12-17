@@ -49,7 +49,7 @@ def test_the_key_is_not_in_the_lambda_environment():
 
 
 def test_scheduler_invokes_the_poll_every_30_minutes_with_retries():
-    (s,) = resources(app_template(), "AWS::Scheduler::Schedule")
+    (s,) = [s for s in resources(app_template(), "AWS::Scheduler::Schedule") if s["Name"] == "truemargin-cin7-poll"]
     assert s["Name"] == "truemargin-cin7-poll" and s["State"] == "ENABLED"
     assert s["ScheduleExpression"] == f"rate({POLL_MINUTES} minutes)" and s["FlexibleTimeWindow"] == {"Mode": "OFF"}
     assert s["Target"]["Arn"] == {"Fn::GetAtt": [_fn_id("truemargin-cin7-poll"), "Arn"]}
@@ -57,7 +57,7 @@ def test_scheduler_invokes_the_poll_every_30_minutes_with_retries():
 
 
 def test_the_schedule_role_can_invoke_the_poll_and_nothing_else():
-    (s,) = resources(app_template(), "AWS::Scheduler::Schedule")
+    (s,) = [s for s in resources(app_template(), "AWS::Scheduler::Schedule") if s["Name"] == "truemargin-cin7-poll"]
     role = s["Target"]["RoleArn"]["Fn::GetAtt"][0]
     trust = _tpl()["Resources"][role]["Properties"]["AssumeRolePolicyDocument"]["Statement"]
     assert trust == [{"Action": "sts:AssumeRole", "Effect": "Allow", "Principal": {"Service": "scheduler.amazonaws.com"},

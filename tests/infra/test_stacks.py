@@ -55,7 +55,8 @@ def test_lambdas_are_arm64_python313_and_outside_the_vpc():
         "truemargin-doc-extract-check", "truemargin-doc-extract-failed", "truemargin-doc-normalize",
         "truemargin-doc-crosscheck", "truemargin-shipment-api", "truemargin-item-match", "truemargin-item-api",
         "truemargin-ledger-api", "truemargin-cin7-poll", "truemargin-receiving-api",
-        "truemargin-posting"}
+        "truemargin-posting",
+        "truemargin-container-flow", "truemargin-t49-webhook", "truemargin-t49-poll", "truemargin-tracking-api"}
     for f in fns:
         assert f["Runtime"] == "python3.13"
         assert f["Architectures"] == ["arm64"]
@@ -92,6 +93,10 @@ def test_kms_decrypt_only_through_secrets_manager():
     assert stmts and all("kms:ViaService" in st["Condition"]["StringEquals"] for st in stmts)
 
 
+# Terminal49 can't sign an AWS request; its webhook is checked by HMAC in the handler (ADR 0006).
+SIGNED_BY_SENDER = {"POST /webhooks/terminal49"}
+
+
 def test_every_route_needs_iam_auth():
     _, app = templates()
     routes = resources(app, "AWS::ApiGatewayV2::Route")
@@ -101,8 +106,11 @@ def test_every_route_needs_iam_auth():
         "POST /sku-mappings/retire",
         "POST /journal-entries", "GET /journal-entries/{entryId}", "POST /journal-entries/{entryId}/reversals",
         "GET /trial-balance",
-        "GET /receiving/{shipmentRef}"])
-    assert all(r["AuthorizationType"] == "AWS_IAM" for r in routes)
+        "GET /receiving/{shipmentRef}",
+        "POST /webhooks/terminal49", "PUT /shipments/{shipmentRef}/bills", "POST /shipments/{shipmentRef}/containers",
+        "GET /shipments/{shipmentRef}/tracking"])
+    assert all(r["AuthorizationType"] == "AWS_IAM" for r in routes if r["RouteKey"] not in SIGNED_BY_SENDER)
+    assert all(r.get("AuthorizationType", "NONE") == "NONE" for r in routes if r["RouteKey"] in SIGNED_BY_SENDER)
 
 
 def test_migrations_rerun_when_a_file_changes():

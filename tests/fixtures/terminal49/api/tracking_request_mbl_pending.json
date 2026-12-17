@@ -1,0 +1,25 @@
+{
+  "data": {
+    "id": "2c177165-8ab3-5d6d-8f0f-74cc438391ad",
+    "type": "tracking_request",
+    "attributes": {
+      "request_number": "ONEYSZXF07316500",
+      "request_type": "bill_of_lading",
+      "scac": "ONEY",
+      "ref_numbers": [
+        "SHP-1042"
+      ],
+      "status": "pending",
+      "failed_reason": null,
+      "created_at": "2026-11-01T09:00:00Z",
+      "updated_at": "2026-11-01T09:20:00Z",
+      "is_retrying": false,
+      "retry_count": 0
+    },
+    "relationships": {
+      "tracked_object": {
+        "data": null
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "data": {
+    "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+    "type": "shipment",
+    "attributes": {
+      "bill_of_lading_number": "ONEYSZXF07316500",
+      "shipping_line_scac": "ONEY",
+      "shipping_line_name": "Ocean Network Express",
+      "port_of_lading_locode": "CNYTN",
+      "port_of_discharge_locode": "USEWR",
+      "pod_eta_at": "2026-12-03T22:00:00-05:00",
+      "pod_original_eta_at": "2026-11-28T08:00:00-05:00",
+      "ref_numbers": [
+        "SHP-1042"
+      ]
+    },
+    "relationships": {
+      "containers": {
+        "data": [
+          {
+            "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+            "type": "container"
+          }
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+      "type": "container",
+      "attributes": {
+        "number": "ONEU7039187",
+        "seal_number": "BWF2610817",
+        "equipment_type": "dry",
+        "equipment_length": 40,
+        "equipment_height": "high_cube",
+        "pod_arrived_at": null,
+        "pod_discharged_at": null,
+        "pod_full_out_at": null,
+        "pickup_lfd": null
+      },
+      "relationships": {
+        "shipment": {
+          "data": {
+            "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+            "type": "shipment"
+          }
+        }
+      }
+    }
+  ]
+}

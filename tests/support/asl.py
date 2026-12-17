@@ -1,7 +1,8 @@
 """A small Amazon States Language checker and runner for tests.
 
 Not a Step Functions emulator: it covers the JSONPath subset our workflows use (Task, Choice,
-Wait, Pass, Map, Succeed, Fail; InputPath, Parameters, ResultPath, OutputPath; Catch), so a
+Wait, Pass, Map, Succeed, Fail; InputPath, Parameters, ResultPath, OutputPath; Catch; the
+``$$.Task.Token`` context path, with a made-up token per step), so a
 test can walk a workflow with stubbed tasks and see which states it passes through. Anything it
 does not understand is an error, so a new feature in a workflow fails loudly here first.
 """
@@ -139,17 +140,18 @@ def set_path(data: Any, path: str | None, value: Any) -> Any:
     return out
 
 
-def _params(template: Any, data: Any) -> Any:
+def _params(template: Any, data: Any, context: dict | None = None) -> Any:
+    """``"$$.Task.Token"`` and other ``$$.`` paths read the context object (task tokens)."""
     if isinstance(template, dict):
         out = {}
         for k, v in template.items():
             if k.endswith(".$"):
-                out[k[:-2]] = get_path(data, v)
+                out[k[:-2]] = get_path(context or {}, v[1:]) if v.startswith("$$.") else get_path(data, v)
             else:
-                out[k] = _params(v, data)
+                out[k] = _params(v, data, context)
         return out
     if isinstance(template, list):
-        return [_params(v, data) for v in template]
+        return [_params(v, data, context) for v in template]
     return template
 
 
@@ -198,7 +200,8 @@ def run(defn: dict, data: Any, tasks: dict[str, Callable[[Any], Any]], *, trace:
             continue
         effective = get_path(data, st.get("InputPath", "$"))
         if "Parameters" in st:
-            effective = _params(st["Parameters"], effective)
+            context = {"Task": {"Token": f"token:{name}:{len(trace)}"}}
+            effective = _params(st["Parameters"], effective, context)
         try:
             if t == "Task":
                 if name not in tasks:

@@ -70,6 +70,22 @@ A set is 2 lamps, so it's 21.00. Book it as 50 and stock is half.
 Day 4 of 30 👇
 ```
 
+## 6. [One State Machine Per Container - Bills of Lading, Milestones and Free Time on AWS](06-one-state-machine-per-container.md)
+
+![Cover 6](covers/cover-06.png)
+
+Share post:
+
+```
+Newark said "discharged", then "arrived" 11 minutes later.
+Both were true. A status column would go backwards.
+- one Step Functions execution per container
+- task tokens, sent back exactly once
+- every event in a log, state computed from it
+- last free day, demurrage and detention
+Day 6 of 30 👇
+```
+
 ## 11. [What Arrived Is a Fact. What Was Invoiced Is a Claim - Cin7 Core, EventBridge Scheduler and a Hash](11-what-arrived-is-a-fact-what-was-invoiced-is-a-claim.md)
 
 ![Cover 11](covers/cover-11.png)

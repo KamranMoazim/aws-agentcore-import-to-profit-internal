@@ -1,0 +1,25 @@
+{
+  "data": {
+    "id": "61730915-256b-5f54-abe9-ddfaa907ee43",
+    "type": "tracking_request",
+    "attributes": {
+      "request_number": "BWFNYC2611087",
+      "request_type": "bill_of_lading",
+      "scac": "ONEY",
+      "ref_numbers": [
+        "SHP-1042"
+      ],
+      "status": "pending",
+      "failed_reason": null,
+      "created_at": "2026-11-01T09:00:00Z",
+      "updated_at": "2026-11-01T09:20:00Z",
+      "is_retrying": false,
+      "retry_count": 0
+    },
+    "relationships": {
+      "tracked_object": {
+        "data": null
+      }
+    }
+  }
+}

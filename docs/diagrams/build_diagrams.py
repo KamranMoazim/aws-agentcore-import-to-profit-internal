@@ -335,7 +335,64 @@ def day17(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 11: day11, 16: day16, 17: day17}
+def day6(bare: bool = False) -> Path:
+    d = Diagram("day06-one-state-machine-per-container", 1500, 900, bare=bare)
+    d.title("TrueMargin day 6: one state machine per container",
+            "Terminal49 events by webhook or poll, kept as a log; each milestone wait is a Step Functions task token")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 100, 1270, 630, "cloud")
+    d.vertex("Terminal49<br>carrier and terminal<br>events (ONE, Newark)", EXTERNAL, 10, 160, 160, 70, "t49")
+    d.client("buyer", "Buyer enters<br>master B/L and<br>container number", 60, 620)
+
+    d.icon("api", "API Gateway HTTP API<br>/webhooks/terminal49 (HMAC)<br>/shipments/... (IAM)", "api_gateway", 260, 165)
+    d.icon("hook", "Webhook Lambda<br>signature on raw body,<br>then parse", "lambda", 480, 165)
+    d.icon("sched", "EventBridge Scheduler<br>every 2 hours<br>(free plan: no webhooks)", "eventbridge", 260, 400)
+    d.icon("poll", "Poll Lambda<br>tracking requests,<br>transport events", "lambda", 480, 400)
+    d.icon("aurora", "Aurora PostgreSQL<br>logistics.milestone_event<br>logistics.milestone_wait<br>"
+           "logistics.container", "aurora", 760, 280)
+    d.icon("sfn", "AWS Step Functions<br>1 execution per container<br>6 waitForTaskToken steps",
+           "step_functions", 1060, 160)
+    d.icon("flow", "Container flow Lambda<br>store token / overdue /<br>demurrage, detention", "lambda", 1060, 420)
+    d.icon("bus", "Amazon EventBridge<br>ContainerLoaded<br>(title passes, day 17)", "eventbridge", 1300, 160)
+    d.icon("secret", "Secrets Manager<br>API key,<br>webhook secret", "secrets_manager", 760, 520)
+    d.icon("tapi", "Tracking API Lambda<br>bills, containers,<br>timeline", "lambda", 480, 620)
+
+    d.edge("t49", "api", "", "1")
+    d.edge("api", "hook", "", "2")
+    d.edge("sched", "poll", "", "3")
+    d.edge("poll", "t49", "", "4", exit_=(0.5, 0), entry=(0.5, 1), points=[(510, 310), (90, 310)], badge_at=0.5)
+    d.edge("hook", "aurora", "event log,<br>duplicates dropped", "5", exit_=(1, 0.5), entry=(0, 0.25),
+           points=[(700, 195), (700, 300)], badge_at=-0.6)
+    d.edge("poll", "aurora", "same ids,<br>same path", "", exit_=(1, 0.5), entry=(0, 0.75),
+           points=[(700, 430), (700, 340)], badge_at=-0.6)
+    d.edge("sfn", "flow", "", "6", exit_=(0.5, 1), entry=(0.5, 0), badge_at=0.75)
+    d.edge("flow", "aurora", "token stored;<br>sent back if<br>already reached", "7", exit_=(0, 0.5), entry=(1, 0.75),
+           points=[(950, 450), (950, 340)], badge_at=-0.6)
+    d.edge("hook", "sfn", "SendTaskSuccess<br>(DELETE RETURNING:<br>exactly once)", "8", exit_=(0.5, 0), entry=(0.5, 0),
+           points=[(510, 130), (1090, 130)], badge_at=0.5)
+    d.edge("sfn", "bus", "", "9")
+    d.edge("buyer", "tapi", "", "10")
+    d.edge("tapi", "sfn", "StartExecution<br>SHP-1042-ONEU7039187", "", exit_=(1, 0.5), entry=(0.8, 1),
+           points=[(1420, 650), (1420, 370), (1104, 370)], badge_at=-0.8)
+
+    d.note("<b>Two bills of lading.</b> The forwarder's house B/L BWFNYC2611087<br>"
+           "is the one the buyer holds; no tracker knows it (not_found).<br>"
+           "Track the carrier's master B/L ONEYSZXF07316500.",
+           30, 750, 470, 80)
+    d.note("<b>Events lie about order.</b> The departure came twice, and Newark<br>"
+           "reported the discharge before the arrival. State = the furthest<br>"
+           "milestone any valid event proves, recomputed from the log.",
+           520, 750, 450, 80)
+    d.note("<b>Free time is money.</b> Discharged Dec 4, last free day Dec 8,<br>"
+           "out full Dec 10: 2 days demurrage. Empty back Dec 16: 2 days<br>"
+           "detention. Flagged now, checked against the invoice on day 9.",
+           990, 750, 470, 80)
+    d.note("<b>Steps</b>: 1 webhook 2 route without IAM 3 schedule 4 poll asks 5 store the event "
+           "6 workflow waits 7 token stored 8 token returned once 9 ContainerLoaded 10 buyer adds container",
+           30, 840, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 11: day11, 16: day16, 17: day17}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

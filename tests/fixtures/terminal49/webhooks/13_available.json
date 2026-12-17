@@ -1,0 +1,125 @@
+{
+  "data": {
+    "id": "708aa15a-c77e-5089-9a22-881e04aebb23",
+    "type": "webhook_notification",
+    "attributes": {
+      "id": "708aa15a-c77e-5089-9a22-881e04aebb23",
+      "event": "container.transport.available",
+      "delivery_status": "pending",
+      "created_at": "2026-12-05T08:00:00-05:00"
+    },
+    "relationships": {
+      "reference_object": {
+        "data": {
+          "id": "c6c4ab63-adb8-5b51-ad1b-c305b3a792e5",
+          "type": "transport_event"
+        }
+      },
+      "webhook": {
+        "data": {
+          "id": "ddaa6d4c-7db0-5417-a142-31709088c367",
+          "type": "webhook"
+        }
+      }
+    }
+  },
+  "included": [
+    {
+      "id": "c6c4ab63-adb8-5b51-ad1b-c305b3a792e5",
+      "type": "transport_event",
+      "attributes": {
+        "event": "container.transport.available",
+        "created_at": "2026-12-05T08:00:00-05:00",
+        "timestamp": "2026-12-05T08:00:00-05:00",
+        "voyage_number": null,
+        "location_locode": "USEWR",
+        "timezone": "America/New_York",
+        "data_source": "shipping_line",
+        "invalidated_at": null
+      },
+      "relationships": {
+        "shipment": {
+          "data": {
+            "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+            "type": "shipment"
+          }
+        },
+        "container": {
+          "data": {
+            "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+            "type": "container"
+          }
+        },
+        "location": {
+          "data": {
+            "id": "af6cb63a-8262-5e98-9d02-01e312add19b",
+            "type": "port"
+          }
+        },
+        "vessel": {
+          "data": null
+        }
+      }
+    },
+    {
+      "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+      "type": "container",
+      "attributes": {
+        "number": "ONEU7039187",
+        "seal_number": "BWF2610817",
+        "equipment_type": "dry",
+        "equipment_length": 40,
+        "equipment_height": "high_cube",
+        "pod_arrived_at": null,
+        "pod_discharged_at": null,
+        "pod_full_out_at": null,
+        "pickup_lfd": null
+      },
+      "relationships": {
+        "shipment": {
+          "data": {
+            "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+            "type": "shipment"
+          }
+        }
+      }
+    },
+    {
+      "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+      "type": "shipment",
+      "attributes": {
+        "bill_of_lading_number": "ONEYSZXF07316500",
+        "shipping_line_scac": "ONEY",
+        "shipping_line_name": "Ocean Network Express",
+        "port_of_lading_locode": "CNYTN",
+        "port_of_discharge_locode": "USEWR",
+        "pod_eta_at": null,
+        "pod_original_eta_at": null,
+        "ref_numbers": [
+          "SHP-1042"
+        ]
+      },
+      "relationships": {
+        "containers": {
+          "data": [
+            {
+              "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+              "type": "container"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "af6cb63a-8262-5e98-9d02-01e312add19b",
+      "type": "port",
+      "attributes": {
+        "name": "Newark",
+        "code": "USEWR",
+        "state_abbr": null,
+        "country_code": "US",
+        "time_zone": "America/New_York"
+      }
+    }
+  ]
+}

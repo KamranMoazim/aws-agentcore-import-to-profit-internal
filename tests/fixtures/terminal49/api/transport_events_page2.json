@@ -1,0 +1,318 @@
+{
+  "data": [
+    {
+      "id": "634a6315-71f6-518a-bee8-99edf3f230bf",
+      "type": "transport_event",
+      "attributes": {
+        "event": "container.transport.vessel_arrived",
+        "created_at": "2026-12-03T21:50:00-05:00",
+        "timestamp": "2026-12-03T21:50:00-05:00",
+        "voyage_number": "204E",
+        "location_locode": "USEWR",
+        "timezone": "America/New_York",
+        "data_source": "shipping_line",
+        "invalidated_at": null
+      },
+      "relationships": {
+        "shipment": {
+          "data": {
+            "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+            "type": "shipment"
+          }
+        },
+        "container": {
+          "data": {
+            "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+            "type": "container"
+          }
+        },
+        "location": {
+          "data": {
+            "id": "af6cb63a-8262-5e98-9d02-01e312add19b",
+            "type": "port"
+          }
+        },
+        "vessel": {
+          "data": {
+            "id": "1405292e-306f-5adc-9e92-3618911ca13e",
+            "type": "vessel"
+          }
+        }
+      }
+    },
+    {
+      "id": "99f6ba3d-0871-5b39-91e9-948585e8541b",
+      "type": "transport_event",
+      "attributes": {
+        "event": "container.transport.vessel_berthed",
+        "created_at": "2026-12-04T05:30:00-05:00",
+        "timestamp": "2026-12-04T05:30:00-05:00",
+        "voyage_number": "204E",
+        "location_locode": "USEWR",
+        "timezone": "America/New_York",
+        "data_source": "shipping_line",
+        "invalidated_at": null
+      },
+      "relationships": {
+        "shipment": {
+          "data": {
+            "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+            "type": "shipment"
+          }
+        },
+        "container": {
+          "data": {
+            "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+            "type": "container"
+          }
+        },
+        "location": {
+          "data": {
+            "id": "af6cb63a-8262-5e98-9d02-01e312add19b",
+            "type": "port"
+          }
+        },
+        "vessel": {
+          "data": {
+            "id": "1405292e-306f-5adc-9e92-3618911ca13e",
+            "type": "vessel"
+          }
+        }
+      }
+    },
+    {
+      "id": "0b7152df-34a7-56c3-a24a-de5608a2c157",
+      "type": "transport_event",
+      "attributes": {
+        "event": "container.transport.vessel_discharged",
+        "created_at": "2026-12-04T11:25:00-05:00",
+        "timestamp": "2026-12-04T11:25:00-05:00",
+        "voyage_number": "204E",
+        "location_locode": "USEWR",
+        "timezone": "America/New_York",
+        "data_source": "shipping_line",
+        "invalidated_at": null
+      },
+      "relationships": {
+        "shipment": {
+          "data": {
+            "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+            "type": "shipment"
+          }
+        },
+        "container": {
+          "data": {
+            "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+            "type": "container"
+          }
+        },
+        "location": {
+          "data": {
+            "id": "af6cb63a-8262-5e98-9d02-01e312add19b",
+            "type": "port"
+          }
+        },
+        "vessel": {
+          "data": {
+            "id": "1405292e-306f-5adc-9e92-3618911ca13e",
+            "type": "vessel"
+          }
+        }
+      }
+    },
+    {
+      "id": "c6c4ab63-adb8-5b51-ad1b-c305b3a792e5",
+      "type": "transport_event",
+      "attributes": {
+        "event": "container.transport.available",
+        "created_at": "2026-12-05T08:00:00-05:00",
+        "timestamp": "2026-12-05T08:00:00-05:00",
+        "voyage_number": null,
+        "location_locode": "USEWR",
+        "timezone": "America/New_York",
+        "data_source": "shipping_line",
+        "invalidated_at": null
+      },
+      "relationships": {
+        "shipment": {
+          "data": {
+            "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+            "type": "shipment"
+          }
+        },
+        "container": {
+          "data": {
+            "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+            "type": "container"
+          }
+        },
+        "location": {
+          "data": {
+            "id": "af6cb63a-8262-5e98-9d02-01e312add19b",
+            "type": "port"
+          }
+        },
+        "vessel": {
+          "data": null
+        }
+      }
+    },
+    {
+      "id": "0e80bc0b-7953-5d3a-9cb4-52e4e7625494",
+      "type": "transport_event",
+      "attributes": {
+        "event": "container.transport.full_out",
+        "created_at": "2026-12-10T13:05:00-05:00",
+        "timestamp": "2026-12-10T13:05:00-05:00",
+        "voyage_number": null,
+        "location_locode": "USEWR",
+        "timezone": "America/New_York",
+        "data_source": "shipping_line",
+        "invalidated_at": null
+      },
+      "relationships": {
+        "shipment": {
+          "data": {
+            "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+            "type": "shipment"
+          }
+        },
+        "container": {
+          "data": {
+            "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+            "type": "container"
+          }
+        },
+        "location": {
+          "data": {
+            "id": "af6cb63a-8262-5e98-9d02-01e312add19b",
+            "type": "port"
+          }
+        },
+        "vessel": {
+          "data": null
+        }
+      }
+    },
+    {
+      "id": "06bd37d2-7c7b-52f2-9528-ae534ce6e47f",
+      "type": "transport_event",
+      "attributes": {
+        "event": "container.transport.empty_in",
+        "created_at": "2026-12-16T10:40:00-05:00",
+        "timestamp": "2026-12-16T10:40:00-05:00",
+        "voyage_number": null,
+        "location_locode": "USEWR",
+        "timezone": "America/New_York",
+        "data_source": "shipping_line",
+        "invalidated_at": null
+      },
+      "relationships": {
+        "shipment": {
+          "data": {
+            "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+            "type": "shipment"
+          }
+        },
+        "container": {
+          "data": {
+            "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+            "type": "container"
+          }
+        },
+        "location": {
+          "data": {
+            "id": "af6cb63a-8262-5e98-9d02-01e312add19b",
+            "type": "port"
+          }
+        },
+        "vessel": {
+          "data": null
+        }
+      }
+    }
+  ],
+  "included": [
+    {
+      "id": "6d554da3-c1d6-5a45-bd95-3f6db9ed2175",
+      "type": "port",
+      "attributes": {
+        "name": "Yantian",
+        "code": "CNYTN",
+        "state_abbr": null,
+        "country_code": "CN",
+        "time_zone": "Asia/Shanghai"
+      }
+    },
+    {
+      "id": "2d1a5025-4511-5cc4-86ab-0a636bacfbb5",
+      "type": "port",
+      "attributes": {
+        "name": "Busan",
+        "code": "KRPUS",
+        "state_abbr": null,
+        "country_code": "KR",
+        "time_zone": "Asia/Seoul"
+      }
+    },
+    {
+      "id": "af6cb63a-8262-5e98-9d02-01e312add19b",
+      "type": "port",
+      "attributes": {
+        "name": "Newark",
+        "code": "USEWR",
+        "state_abbr": null,
+        "country_code": "US",
+        "time_zone": "America/New_York"
+      }
+    },
+    {
+      "id": "8470ac3a-c009-5e53-8417-5de4920aaa51",
+      "type": "vessel",
+      "attributes": {
+        "name": "MERIDIAN HARMONY",
+        "imo": "9800001",
+        "mmsi": null
+      }
+    },
+    {
+      "id": "1405292e-306f-5adc-9e92-3618911ca13e",
+      "type": "vessel",
+      "attributes": {
+        "name": "MERIDIAN VALOR",
+        "imo": "9800002",
+        "mmsi": null
+      }
+    },
+    {
+      "id": "e20ab38c-2400-5734-9e1c-a9d83fc9804d",
+      "type": "container",
+      "attributes": {
+        "number": "ONEU7039187",
+        "seal_number": "BWF2610817",
+        "equipment_type": "dry",
+        "equipment_length": 40,
+        "equipment_height": "high_cube",
+        "pod_arrived_at": null,
+        "pod_discharged_at": null,
+        "pod_full_out_at": null,
+        "pickup_lfd": null
+      },
+      "relationships": {
+        "shipment": {
+          "data": {
+            "id": "3bdd7d4a-8484-586c-9a53-930861e47169",
+            "type": "shipment"
+          }
+        }
+      }
+    }
+  ],
+  "links": {
+    "self": "",
+    "next": null
+  },
+  "meta": {
+    "total": 14
+  }
+}
