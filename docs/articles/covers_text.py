@@ -99,6 +99,20 @@ COVERS = {
                             "Differences go to a person"]),
         ],
     },
+    9: {
+        "subtitle": "The freight bill arrives after the profit report.",
+        "panels": [
+            ("Domain", ["Accrue at the quote, per charge",
+                        "Origin THC is the factory's (FOB)",
+                        "Demurrage: FMC's 30-day rule"]),
+            ("AWS", ["Accrual on ContainerLoaded",
+                     "BDA reads the forwarder's bill",
+                     "Freight Billed to EventBridge"]),
+            ("Guardrails", ["A bill must add up to be booked",
+                            "Every difference to the AP clerk",
+                            "Events stored, sent identical"]),
+        ],
+    },
     16: {
         "subtitle": "Port the ledger rules into the database.",
         "panels": [

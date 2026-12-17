@@ -1,0 +1,75 @@
+{
+  "vendor_name": "Bluewater Freight",
+  "invoice_number": "BWF-INV-26-4471",
+  "invoice_date": "Dec 28, 2026",
+  "bl_number": "BWFNYC2611087",
+  "reference": "SHP-1042 / PO-1042, PO-1043",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Ocean Freight 40HC Yantian - Newark",
+      "container_number": "ONEU7039187",
+      "quantity": "1",
+      "unit_price": "2650.00",
+      "amount": "2650.00"
+    },
+    {
+      "description": "BAF (bunker adjustment)",
+      "container_number": "ONEU7039187",
+      "quantity": "1",
+      "unit_price": "370.00",
+      "amount": "370.00"
+    },
+    {
+      "description": "Origin THC Yantian",
+      "container_number": "ONEU7039187",
+      "quantity": "1",
+      "unit_price": "195.00",
+      "amount": "195.00"
+    },
+    {
+      "description": "Destination THC Newark",
+      "container_number": "ONEU7039187",
+      "quantity": "1",
+      "unit_price": "395.00",
+      "amount": "395.00"
+    },
+    {
+      "description": "Documentation / D/O fee",
+      "container_number": "",
+      "quantity": "1",
+      "unit_price": "65.00",
+      "amount": "65.00"
+    },
+    {
+      "description": "Customs entry",
+      "container_number": "",
+      "quantity": "1",
+      "unit_price": "145.00",
+      "amount": "145.00"
+    },
+    {
+      "description": "ISF filing",
+      "container_number": "",
+      "quantity": "1",
+      "unit_price": "35.00",
+      "amount": "35.00"
+    },
+    {
+      "description": "Drayage Port Newark to Edison NJ",
+      "container_number": "ONEU7039187",
+      "quantity": "1",
+      "unit_price": "450.00",
+      "amount": "450.00"
+    },
+    {
+      "description": "Chassis",
+      "container_number": "ONEU7039187",
+      "quantity": "4 days",
+      "unit_price": "45.00",
+      "amount": "180.00"
+    }
+  ],
+  "total_amount": "4485.00",
+  "_note": "Illustrative forwarder invoice for the running example. Not a real bill."
+}

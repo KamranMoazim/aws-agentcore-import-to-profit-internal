@@ -104,7 +104,7 @@ def test_age_and_sla_are_in_business_hours(example):
 DAY_6 = {"tracking_failed", "milestone_overdue", "demurrage_incurred", "detention_incurred", "shipment_delayed"}
 DAY_12 = {t.code for t in taxonomy.TYPES if t.day == 12}
 NOT_IN_THE_RUNNING_EXAMPLE = {"receiving_short_in_transit", "receiving_not_on_asn", "unclassified",
-                              "sales_refused", "entry_summary_unreadable"} | DAY_6 | DAY_12
+                              "sales_refused", "entry_summary_unreadable", "freight_bill_unreadable"} | DAY_6 | DAY_12
 
 
 def test_every_type_from_day_2_to_day_20_appears_with_an_owner_and_an_age(example):

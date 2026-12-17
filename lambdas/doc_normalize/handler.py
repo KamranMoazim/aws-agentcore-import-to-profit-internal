@@ -3,7 +3,8 @@
 BDA writes ``job_metadata.json``; it points at one ``custom_output/<n>/result.json`` per
 segment. A document that matched no blueprint is not an error in BDA's eyes, but it is for
 us: it goes to a person. The blueprint BDA matched decides which parser reads it: the
-commercial invoice (day 2), the packing list (day 3) or the broker's entry summary (day 8).
+commercial invoice (day 2), the packing list (day 3), the broker's entry summary (day 8) or
+the forwarder's invoice (day 9).
 A saver may return events (an entry summary that checks out is "Entry Summary Filed"); they go
 on the default bus after the document is stored.
 """
@@ -11,7 +12,7 @@ from __future__ import annotations
 
 import json
 
-from db import documents_repo, duty_repo, packing_repo
+from db import documents_repo, duty_repo, freight_repo, packing_repo
 from db.runtime import data_api_from_env, split_s3_uri
 from truemargin import bda
 
@@ -19,6 +20,7 @@ SAVERS = {
     "truemargin-commercial-invoice": documents_repo.save_invoice_extraction,
     "truemargin-packing-list": packing_repo.save_packing_list_extraction,
     "truemargin-entry-summary": duty_repo.save_entry_summary_extraction,
+    "truemargin-forwarder-invoice": freight_repo.save_forwarder_bill_extraction,
 }
 
 _db = None

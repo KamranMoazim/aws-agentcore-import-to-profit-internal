@@ -125,6 +125,13 @@ class Tracking(Construct):
                     payload=sfn.TaskInput.from_object({"action": "close_out",
                                                        "containerId": sfn.JsonPath.number_at("$.containerId")}),
                     result_path="$.freeTime"))
+            if m == Milestone.EMPTY_IN:
+                # The box is done: day 9 keeps its demurrage and detention as accrued cost.
+                step(tasks.EventBridgePutEvents(self, "Announce closed out", entries=[
+                    tasks.EventBridgePutEventsEntry(
+                        event_bus=default_bus, source=EVENT_SOURCE, detail_type="ContainerClosedOut",
+                        detail=sfn.TaskInput.from_json_path_at("$.freeTime"))],
+                    result_path=sfn.JsonPath.DISCARD))
         step(sfn.Succeed(self, "Journey done"))
 
         self.state_machine = sfn.StateMachine(

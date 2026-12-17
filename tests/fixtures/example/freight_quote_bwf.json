@@ -1,0 +1,52 @@
+{
+  "forwarder": "Bluewater Freight",
+  "lane": "CNYTN-USNWK",
+  "containerType": "40HC",
+  "currency": "USD",
+  "validFrom": "2026-09-15",
+  "validTo": "2026-11-30",
+  "lines": [
+    {
+      "code": "ocean_freight",
+      "amount": "2650.00",
+      "basis": "container"
+    },
+    {
+      "code": "bunker",
+      "amount": "370.00",
+      "basis": "container"
+    },
+    {
+      "code": "dest_thc",
+      "amount": "395.00",
+      "basis": "container"
+    },
+    {
+      "code": "documentation",
+      "amount": "65.00",
+      "basis": "bl"
+    },
+    {
+      "code": "customs_entry",
+      "amount": "145.00",
+      "basis": "entry"
+    },
+    {
+      "code": "isf",
+      "amount": "35.00",
+      "basis": "bl"
+    },
+    {
+      "code": "drayage",
+      "amount": "450.00",
+      "basis": "container"
+    },
+    {
+      "code": "chassis",
+      "amount": "45.00",
+      "basis": "day",
+      "days": 2
+    }
+  ],
+  "_note": "Illustrative rate confirmation for the running example, not a real quote."
+}

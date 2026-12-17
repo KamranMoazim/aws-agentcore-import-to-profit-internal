@@ -169,7 +169,15 @@ TYPES: tuple[ExceptionType, ...] = (
         "duplicate_entry_number")),
     _T("freight_vs_accrual", "freight", 9, "The freight bill differs from what was accrued", "ap_clerk", "medium", 16,
        "The accrual is reversed and the bill posted; any charge nobody agreed to is disputed with the forwarder.",
-       ("accrual_trued_up", "accepted_variance")),
+       ("accrual_trued_up", "accepted_variance", "debit_note")),
+    # Day 9: the forwarder's invoice as read by BDA (truemargin/freight/bill.py, db/freight_repo.py).
+    _T("freight_bill_unreadable", "freight", 9, "The forwarder's bill does not add up or can't be placed", "ap_clerk",
+       "medium", 8,
+       "A person checked the bill against the page; the forwarder reissues a bill that doesn't add up. "
+       "Nothing is booked from a bill we had to correct ourselves.",
+       ("corrected_value", "supplier_reissued", "duplicate"),
+       ("bill_line_mismatch", "bill_total_mismatch", "not_usd_bill", "unknown_charge", "bill_shipment_not_found",
+        "duplicate_bill_ref")),
     # ---- days 11 to 15: receiving and inventory ---------------------------------------------
     # Day 11 raises these itself (db/receiving_repo.py), as receiving_<finding code>. Short-packed and
     # over-received units are recorded there and decided in day 12's matching (quantity_variance).

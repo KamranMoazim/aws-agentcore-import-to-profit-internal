@@ -179,7 +179,7 @@ def close_out(db: Executor, container_id: int, today: date | None = None) -> dic
         dem_days = max(0, (end - c.last_free_day).days)
         ft = free_time.FreeTime(c.last_free_day, dem_days, free_time.EXAMPLE_DEMURRAGE.charge(dem_days),
                                 ft.detention_free_until, ft.detention_days, ft.detention_minor)
-    result = {"containerNumber": c.number, "lastFreeDay": lfd.isoformat() if lfd else None,
+    result = {"shipmentRef": c.shipment_ref, "containerNumber": c.number, "lastFreeDay": lfd.isoformat() if lfd else None,
               "demurrageDays": ft.demurrage_days, "demurrageMinor": ft.demurrage_minor,
               "detentionDays": ft.detention_days, "detentionMinor": ft.detention_minor, "currency": "USD"}
     if ft.demurrage_days:

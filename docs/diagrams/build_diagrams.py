@@ -504,6 +504,59 @@ def day8(bare: bool = False) -> Path:
     return d.write()
 
 
+def day9(bare: bool = False) -> Path:
+    d = Diagram("day09-the-freight-bill-arrives-after-the-profit-report", 1500, 900, bare=bare)
+    d.title("TrueMargin day 9: the freight bill arrives after the profit report",
+            "Accrued at the quote when the box is loaded, the forwarder's bill read and checked charge by charge")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 100, 1090, 640, "cloud")
+    d.vertex("Container loaded,<br>empty returned<br>(day 6 journey)", EXTERNAL, 10, 160, 160, 80, "journey")
+    d.vertex("Forwarder's quote<br>(rate confirmation)", EXTERNAL, 1300, 620, 180, 70, "quote")
+    d.vertex("Forwarder's invoice PDF<br>freight, then demurrage<br>(day 2 inbox)", EXTERNAL, 10, 420, 160, 80, "bill")
+    d.client("clerk", "AP clerk<br>works each<br>difference", 60, 620)
+
+    d.icon("bus", "Amazon EventBridge<br>ContainerLoaded,<br>ContainerClosedOut", "eventbridge", 280, 180)
+    d.icon("acc", "Freight-accrual Lambda<br>quote + day 8 duty,<br>free time per box", "lambda", 520, 180)
+    d.icon("books", "EventBridge<br>Loaded On Board, Costs<br>Accrued, Freight Billed", "eventbridge", 1000, 180)
+    d.icon("aurora", "Aurora PostgreSQL<br>freight_quote, cost_line<br>cost_accrual, freight_bill", "aurora", 760, 380)
+    d.icon("docs", "Document pipeline<br>(day 2) + BDA forwarder<br>invoice blueprint", "step_functions", 280, 420)
+    d.icon("norm", "Normalize Lambda<br>bill arithmetic, compare<br>per charge and per box", "lambda", 520, 420)
+    d.icon("apigw", "API Gateway HTTP API<br>IAM auth", "api_gateway", 760, 620)
+    d.icon("api", "Freight API Lambda<br>quotes, estimate,<br>costs so far", "lambda", 1000, 620)
+
+    d.edge("journey", "bus", "", "1")
+    d.edge("bus", "acc", "", "2")
+    d.edge("acc", "aurora", "accrued lines,<br>events kept once", "3", exit_=(1, 0.8), entry=(0.5, 0),
+           points=[(790, 222)], badge_at=0.7)
+    d.edge("acc", "books", "two events", "4", exit_=(1, 0.2), entry=(0, 0.2))
+    d.edge("bill", "docs", "", "5")
+    d.edge("docs", "norm", "", "")
+    d.edge("norm", "aurora", "", "6")
+    d.edge("norm", "books", "when it adds up", "7", exit_=(0.5, 0), entry=(1, 0.5),
+           points=[(560, 330), (1120, 330), (1120, 220)], badge_at=0.45)
+    d.edge("quote", "api", "", "8")
+    d.edge("clerk", "apigw", "", "9", exit_=(1, 0.5), entry=(0, 0.5), points=[(700, 650)])
+    d.edge("apigw", "api", "", "")
+    d.edge("api", "aurora", "", "", exit_=(0, 0.3), entry=(1, 0.7), points=[(900, 638), (900, 422)])
+
+    d.note("<b>Accrued.</b> Bluewater's quote, 40HC Yantian to Newark: $4,200.00<br>"
+           "all in, two chassis days. Accrued on 2026-11-03 with day 8's duty,<br>"
+           "and announced once for the books (illustrative rates).",
+           30, 760, 470, 80)
+    d.note("<b>Billed.</b> $4,485.00 on Dec 28: the chassis ran 4 days (+$90.00), and<br>"
+           "origin THC ($195.00) is the factory's under FOB. The $285.00 goes<br>"
+           "onto the goods; two exceptions for the AP clerk.",
+           520, 760, 450, 80)
+    d.note("<b>Free time.</b> Demurrage and detention kept per box when the empty<br>"
+           "is back, booked only when invoiced. Bluewater bills detention for<br>"
+           "3 days; the terminal's dates give 2. FMC: 30 days to invoice.",
+           990, 760, 470, 80)
+    d.note("<b>Steps</b>: 1 loaded or empty back 2 rule target 3 accrued at the quote 4 announced for the books "
+           "5 bill read by BDA 6 checked, compared, accrual replaced 7 Freight Billed 8 quote stored "
+           "9 a person reads the costs",
+           30, 845, 1430, 40)
+    return d.write()
+
+
 def day18(bare: bool = False) -> Path:
     d = Diagram("day18-the-invoice-in-yuan-in-dollars", 1500, 900, bare=bare)
     d.title("TrueMargin day 18: the invoice was 44,300 yuan. What did it cost in dollars?",
@@ -926,7 +979,7 @@ def day13(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 11: day11, 12: day12, 13: day13, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 9: day9, 11: day11, 12: day12, 13: day13, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

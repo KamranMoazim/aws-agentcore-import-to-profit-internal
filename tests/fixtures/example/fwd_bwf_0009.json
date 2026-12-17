@@ -1,0 +1,26 @@
+{
+  "vendor_name": "Bluewater Freight",
+  "invoice_number": "BWF-INV-27-0009",
+  "invoice_date": "Jan 8, 2027",
+  "bl_number": "BWFNYC2611087",
+  "reference": "SHP-1042 / PO-1042, PO-1043",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Demurrage (terminal, Port Newark)",
+      "container_number": "ONEU7039187",
+      "quantity": "2 days",
+      "unit_price": "150.00",
+      "amount": "300.00"
+    },
+    {
+      "description": "Detention / per diem (carrier)",
+      "container_number": "ONEU7039187",
+      "quantity": "3 days",
+      "unit_price": "125.00",
+      "amount": "375.00"
+    }
+  ],
+  "total_amount": "675.00",
+  "_note": "Illustrative forwarder invoice for the running example. Not a real bill."
+}

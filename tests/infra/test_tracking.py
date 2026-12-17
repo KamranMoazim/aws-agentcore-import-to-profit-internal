@@ -42,6 +42,8 @@ def stubs(log: list, *, timeouts: dict | None = None) -> dict:
         out[f"Overdue {m.value}"] = overdue
     out["Announce loaded"] = lambda p: log.append(("event", p["Entries"][0]["DetailType"],
                                                    p["Entries"][0]["Detail"]["milestone"]))
+    out["Announce closed out"] = lambda p: log.append(("event", p["Entries"][0]["DetailType"],
+                                                       p["Entries"][0]["Detail"]["detentionDays"]))
     out["Demurrage so far"] = lambda p: {"demurrageDays": 2}
     out["Close out"] = lambda p: {"detentionDays": 2}
     return out
@@ -58,12 +60,12 @@ def test_the_workflow_is_valid_and_waits_with_task_tokens():
         assert st["Catch"][0]["ErrorEquals"] == ["States.Timeout"]
 
 
-def test_a_journey_walks_every_milestone_and_announces_the_loading():
+def test_a_journey_walks_every_milestone_and_announces_the_loading_and_the_close_out():
     log = []
     out = asl.run(journey(), {"containerId": 7, "shipmentRef": "SHP-1042", "containerNumber": "ONEU7039187"},
                   stubs(log))
     assert log == ["vessel_loaded", ("event", "ContainerLoaded", "vessel_loaded"), "vessel_departed",
-                   "vessel_arrived", "vessel_discharged", "full_out", "empty_in"]
+                   "vessel_arrived", "vessel_discharged", "full_out", "empty_in", ("event", "ContainerClosedOut", 2)]
     assert out["freeTime"] == {"detentionDays": 2} and set(out["reached"]) == {m.value for m in WAITED}
 
 

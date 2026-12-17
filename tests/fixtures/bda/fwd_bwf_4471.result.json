@@ -1,0 +1,945 @@
+{
+  "matched_blueprint": {
+    "arn": "arn:aws:bedrock:us-east-1:111122223333:blueprint/forwarder-invoice",
+    "name": "truemargin-forwarder-invoice",
+    "confidence": 0.93
+  },
+  "document_class": {
+    "type": "Freight forwarder invoice"
+  },
+  "split_document": {
+    "page_indices": [
+      0
+    ]
+  },
+  "inference_result": {
+    "vendor_name": "Bluewater Freight",
+    "invoice_number": "BWF-INV-26-4471",
+    "invoice_date": "Dec 28, 2026",
+    "bl_number": "BWFNYC2611087",
+    "reference": "SHP-1042 / PO-1042, PO-1043",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Ocean Freight 40HC Yantian - Newark",
+        "container_number": "ONEU7039187",
+        "quantity": "1",
+        "unit_price": "2650.00",
+        "amount": "2650.00"
+      },
+      {
+        "description": "BAF (bunker adjustment)",
+        "container_number": "ONEU7039187",
+        "quantity": "1",
+        "unit_price": "370.00",
+        "amount": "370.00"
+      },
+      {
+        "description": "Origin THC Yantian",
+        "container_number": "ONEU7039187",
+        "quantity": "1",
+        "unit_price": "195.00",
+        "amount": "195.00"
+      },
+      {
+        "description": "Destination THC Newark",
+        "container_number": "ONEU7039187",
+        "quantity": "1",
+        "unit_price": "395.00",
+        "amount": "395.00"
+      },
+      {
+        "description": "Documentation / D/O fee",
+        "container_number": "",
+        "quantity": "1",
+        "unit_price": "65.00",
+        "amount": "65.00"
+      },
+      {
+        "description": "Customs entry",
+        "container_number": "",
+        "quantity": "1",
+        "unit_price": "145.00",
+        "amount": "145.00"
+      },
+      {
+        "description": "ISF filing",
+        "container_number": "",
+        "quantity": "1",
+        "unit_price": "35.00",
+        "amount": "35.00"
+      },
+      {
+        "description": "Drayage Port Newark to Edison NJ",
+        "container_number": "ONEU7039187",
+        "quantity": "1",
+        "unit_price": "450.00",
+        "amount": "450.00"
+      },
+      {
+        "description": "Chassis",
+        "container_number": "ONEU7039187",
+        "quantity": "4 days",
+        "unit_price": "45.00",
+        "amount": "180.00"
+      }
+    ],
+    "total_amount": "4485.00"
+  },
+  "explainability_info": [
+    {
+      "vendor_name": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.05
+            }
+          }
+        ],
+        "value": "Bluewater Freight"
+      },
+      "invoice_number": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.06
+            }
+          }
+        ],
+        "value": "BWF-INV-26-4471"
+      },
+      "invoice_date": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.07
+            }
+          }
+        ],
+        "value": "Dec 28, 2026"
+      },
+      "bl_number": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.08
+            }
+          }
+        ],
+        "value": "BWFNYC2611087"
+      },
+      "reference": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.09
+            }
+          }
+        ],
+        "value": "SHP-1042 / PO-1042, PO-1043"
+      },
+      "currency": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.1
+            }
+          }
+        ],
+        "value": "USD"
+      },
+      "line_items": [
+        {
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.11
+                }
+              }
+            ],
+            "value": "Ocean Freight 40HC Yantian - Newark"
+          },
+          "container_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.12
+                }
+              }
+            ],
+            "value": "ONEU7039187"
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.13
+                }
+              }
+            ],
+            "value": "1"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.14
+                }
+              }
+            ],
+            "value": "2650.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.15
+                }
+              }
+            ],
+            "value": "2650.00"
+          }
+        },
+        {
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.13
+                }
+              }
+            ],
+            "value": "BAF (bunker adjustment)"
+          },
+          "container_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.14
+                }
+              }
+            ],
+            "value": "ONEU7039187"
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.15
+                }
+              }
+            ],
+            "value": "1"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.16
+                }
+              }
+            ],
+            "value": "370.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.17
+                }
+              }
+            ],
+            "value": "370.00"
+          }
+        },
+        {
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.15
+                }
+              }
+            ],
+            "value": "Origin THC Yantian"
+          },
+          "container_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.16
+                }
+              }
+            ],
+            "value": "ONEU7039187"
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.17
+                }
+              }
+            ],
+            "value": "1"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.18
+                }
+              }
+            ],
+            "value": "195.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.19
+                }
+              }
+            ],
+            "value": "195.00"
+          }
+        },
+        {
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.17
+                }
+              }
+            ],
+            "value": "Destination THC Newark"
+          },
+          "container_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.18
+                }
+              }
+            ],
+            "value": "ONEU7039187"
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.19
+                }
+              }
+            ],
+            "value": "1"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.2
+                }
+              }
+            ],
+            "value": "395.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.21
+                }
+              }
+            ],
+            "value": "395.00"
+          }
+        },
+        {
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.19
+                }
+              }
+            ],
+            "value": "Documentation / D/O fee"
+          },
+          "container_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.2
+                }
+              }
+            ],
+            "value": ""
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.21
+                }
+              }
+            ],
+            "value": "1"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.22
+                }
+              }
+            ],
+            "value": "65.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.23
+                }
+              }
+            ],
+            "value": "65.00"
+          }
+        },
+        {
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.21
+                }
+              }
+            ],
+            "value": "Customs entry"
+          },
+          "container_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.22
+                }
+              }
+            ],
+            "value": ""
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.23
+                }
+              }
+            ],
+            "value": "1"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.24
+                }
+              }
+            ],
+            "value": "145.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.25
+                }
+              }
+            ],
+            "value": "145.00"
+          }
+        },
+        {
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.23
+                }
+              }
+            ],
+            "value": "ISF filing"
+          },
+          "container_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.24
+                }
+              }
+            ],
+            "value": ""
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.25
+                }
+              }
+            ],
+            "value": "1"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.26
+                }
+              }
+            ],
+            "value": "35.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.27
+                }
+              }
+            ],
+            "value": "35.00"
+          }
+        },
+        {
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.25
+                }
+              }
+            ],
+            "value": "Drayage Port Newark to Edison NJ"
+          },
+          "container_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.26
+                }
+              }
+            ],
+            "value": "ONEU7039187"
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.27
+                }
+              }
+            ],
+            "value": "1"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.28
+                }
+              }
+            ],
+            "value": "450.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.29
+                }
+              }
+            ],
+            "value": "450.00"
+          }
+        },
+        {
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.27
+                }
+              }
+            ],
+            "value": "Chassis"
+          },
+          "container_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.28
+                }
+              }
+            ],
+            "value": "ONEU7039187"
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.29
+                }
+              }
+            ],
+            "value": "4 days"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.3
+                }
+              }
+            ],
+            "value": "45.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.31
+                }
+              }
+            ],
+            "value": "180.00"
+          }
+        }
+      ],
+      "total_amount": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.12
+            }
+          }
+        ],
+        "value": "4485.00"
+      }
+    }
+  ]
+}

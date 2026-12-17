@@ -41,7 +41,7 @@ def test_entry_summary_blueprint_is_the_file_in_the_repo():
 def test_project_uses_the_blueprints_and_keeps_bounding_boxes():
     app_template().has_resource_properties("AWS::Bedrock::DataAutomationProject", {
         "ProjectName": "truemargin-documents",
-        "CustomOutputConfiguration": {"Blueprints": [Match.object_like({"BlueprintStage": "LIVE"})] * 3},
+        "CustomOutputConfiguration": {"Blueprints": [Match.object_like({"BlueprintStage": "LIVE"})] * 4},
         "StandardOutputConfiguration": {"Document": Match.object_like({
             "Extraction": {"Granularity": {"Types": ["PAGE", "ELEMENT"]}, "BoundingBox": {"State": "ENABLED"}}})},
     })

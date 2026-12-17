@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "A freight forwarder's invoice to an importer for one ocean shipment: ocean freight and surcharges, origin and destination terminal handling, documents, customs entry and ISF filing, drayage and chassis, and sometimes demurrage, detention or duty advanced on the importer's behalf. One row per charge.",
+  "class": "Freight forwarder invoice",
+  "type": "object",
+  "definitions": {
+    "Charge": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "The charge's description exactly as printed, such as Ocean Freight 40HC, BAF, Destination THC, Chassis or Demurrage."
+        },
+        "container_number": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "The container number this row is for, four letters and seven digits such as ONEU7039187, if the row names one. Empty otherwise."
+        },
+        "quantity": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "The quantity on this row as printed, such as 1, 2 days or 4. Empty if none is printed."
+        },
+        "unit_price": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "The rate per unit on this row, digits only with any decimal point. Empty if none is printed."
+        },
+        "amount": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "The row's amount, digits only with any decimal point and a leading minus for a credit."
+        }
+      }
+    }
+  },
+  "properties": {
+    "vendor_name": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The name of the company issuing the invoice, as printed in the header."
+    },
+    "invoice_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The invoice number exactly as printed."
+    },
+    "invoice_date": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The invoice date exactly as printed."
+    },
+    "bl_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The house or master bill of lading number the invoice is for, exactly as printed."
+    },
+    "reference": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The customer's reference or shipment number printed on the invoice, such as SHP-1042. Empty if none."
+    },
+    "currency": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The invoice currency as a three-letter code or as printed."
+    },
+    "line_items": {
+      "type": "array",
+      "instruction": "Every charge row on the invoice, in order.",
+      "items": {
+        "$ref": "#/definitions/Charge"
+      }
+    },
+    "total_amount": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The invoice total due, digits only with any decimal point."
+    }
+  }
+}

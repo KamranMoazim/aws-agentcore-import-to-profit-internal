@@ -20,6 +20,7 @@ from truemargin_stack.data_stack import DB_NAME, DataStack
 from truemargin_stack.delays import Delays
 from truemargin_stack.documents import DocumentPipeline
 from truemargin_stack.duty import Duty
+from truemargin_stack.freight import Freight
 from truemargin_stack.items import grant_embeddings
 from truemargin_stack.ledger import Books
 from truemargin_stack.receiving import Receiving
@@ -142,6 +143,10 @@ class AppStack(Stack):
         # Day 8: duty estimated at departure, rates from the USITC, the broker's 7501 checked against it.
         self.duty = Duty(self, "Duty", fn=fn, api=self.api, normalize=self.documents.normalize)
         for f in self.duty.functions:
+            f.node.add_dependency(self.schema)
+        # Day 9: freight accrued at the quote when loaded, checked against the forwarder's bill.
+        self.freight = Freight(self, "Freight", fn=fn, api=self.api, normalize=self.documents.normalize)
+        for f in self.freight.functions:
             f.node.add_dependency(self.schema)
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:

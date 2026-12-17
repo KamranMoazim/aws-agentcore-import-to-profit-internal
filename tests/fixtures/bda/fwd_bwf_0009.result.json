@@ -1,0 +1,322 @@
+{
+  "matched_blueprint": {
+    "arn": "arn:aws:bedrock:us-east-1:111122223333:blueprint/forwarder-invoice",
+    "name": "truemargin-forwarder-invoice",
+    "confidence": 0.93
+  },
+  "document_class": {
+    "type": "Freight forwarder invoice"
+  },
+  "split_document": {
+    "page_indices": [
+      0
+    ]
+  },
+  "inference_result": {
+    "vendor_name": "Bluewater Freight",
+    "invoice_number": "BWF-INV-27-0009",
+    "invoice_date": "Jan 8, 2027",
+    "bl_number": "BWFNYC2611087",
+    "reference": "SHP-1042 / PO-1042, PO-1043",
+    "currency": "USD",
+    "line_items": [
+      {
+        "description": "Demurrage (terminal, Port Newark)",
+        "container_number": "ONEU7039187",
+        "quantity": "2 days",
+        "unit_price": "150.00",
+        "amount": "300.00"
+      },
+      {
+        "description": "Detention / per diem (carrier)",
+        "container_number": "ONEU7039187",
+        "quantity": "3 days",
+        "unit_price": "125.00",
+        "amount": "375.00"
+      }
+    ],
+    "total_amount": "675.00"
+  },
+  "explainability_info": [
+    {
+      "vendor_name": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.05
+            }
+          }
+        ],
+        "value": "Bluewater Freight"
+      },
+      "invoice_number": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.06
+            }
+          }
+        ],
+        "value": "BWF-INV-27-0009"
+      },
+      "invoice_date": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.07
+            }
+          }
+        ],
+        "value": "Jan 8, 2027"
+      },
+      "bl_number": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.08
+            }
+          }
+        ],
+        "value": "BWFNYC2611087"
+      },
+      "reference": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.09
+            }
+          }
+        ],
+        "value": "SHP-1042 / PO-1042, PO-1043"
+      },
+      "currency": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.1
+            }
+          }
+        ],
+        "value": "USD"
+      },
+      "line_items": [
+        {
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.11
+                }
+              }
+            ],
+            "value": "Demurrage (terminal, Port Newark)"
+          },
+          "container_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.12
+                }
+              }
+            ],
+            "value": "ONEU7039187"
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.13
+                }
+              }
+            ],
+            "value": "2 days"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.14
+                }
+              }
+            ],
+            "value": "150.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.15
+                }
+              }
+            ],
+            "value": "300.00"
+          }
+        },
+        {
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.13
+                }
+              }
+            ],
+            "value": "Detention / per diem (carrier)"
+          },
+          "container_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.14
+                }
+              }
+            ],
+            "value": "ONEU7039187"
+          },
+          "quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.15
+                }
+              }
+            ],
+            "value": "3 days"
+          },
+          "unit_price": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.16
+                }
+              }
+            ],
+            "value": "125.00"
+          },
+          "amount": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.17
+                }
+              }
+            ],
+            "value": "375.00"
+          }
+        }
+      ],
+      "total_amount": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.12
+            }
+          }
+        ],
+        "value": "675.00"
+      }
+    }
+  ]
+}

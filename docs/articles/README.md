@@ -118,6 +118,22 @@ A blended guess was $468 short.
 Day 8 of 30 👇
 ```
 
+## 9. [The Freight Bill Arrives After the Profit Report: Accruing Freight at the Quote and Checking the Forwarder's Bill on AWS](09-the-freight-bill-arrives-after-the-profit-report.md)
+
+![Cover 9](covers/cover-09.png)
+
+Share post:
+
+```
+The tables sold in December. The freight bill came Dec 28.
+Quoted $4,200, billed $4,485.
+- freight accrued from the quote the day the box is loaded
+- the bill read by Bedrock Data Automation, checked line by line
+- origin THC under FOB is the factory's, not yours
+- demurrage held to the FMC's 30-day rule
+Day 9 of 30 👇
+```
+
 ## 11. [What Arrived Is a Fact. What Was Invoiced Is a Claim - Cin7 Core, EventBridge Scheduler and a Hash](11-what-arrived-is-a-fact-what-was-invoiced-is-a-claim.md)
 
 ![Cover 11](covers/cover-11.png)
