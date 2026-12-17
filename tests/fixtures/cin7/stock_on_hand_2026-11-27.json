@@ -1,0 +1,171 @@
+{
+  "note": "Recorded in the documented Cin7 Core v2 shape (GET ref/productavailability, one location per call) for the running example; not captured from a live account. The nightly stock reconciliation asks for each of Oakline's two locations at Harborview: Newark and the Elizabeth overflow building. Black Friday: the warehouse shipped 14 lamps today; 3 more are picked for tomorrow (allocated, still on hand). Harborview posts its fulfilments to Shopify the next morning, so TrueMargin's book does not have today's 14 yet.",
+  "now": "2026-11-28T04:30:00+00:00",
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "ref/productavailability",
+        "query": {
+          "Page": "1",
+          "Limit": "100",
+          "Location": "Harborview 3PL - Newark"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "Total": 6,
+          "Page": 1,
+          "ProductAvailabilityList": [
+            {
+              "ID": "b1a0c3d2-0458-4e11-9a01-000000000458",
+              "SKU": "OAK-SIDE-NAT",
+              "Name": "Oak side table, natural",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Newark",
+              "Bin": "A-01",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 137,
+              "Allocated": 0,
+              "Available": 137,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            },
+            {
+              "ID": "b1a0c3d2-0458-4e11-9a01-000000000458",
+              "SKU": "OAK-SIDE-NAT",
+              "Name": "Oak side table, natural",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Newark",
+              "Bin": "QUARANTINE",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 3,
+              "Allocated": 0,
+              "Available": 3,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            },
+            {
+              "ID": "b1a0c3d2-2210-4e11-9a01-000000002210",
+              "SKU": "LAMP-CER-SAGE",
+              "Name": "Ceramic table lamp, sage",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Newark",
+              "Bin": "A-04",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 81,
+              "Allocated": 3,
+              "Available": 78,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            },
+            {
+              "ID": "b1a0c3d2-1317-4e11-9a01-000000013017",
+              "SKU": "THROW-LIN-130",
+              "Name": "Linen throw 130x170, oat",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Newark",
+              "Bin": "B-02",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 398,
+              "Allocated": 0,
+              "Available": 398,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            },
+            {
+              "ID": "b1a0c3d2-1502-4e11-9a01-000000015020",
+              "SKU": "THROW-LIN-150",
+              "Name": "Linen throw 150x200, oat",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Newark",
+              "Bin": "B-03",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 203,
+              "Allocated": 0,
+              "Available": 203,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            },
+            {
+              "ID": "b1a0c3d2-0800-4e11-9a01-000000000800",
+              "SKU": "MIR-OAK-80",
+              "Name": "Oak wall mirror 80cm (factory sample)",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Newark",
+              "Bin": "SAMPLES",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 2,
+              "Allocated": 0,
+              "Available": 2,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "ref/productavailability",
+        "query": {
+          "Page": "1",
+          "Limit": "100",
+          "Location": "Harborview 3PL - Elizabeth overflow"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "Total": 1,
+          "Page": 1,
+          "ProductAvailabilityList": [
+            {
+              "ID": "b1a0c3d2-0458-4e11-9a01-000000000458",
+              "SKU": "OAK-SIDE-NAT",
+              "Name": "Oak side table, natural",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Elizabeth overflow",
+              "Bin": "E-11",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 100,
+              "Allocated": 0,
+              "Available": 100,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

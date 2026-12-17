@@ -29,12 +29,19 @@ ledger's "Freight Billed" and "Entry Summary Filed" (it trues up the shipment's 
 with 2 retries within an hour and their own encrypted dead-letter queue. The average is
 computed in Postgres under a row lock per SKU. GET /inventory/{sku}/cost reads it. See
 docs/adr/0014.
+
+Day 15: a second schedule (its own role, 23:30 New York every night, 2 retries, then an
+encrypted dead-letter queue) runs `truemargin-stock-recon`: it reads Cin7 stock on hand for
+Oakline's locations with the same secret, stores the count, compares it with the book and raises
+the differences that survive a day as stock_difference exceptions. GET
+/inventory/reconciliation/{date} and GET /inventory/{sku}/reorder read the result. See
+docs/adr/0015.
 """
 from __future__ import annotations
 
 from typing import Callable
 
-from aws_cdk import ArnFormat, Duration, RemovalPolicy, Stack
+from aws_cdk import ArnFormat, Duration, RemovalPolicy, Stack, TimeZone
 from aws_cdk import aws_apigatewayv2 as apigw
 from aws_cdk import aws_apigatewayv2_integrations as integ
 from aws_cdk import aws_events as events
@@ -61,6 +68,9 @@ DECISION_WAIT = Duration.days(7)
 MAX_ESCALATIONS = 2                              # then the workflow fails loudly; the exception stays open
 REJECTED_ERROR = "DebitNoteRejected"
 COST_BILLS = ["Freight Billed", "Entry Summary Filed"]   # day 17's ledger events that change a landed cost
+STOCK_RECON_SCHEDULE = "truemargin-stock-recon"
+STOCK_RECON_AT = {"hour": "23", "minute": "30"}          # New York: after the warehouse's last shipment
+STOCK_LOCATIONS = ["Harborview 3PL - Newark", "Harborview 3PL - Elizabeth overflow"]
 
 
 class Receiving(Construct):
@@ -128,10 +138,11 @@ class Receiving(Construct):
 
         self._debit_notes(stack, fn, api)
         self._wac(fn, api)
+        self._stock_recon(stack, fn, api)
 
         if depends_on is not None:
             for f in (self.poll, self.api_fn, self.match_fn, self.match_api, self.note_fn, self.note_api,
-                      self.wac_fn, self.wac_api):
+                      self.wac_fn, self.wac_api, self.recon_fn, self.recon_api):
                 f.node.add_dependency(depends_on)
 
     def _wac(self, fn: Callable[..., lambda_.Function], api: apigw.HttpApi) -> None:
@@ -159,6 +170,37 @@ class Receiving(Construct):
         self.wac_api = fn("WacApi", "wac", timeout_s=30, handler="handler.api", name="wac-api")
         api.add_routes(path="/inventory/{sku}/cost", methods=[apigw.HttpMethod.GET],
                        integration=integ.HttpLambdaIntegration("WacIntegration", self.wac_api))
+
+    def _stock_recon(self, stack: Stack, fn: Callable[..., lambda_.Function], api: apigw.HttpApi) -> None:
+        """Day 15: the nightly count against the book, and the inventory read routes."""
+        import json
+        self.recon_fn = fn("StockRecon", "stock_recon", timeout_s=300, handler="handler.nightly", name="stock-recon",
+                           env={"CIN7_SECRET_ARN": self.secret.secret_arn,
+                                "STOCK_LOCATIONS": json.dumps(STOCK_LOCATIONS)})
+        self.secret.grant_read(self.recon_fn)
+        self.recon_dlq = sqs.Queue(
+            self, "StockReconDeadLetters", queue_name="truemargin-stock-recon-dlq",
+            encryption=sqs.QueueEncryption.SQS_MANAGED, enforce_ssl=True,
+            retention_period=Duration.days(14), removal_policy=RemovalPolicy.DESTROY)
+        self.recon_schedule_role = iam.Role(
+            self, "StockReconScheduleRole",
+            assumed_by=iam.ServicePrincipal("scheduler.amazonaws.com", conditions={"StringEquals": {
+                "aws:SourceAccount": stack.account,
+                "aws:SourceArn": f"arn:aws:scheduler:{stack.region}:{stack.account}:schedule/default/"
+                                 f"{STOCK_RECON_SCHEDULE}"}}),
+            description="EventBridge Scheduler: invoke the stock reconciliation Lambda and park failures, nothing else")
+        self.recon_schedule = scheduler.Schedule(
+            self, "StockReconSchedule", schedule_name=STOCK_RECON_SCHEDULE,
+            description="Nightly: Cin7 stock on hand against TrueMargin's book",
+            schedule=scheduler.ScheduleExpression.cron(**STOCK_RECON_AT, time_zone=TimeZone.AMERICA_NEW_YORK),
+            target=targets.LambdaInvoke(self.recon_fn, role=self.recon_schedule_role, retry_attempts=2,
+                                        max_event_age=Duration.hours(2), dead_letter_queue=self.recon_dlq,
+                                        input=scheduler.ScheduleTargetInput.from_object({"source": "schedule"})))
+        self.recon_api = fn("StockReconApi", "stock_recon", timeout_s=30, handler="handler.api",
+                            name="stock-recon-api")
+        recon_int = integ.HttpLambdaIntegration("StockReconIntegration", self.recon_api)
+        api.add_routes(path="/inventory/reconciliation/{date}", methods=[apigw.HttpMethod.GET], integration=recon_int)
+        api.add_routes(path="/inventory/{sku}/reorder", methods=[apigw.HttpMethod.GET], integration=recon_int)
 
     def _debit_notes(self, stack: Stack, fn: Callable[..., lambda_.Function], api: apigw.HttpApi) -> None:
         """Day 13: draft, wait for a person, settle."""

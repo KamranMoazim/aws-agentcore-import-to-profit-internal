@@ -1077,7 +1077,59 @@ def day14(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
+def day15(bare: bool = False) -> Path:
+    d = Diagram("day15-stock-reconciliation-and-reorder-points", 1500, 900, bare=bare)
+    d.title("TrueMargin day 15: is it on the shelf, and when to order more",
+            "Cin7's count against the book every night, looked at twice; reorder points from the containers' lead times")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 250, 100, 1210, 610, "cloud")
+    d.vertex("Harborview 3PL<br>Cin7 Core<br>stock on hand by bin", EXTERNAL, 20, 315, 180, 80, "cin7")
+    d.client("ops", "Ops or buyer,<br>SigV4", 60, 590)
+
+    d.icon("sched", "EventBridge Scheduler<br>23:30 New York,<br>2 retries", "eventbridge", 600, 140, "right")
+    d.icon("dlq", "Amazon SQS<br>dead-letter queue,<br>encrypted", "sqs", 330, 140)
+    d.icon("secret", "Secrets Manager<br>day 11's Cin7<br>credentials", "secrets_manager", 960, 140, "right")
+    d.icon("recon", "Stock recon Lambda<br>book against count,<br>damage bins apart", "lambda", 600, 330)
+    d.icon("aurora", "Aurora PostgreSQL<br>stock_snapshot,<br>stock_recon,<br>ops.exception", "aurora",
+           1250, 400, "right")
+    d.icon("api", "API Gateway HTTP API<br>IAM auth", "api_gateway", 330, 590)
+    d.icon("rapi", "Stock API Lambda<br>reads only", "lambda", 760, 590)
+
+    d.edge("sched", "recon", "", "1", badge_at=-0.3)
+    d.edge("sched", "dlq", "after 2 retries", dashed=True)
+    d.edge("recon", "secret", "read on<br>every run", "2", dashed=True, exit_=(1, 0.2), entry=(0.5, 1),
+           points=[(990, 342)], badge_at=-0.6)
+    d.edge("recon", "cin7", "productavailability,<br>one location at a time", "3", exit_=(0, 0.5),
+           entry=(1, 0.5), badge_at=-0.75)
+    d.edge("recon", "aurora", "tonight's count once:<br>first look, pending", "4", exit_=(1, 0.65),
+           entry=(0, 0.35), points=[(1180, 369), (1180, 421)], badge_at=-0.45)
+    d.edge("recon", "aurora", "last night's count again:<br>still off goes to ops", "5", exit_=(1, 0.9),
+           entry=(0.5, 1), points=[(780, 384), (780, 520), (1280, 520)], badge_at=-0.5)
+    d.edge("ops", "api", "", "6")
+    d.edge("api", "rapi", "")
+    d.edge("rapi", "aurora", "reconciliation,<br>reorder point", "7", exit_=(1, 0.5), entry=(0.85, 1),
+           points=[(1301, 620)], badge_at=-0.7)
+
+    d.note("<b>The count.</b> 398 throws against 400 in the book:<br>"
+           "confirmed the next night, 22.73 USD to ops. 3 oak in<br>"
+           "QUARANTINE and a move to Elizabeth: no difference.",
+           30, 730, 460, 80)
+    d.note("<b>Timing is not shrink.</b> 14 lamps shipped on Black<br>"
+           "Friday reach the book the next morning. The second<br>"
+           "look sees 81 = 81 and clears it. Nobody was paged.",
+           510, 730, 460, 80)
+    d.note("<b>The containers.</b> Foshan quotes 75 days; the last<br>"
+           "five took 93.8 on average, sd 9.5. The lamps' reorder<br>"
+           "point is 187, not 139. Order 165 now.",
+           990, 730, 470, 80)
+    d.note("<b>Steps</b>: 1 every night at 23:30 New York 2 read the Cin7 credentials 3 stock on hand for each "
+           "of Oakline's locations 4 store the count once and compare it with tonight's book 5 compare last "
+           "night's count with the book caught up, raise what is still different 6 a person asks 7 the "
+           "reconciliation or a reorder point",
+           30, 830, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

@@ -127,6 +127,20 @@ COVERS = {
                             "Fallbacks noted, never silent"]),
         ],
     },
+    15: {
+        "subtitle": "The quote says 75 days. The boxes took 94.",
+        "panels": [
+            ("Domain", ["Book against the warehouse's count",
+                        "Lead time from PO to received",
+                        "Reorder point with safety stock"]),
+            ("AWS", ["Scheduler, 23:30 New York",
+                     "Cin7 stock read per location",
+                     "Retries, encrypted DLQ"]),
+            ("Guardrails", ["Looked at twice: no timing alarms",
+                            "One exception per difference",
+                            "Only ops posts the recount"]),
+        ],
+    },
     16: {
         "subtitle": "Port the ledger rules into the database.",
         "panels": [

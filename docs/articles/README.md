@@ -211,6 +211,21 @@ What did one lamp cost? It depends when you ask.
 Day 14 of 30 👇
 ```
 
+## 15. [Your Lead Time Is What the Containers Say, Not the Factory - Stock Reconciliation and Reorder Points on AWS](15-your-lead-time-is-what-the-containers-say-not-the-factory.md)
+
+![Cover 15](covers/cover-15.png)
+
+Share post:
+
+```
+The factory quotes 75 days. The last five orders took 84 to 109.
+Your reorder point should listen to the containers.
+- the lamps' point is 187, not 139
+- the warehouse counts 398 throws, the books say 400
+- Black Friday's timing clears itself: nobody paged
+Day 15 of 30 👇
+```
+
 ## 16. [Port the Ledger Rules Into the Database - a Double-Entry Ledger for an Importer on Aurora PostgreSQL](16-port-the-ledger-rules-into-the-database.md)
 
 ![Cover 16](covers/cover-16.png)

@@ -82,7 +82,8 @@ def test_one_bundle_two_entry_points_timeouts_and_architecture():
 
 
 def test_the_cost_route_is_read_only_and_behind_iam():
-    routes = [r for r in resources(app_template(), "AWS::ApiGatewayV2::Route") if "/inventory/" in r["RouteKey"]]
+    routes = [r for r in resources(app_template(), "AWS::ApiGatewayV2::Route") if r["RouteKey"].endswith("/cost")
+              and "/inventory/" in r["RouteKey"]]     # day 15 adds two more /inventory routes (test_stock_recon.py)
     assert [r["RouteKey"] for r in routes] == ["GET /inventory/{sku}/cost"]
     assert routes[0]["AuthorizationType"] == "AWS_IAM"
 

@@ -67,7 +67,8 @@ def test_lambdas_are_arm64_python313_and_outside_the_vpc():
         "truemargin-debit-note", "truemargin-debit-note-api",
         "truemargin-freight-accrual", "truemargin-freight-api",
         "truemargin-landed-cost", "truemargin-landed-cost-api",
-        "truemargin-wac", "truemargin-wac-api"}
+        "truemargin-wac", "truemargin-wac-api",
+        "truemargin-stock-recon", "truemargin-stock-recon-api"}
     for f in fns:
         assert f["Runtime"] == "python3.13"
         assert f["Architectures"] == ["arm64"]
@@ -131,7 +132,8 @@ def test_every_route_needs_iam_auth():
         "GET /shipments/{shipmentRef}/costs",
         "GET /shipments/{shipmentRef}/landed-cost", "POST /shipments/{shipmentRef}/landed-cost",
         "GET /skus/{sku}/landed-cost",
-        "GET /inventory/{sku}/cost"])
+        "GET /inventory/{sku}/cost",
+        "GET /inventory/reconciliation/{date}", "GET /inventory/{sku}/reorder"])
     assert all(r["AuthorizationType"] == "AWS_IAM" for r in routes if r["RouteKey"] not in SIGNED_BY_SENDER)
     assert all(r.get("AuthorizationType", "NONE") == "NONE" for r in routes if r["RouteKey"] in SIGNED_BY_SENDER)
 

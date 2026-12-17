@@ -1,0 +1,444 @@
+{
+ "_note": "Day 15's planted planning data for the running example. Made up, not recorded. lead_time_history: Oakline's four earlier sea orders from each factory, backfilled from the spreadsheet Oakline kept before TrueMargin (PO date, on board, discharged, out of the terminal, received at Harborview); PO-1042 and PO-1043 are measured from TrueMargin's own tables instead. The Chinese New Year orders (PO-0985, PO-0990) are the long ones. quoted: what the planner used until now, the factory's production lead time from its quote plus Bluewater's published port-to-port transit. demand: Shopify units shipped per week before day 19's integration went live, 13 weeks to the week of 2026-11-16; THROW-LIN-130 had two influencer weeks; THROW-LIN-150 was out of stock for three weeks, so those zeros are not demand. moq and units_per_carton: from the factories' price lists and day 3's packing lists.",
+ "policies": [
+  {
+   "sku": "OAK-SIDE-NAT",
+   "supplier_code": "FSLY",
+   "quoted_lead_days": 75,
+   "quote_basis": "Foshan quote LY-Q-261120: 45 days after deposit, plus Bluewater's 30-day Yantian-Newark transit",
+   "moq": 100,
+   "units_per_carton": 1,
+   "service_level": "0.95",
+   "review_days": 28
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "supplier_code": "FSLY",
+   "quoted_lead_days": 75,
+   "quote_basis": "Foshan quote LY-Q-261120: 45 days after deposit, plus Bluewater's 30-day Yantian-Newark transit",
+   "moq": 100,
+   "units_per_carton": 5,
+   "service_level": "0.95",
+   "review_days": 28
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "supplier_code": "DGBW",
+   "quoted_lead_days": 65,
+   "quote_basis": "Brightway price list 2026: 35 days after deposit, plus Bluewater's 30-day Yantian-Newark transit",
+   "moq": 200,
+   "units_per_carton": 20,
+   "service_level": "0.95",
+   "review_days": 28
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "supplier_code": "DGBW",
+   "quoted_lead_days": 65,
+   "quote_basis": "Brightway price list 2026: 35 days after deposit, plus Bluewater's 30-day Yantian-Newark transit",
+   "moq": 160,
+   "units_per_carton": 16,
+   "service_level": "0.95",
+   "review_days": 28
+  }
+ ],
+ "lead_time_history": [
+  {
+   "po_number": "PO-0968",
+   "supplier_code": "FSLY",
+   "mode": "FCL",
+   "ordered_on": "2025-11-10",
+   "loaded_on": "2026-01-06",
+   "discharged_on": "2026-02-08",
+   "out_on": "2026-02-11",
+   "received_on": "2026-02-13"
+  },
+  {
+   "po_number": "PO-0985",
+   "supplier_code": "FSLY",
+   "mode": "FCL",
+   "ordered_on": "2026-01-12",
+   "loaded_on": "2026-03-24",
+   "discharged_on": "2026-04-25",
+   "out_on": "2026-04-29",
+   "received_on": "2026-05-01",
+   "note": "Chinese New Year shutdown"
+  },
+  {
+   "po_number": "PO-1001",
+   "supplier_code": "FSLY",
+   "mode": "FCL",
+   "ordered_on": "2026-03-20",
+   "loaded_on": "2026-05-08",
+   "discharged_on": "2026-06-09",
+   "out_on": "2026-06-12",
+   "received_on": "2026-06-16"
+  },
+  {
+   "po_number": "PO-1019",
+   "supplier_code": "FSLY",
+   "mode": "FCL",
+   "ordered_on": "2026-05-25",
+   "loaded_on": "2026-07-13",
+   "discharged_on": "2026-08-17",
+   "out_on": "2026-08-24",
+   "received_on": "2026-08-26",
+   "note": "Newark terminal congestion"
+  },
+  {
+   "po_number": "PO-0972",
+   "supplier_code": "DGBW",
+   "mode": "FCL",
+   "ordered_on": "2025-11-20",
+   "loaded_on": "2026-01-05",
+   "discharged_on": "2026-02-07",
+   "out_on": "2026-02-10",
+   "received_on": "2026-02-12"
+  },
+  {
+   "po_number": "PO-0990",
+   "supplier_code": "DGBW",
+   "mode": "FCL",
+   "ordered_on": "2026-01-20",
+   "loaded_on": "2026-03-20",
+   "discharged_on": "2026-04-22",
+   "out_on": "2026-04-27",
+   "received_on": "2026-04-29",
+   "note": "Chinese New Year shutdown"
+  },
+  {
+   "po_number": "PO-1008",
+   "supplier_code": "DGBW",
+   "mode": "FCL",
+   "ordered_on": "2026-04-06",
+   "loaded_on": "2026-05-15",
+   "discharged_on": "2026-06-16",
+   "out_on": "2026-06-18",
+   "received_on": "2026-06-22"
+  },
+  {
+   "po_number": "PO-1027",
+   "supplier_code": "DGBW",
+   "mode": "FCL",
+   "ordered_on": "2026-06-15",
+   "loaded_on": "2026-07-24",
+   "discharged_on": "2026-08-27",
+   "out_on": "2026-09-02",
+   "received_on": "2026-09-04"
+  }
+ ],
+ "demand": [
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-08-24",
+   "units": 9,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-08-31",
+   "units": 12,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-09-07",
+   "units": 8,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-09-14",
+   "units": 14,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-09-21",
+   "units": 11,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-09-28",
+   "units": 10,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-10-05",
+   "units": 13,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-10-12",
+   "units": 7,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-10-19",
+   "units": 12,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-10-26",
+   "units": 15,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-11-02",
+   "units": 11,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-11-09",
+   "units": 13,
+   "in_stock": true
+  },
+  {
+   "sku": "LAMP-CER-SAGE",
+   "week_start": "2026-11-16",
+   "units": 16,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-08-24",
+   "units": 14,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-08-31",
+   "units": 18,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-09-07",
+   "units": 11,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-09-14",
+   "units": 20,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-09-21",
+   "units": 16,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-09-28",
+   "units": 15,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-10-05",
+   "units": 19,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-10-12",
+   "units": 12,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-10-19",
+   "units": 17,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-10-26",
+   "units": 21,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-11-02",
+   "units": 15,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-11-09",
+   "units": 18,
+   "in_stock": true
+  },
+  {
+   "sku": "OAK-SIDE-NAT",
+   "week_start": "2026-11-16",
+   "units": 22,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-08-24",
+   "units": 22,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-08-31",
+   "units": 25,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-09-07",
+   "units": 19,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-09-14",
+   "units": 24,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-09-21",
+   "units": 61,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-09-28",
+   "units": 23,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-10-05",
+   "units": 20,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-10-12",
+   "units": 26,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-10-19",
+   "units": 21,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-10-26",
+   "units": 24,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-11-02",
+   "units": 58,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-11-09",
+   "units": 25,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-130",
+   "week_start": "2026-11-16",
+   "units": 27,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-08-24",
+   "units": 10,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-08-31",
+   "units": 12,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-09-07",
+   "units": 9,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-09-14",
+   "units": 14,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-09-21",
+   "units": 11,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-09-28",
+   "units": 0,
+   "in_stock": false
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-10-05",
+   "units": 0,
+   "in_stock": false
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-10-12",
+   "units": 0,
+   "in_stock": false
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-10-19",
+   "units": 13,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-10-26",
+   "units": 12,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-11-02",
+   "units": 10,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-11-09",
+   "units": 15,
+   "in_stock": true
+  },
+  {
+   "sku": "THROW-LIN-150",
+   "week_start": "2026-11-16",
+   "units": 14,
+   "in_stock": true
+  }
+ ]
+}
