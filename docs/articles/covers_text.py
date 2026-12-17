@@ -71,4 +71,18 @@ COVERS = {
                             "One reversal per entry"]),
         ],
     },
+    11: {
+        "subtitle": "What arrived is a fact. What was invoiced is a claim.",
+        "panels": [
+            ("Domain", ["ASN = the packing lists",
+                        "Stated, packed, received, damaged",
+                        "FOB damage is ours: claim in 3 days"]),
+            ("AWS", ["Cin7 Core client, 60 calls/min",
+                     "EventBridge Scheduler every 30 min",
+                     "Header auth from Secrets Manager"]),
+            ("Guardrails", ["Posted twice, stored once (hash)",
+                            "A recount is version 2, v1 kept",
+                            "No short until the PO is closed"]),
+        ],
+    },
 }

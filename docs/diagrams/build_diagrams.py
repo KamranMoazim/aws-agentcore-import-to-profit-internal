@@ -240,7 +240,58 @@ def day16(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 16: day16}
+
+
+def day11(bare: bool = False) -> Path:
+    d = Diagram("day11-warehouse-receiving-with-cin7-core", 1500, 900, bare=bare)
+    d.title("TrueMargin day 11: warehouse receiving with Cin7 Core",
+            "A scheduled poll reads the 3PL's receipts, stores each one once, and holds it against the packing lists")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 250, 100, 1210, 610, "cloud")
+    d.vertex("Harborview 3PL, Newark<br>Cin7 Core<br>receipts by bin", EXTERNAL, 20, 315, 180, 80, "cin7")
+    d.client("clerk", "AP clerk or<br>ops, SigV4", 60, 590)
+
+    d.icon("sched", "Amazon EventBridge<br>Scheduler<br>rate(30 minutes)", "eventbridge", 600, 140, "right")
+    d.icon("secret", "Secrets Manager<br>account id +<br>application key", "secrets_manager", 960, 140, "right")
+    d.icon("poll", "Cin7 poll Lambda<br>receipt hash, versions,<br>ASN check", "lambda", 600, 330)
+    d.icon("aurora", "Aurora PostgreSQL<br>inventory.receipt,<br>receiving_finding,<br>ops.exception", "aurora",
+           1250, 400, "right")
+    d.icon("api", "API Gateway HTTP API<br>IAM auth<br>GET /receiving/{ref}", "api_gateway", 330, 590)
+    d.icon("rapi", "Receiving API Lambda<br>stated, packed,<br>received, damaged", "lambda", 760, 590)
+
+    d.edge("sched", "poll", "", "1", badge_at=-0.3)
+    d.edge("poll", "secret", "read on<br>every run", "2", dashed=True, exit_=(1, 0.2), entry=(0.5, 1),
+           points=[(990, 342)], badge_at=-0.6)
+    d.edge("poll", "cin7", "purchaseList?UpdatedSince,<br>advanced-purchase?ID<br>60 calls/min, 429: wait",
+           "3", exit_=(0, 0.5), entry=(1, 0.5), badge_at=-0.75)
+    d.edge("poll", "aurora", "each receipt once:<br>same hash = sighting", "4", exit_=(1, 0.65),
+           entry=(0, 0.35), points=[(1180, 369), (1180, 421)], badge_at=-0.45)
+    d.edge("poll", "aurora", "ASN check: findings,<br>damage to ops.exception", "5", exit_=(1, 0.9),
+           entry=(0.5, 1), points=[(780, 384), (780, 520), (1280, 520)], badge_at=-0.5)
+    d.edge("clerk", "api", "", "6")
+    d.edge("api", "rapi", "")
+    d.edge("rapi", "aurora", "read only", "7", exit_=(1, 0.5), entry=(0.85, 1),
+           points=[(1301, 620)], badge_at=-0.7)
+
+    d.note("<b>What arrived is a fact.</b> 240 oak tables, 3 into QUARANTINE.<br>"
+           "95 lamps: the cartons held 95, the invoice bills 100.<br>"
+           "203 throws 150x200 against 200 packed.",
+           30, 730, 460, 80)
+    d.note("<b>Posted twice, stored once.</b> The hash leaves out<br>"
+           "LastUpdatedDate and line order. A 15-minute overlap<br>"
+           "brings receipts back on purpose; a recount is version 2.",
+           510, 730, 460, 80)
+    d.note("<b>Damage under FOB is ours.</b> It goes to ops as an<br>"
+           "exception at once (claim notice: 3 days). Short and<br>"
+           "over wait for the warehouse to close the PO.",
+           990, 730, 470, 80)
+    d.note("<b>Steps</b>: 1 every 30 minutes 2 read the Cin7 credentials 3 purchases changed since the last poll, "
+           "then each one's receipts 4 store each receipt once 5 hold it against the packing lists "
+           "6 a person asks 7 what arrived against what was announced",
+           30, 830, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 11: day11, 16: day16}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

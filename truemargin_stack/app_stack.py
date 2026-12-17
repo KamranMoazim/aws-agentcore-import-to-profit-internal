@@ -19,6 +19,7 @@ from truemargin_stack.data_stack import DB_NAME, DataStack
 from truemargin_stack.documents import DocumentPipeline
 from truemargin_stack.items import grant_embeddings
 from truemargin_stack.ledger import Books
+from truemargin_stack.receiving import Receiving
 
 
 class AppStack(Stack):
@@ -109,6 +110,8 @@ class AppStack(Stack):
             self.api.add_routes(path=path, methods=[apigw.HttpMethod.POST], integration=item_int)
         # Module 4 (days 16-20): the ledger, posting rules, FX, order margin, QuickBooks sync.
         self.books = Books(self, "Books", fn=fn, api=self.api, schema=self.schema)
+        # Day 11: receipts from the 3PL's Cin7 Core, checked against the packing lists.
+        self.receiving = Receiving(self, "Receiving", fn=fn, api=self.api, depends_on=self.schema)
 
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:

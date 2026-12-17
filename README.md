@@ -14,7 +14,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | --- | --- | --- | --- |
 | 1 | 1-5 | Supplier documents | days 1-4 done |
 | 2 | 6-10 | Inbound logistics and landed cost | planned |
-| 3 | 11-15 | Receiving and inventory | planned |
+| 3 | 11-15 | Receiving and inventory | day 11 done |
 | 4 | 16-20 | Ledger and true profit | day 16 done |
 | 5 | 21-25 | Agents and exceptions | planned |
 | 6 | 26-30 | Running it | planned |
@@ -27,6 +27,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 2 | Commercial invoices: RMB vs CNY, named place, held against the PO, bank-detail fraud | Bedrock Data Automation custom blueprint, Step Functions Map and poll loop, SES inbound, S3 by hash | [A factory invoice is a contract](docs/articles/02-a-factory-invoice-is-a-contract.md) |
 | 3 | Packing lists: cartons, gross and net weight, CBM, container capacity, invoice vs packing list | Second BDA blueprint, cross-document checks in pure Python, CrossCheck step, shipment API, logistics schema | [The packing list is where the container's truth lives](docs/articles/03-the-packing-list-is-where-the-containers-truth-lives.md) |
 | 4 | Supplier codes vs your SKUs: variants, units of measure (sets, cartons, dozens), what a wrong match costs | Titan Text Embeddings V2, pgvector HNSW in Aurora, MatchItems step, item API with confirm once by IAM identity | [Your supplier's SKU is not your SKU](docs/articles/04-your-suppliers-sku-is-not-your-sku.md) |
+| 11 | Warehouse receiving: stated, packed, received, damaged; FOB damage is ours to claim; the ASN check | Cin7 Core API client (header auth, 60 calls/min, 429), EventBridge Scheduler, Secrets Manager, receipts stored once by content hash | [What arrived is a fact. What was invoiced is a claim](docs/articles/11-what-arrived-is-a-fact-what-was-invoiced-is-a-claim.md) |
 | 16 | Double entry, an importer's chart of accounts, USD books with yuan payables, reversals not edits | Ledger schema on Aurora, deferred constraint triggers, append-only journal, idempotent ledger API | [Port the ledger rules into the database](docs/articles/16-port-the-ledger-rules-into-the-database.md) |
 
 ## Run it locally

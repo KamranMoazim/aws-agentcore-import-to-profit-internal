@@ -17,3 +17,6 @@ diagrams-png:
 
 live-titan:
 	python3 scripts/live_titan.py
+
+live-cin7:
+	python3 scripts/live_cin7.py --days 7

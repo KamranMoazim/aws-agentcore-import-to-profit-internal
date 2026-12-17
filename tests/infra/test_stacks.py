@@ -54,7 +54,7 @@ def test_lambdas_are_arm64_python313_and_outside_the_vpc():
         "truemargin-migrate", "truemargin-po-api", "truemargin-doc-intake", "truemargin-doc-extract-start",
         "truemargin-doc-extract-check", "truemargin-doc-extract-failed", "truemargin-doc-normalize",
         "truemargin-doc-crosscheck", "truemargin-shipment-api", "truemargin-item-match", "truemargin-item-api",
-        "truemargin-ledger-api"}
+        "truemargin-ledger-api", "truemargin-cin7-poll", "truemargin-receiving-api"}
     for f in fns:
         assert f["Runtime"] == "python3.13"
         assert f["Architectures"] == ["arm64"]
@@ -99,7 +99,8 @@ def test_every_route_needs_iam_auth():
         "GET /item-matches", "POST /item-matches", "POST /sku-mappings", "POST /sku-mappings/rejections",
         "POST /sku-mappings/retire",
         "POST /journal-entries", "GET /journal-entries/{entryId}", "POST /journal-entries/{entryId}/reversals",
-        "GET /trial-balance"])
+        "GET /trial-balance",
+        "GET /receiving/{shipmentRef}"])
     assert all(r["AuthorizationType"] == "AWS_IAM" for r in routes)
 
 

@@ -1,0 +1,310 @@
+{
+  "note": "Recorded in the documented Cin7 Core v2 shape for the running example; not captured from a live account. scripts/live_cin7.py records real ones from the 14-day trial.",
+  "now": "2026-11-24T22:00:00+00:00",
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "purchaseList",
+        "query": {
+          "Page": "1",
+          "Limit": "100",
+          "UpdatedSince": "2026-11-17T22:00:00"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "Total": 3,
+          "Page": 1,
+          "PurchaseList": [
+            {
+              "ID": "7c1e4b52-0988-4f0a-9d3e-5b8a2c6e0988",
+              "BlindReceipt": false,
+              "OrderNumber": "PO-0988",
+              "Status": "COMPLETED",
+              "OrderDate": "2026-11-02T00:00:00",
+              "InvoiceDate": null,
+              "Supplier": "Foshan Lianyi Furniture Co., Ltd.",
+              "SupplierID": "5e2f7a10-0001-4b6c-9d8e-0f1a2b3c4d01",
+              "InvoiceNumber": "",
+              "InvoiceAmount": 0,
+              "PaidAmount": 0,
+              "InvoiceDueDate": null,
+              "RequiredBy": "2026-08-30T00:00:00",
+              "BaseCurrency": "USD",
+              "SupplierCurrency": "USD",
+              "CreditNoteNumber": "",
+              "OrderStatus": "AUTHORISED",
+              "StockReceivedStatus": "AUTHORISED",
+              "InvoiceStatus": "NOT AVAILABLE",
+              "UnstockStatus": "NOT AVAILABLE",
+              "CreditNoteStatus": "NOT AVAILABLE",
+              "LastUpdatedDate": "2026-11-20T11:00:00Z",
+              "Type": "Advanced Purchase"
+            },
+            {
+              "ID": "7c1e4b52-1042-4f0a-9d3e-5b8a2c6e1042",
+              "BlindReceipt": false,
+              "OrderNumber": "PO-1042",
+              "Status": "RECEIVED",
+              "OrderDate": "2026-11-02T00:00:00",
+              "InvoiceDate": null,
+              "Supplier": "Foshan Lianyi Furniture Co., Ltd.",
+              "SupplierID": "5e2f7a10-0001-4b6c-9d8e-0f1a2b3c4d01",
+              "InvoiceNumber": "",
+              "InvoiceAmount": 0,
+              "PaidAmount": 0,
+              "InvoiceDueDate": null,
+              "RequiredBy": "2026-11-23T00:00:00",
+              "BaseCurrency": "USD",
+              "SupplierCurrency": "USD",
+              "CreditNoteNumber": "",
+              "OrderStatus": "AUTHORISED",
+              "StockReceivedStatus": "AUTHORISED",
+              "InvoiceStatus": "NOT AVAILABLE",
+              "UnstockStatus": "NOT AVAILABLE",
+              "CreditNoteStatus": "NOT AVAILABLE",
+              "LastUpdatedDate": "2026-11-24T16:42:07Z",
+              "Type": "Advanced Purchase"
+            },
+            {
+              "ID": "7c1e4b52-1043-4f0a-9d3e-5b8a2c6e1043",
+              "BlindReceipt": false,
+              "OrderNumber": "PO-1043",
+              "Status": "ORDERED",
+              "OrderDate": "2026-11-02T00:00:00",
+              "InvoiceDate": null,
+              "Supplier": "Dongguan Brightway Textiles Co., Ltd.",
+              "SupplierID": "5e2f7a10-0002-4b6c-9d8e-0f1a2b3c4d02",
+              "InvoiceNumber": "",
+              "InvoiceAmount": 0,
+              "PaidAmount": 0,
+              "InvoiceDueDate": null,
+              "RequiredBy": "2026-11-23T00:00:00",
+              "BaseCurrency": "USD",
+              "SupplierCurrency": "CNY",
+              "CreditNoteNumber": "",
+              "OrderStatus": "AUTHORISED",
+              "StockReceivedStatus": "DRAFT",
+              "InvoiceStatus": "NOT AVAILABLE",
+              "UnstockStatus": "NOT AVAILABLE",
+              "CreditNoteStatus": "NOT AVAILABLE",
+              "LastUpdatedDate": "2026-11-24T21:10:00Z",
+              "Type": "Advanced Purchase"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "advanced-purchase",
+        "query": {
+          "ID": "7c1e4b52-1042-4f0a-9d3e-5b8a2c6e1042"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "ID": "7c1e4b52-1042-4f0a-9d3e-5b8a2c6e1042",
+          "Supplier": "Foshan Lianyi Furniture Co., Ltd.",
+          "SupplierID": "5e2f7a10-0001-4b6c-9d8e-0f1a2b3c4d01",
+          "Location": "Harborview 3PL - Newark",
+          "Approach": "STOCK",
+          "BlindReceipt": false,
+          "BaseCurrency": "USD",
+          "SupplierCurrency": "USD",
+          "CurrencyRate": 1.0,
+          "OrderNumber": "PO-1042",
+          "Status": "RECEIVED",
+          "Note": "SHP-1042 / Bluewater Freight / 40HC, devanned 24 Nov",
+          "RequiredBy": "2026-11-23T00:00:00",
+          "LastUpdatedDate": "2026-11-24T16:42:07Z",
+          "Order": {
+            "Memo": "ASN keyed from the factory packing list",
+            "Status": "AUTHORISED",
+            "Lines": [
+              {
+                "ProductID": "b1a0c3d2-0458-4e11-9a01-000000000458",
+                "SKU": "OAK-SIDE-NAT",
+                "Name": "Oak side table, natural",
+                "Quantity": 240,
+                "Price": 0.0,
+                "Discount": 0,
+                "Tax": 0,
+                "TaxRule": "Tax Exempt",
+                "SupplierSKU": "LY-ST-0458",
+                "Comment": "",
+                "Total": 0.0
+              },
+              {
+                "ProductID": "b1a0c3d2-2210-4e11-9a01-000000002210",
+                "SKU": "LAMP-CER-SAGE",
+                "Name": "Ceramic table lamp, sage",
+                "Quantity": 100,
+                "Price": 0.0,
+                "Discount": 0,
+                "Tax": 0,
+                "TaxRule": "Tax Exempt",
+                "SupplierSKU": "LY-LP-2210",
+                "Comment": "",
+                "Total": 0.0
+              }
+            ],
+            "AdditionalCharges": [],
+            "TotalBeforeTax": 0.0,
+            "Tax": 0.0,
+            "Total": 0.0
+          },
+          "StockReceived": [
+            {
+              "TaskID": "3f9a6d10-2411-4c7e-8b21-0a5d1c242411",
+              "Status": "AUTHORISED",
+              "Lines": [
+                {
+                  "Date": "2026-11-24T00:00:00",
+                  "Quantity": 237,
+                  "ProductID": "b1a0c3d2-0458-4e11-9a01-000000000458",
+                  "SKU": "OAK-SIDE-NAT",
+                  "Name": "Oak side table, natural",
+                  "Location": "Harborview 3PL - Newark: A-01",
+                  "LocationID": "c7d4e5f6-0001-4a2b-8c3d-4e5f6a7b8c9d",
+                  "BatchSN": null,
+                  "ExpiryDate": null,
+                  "Received": true,
+                  "SupplierSKU": "LY-ST-0458"
+                },
+                {
+                  "Date": "2026-11-24T00:00:00",
+                  "Quantity": 3,
+                  "ProductID": "b1a0c3d2-0458-4e11-9a01-000000000458",
+                  "SKU": "OAK-SIDE-NAT",
+                  "Name": "Oak side table, natural",
+                  "Location": "Harborview 3PL - Newark: QUARANTINE",
+                  "LocationID": "c7d4e5f6-0001-4a2b-8c3d-4e5f6a7b8c9d",
+                  "BatchSN": null,
+                  "ExpiryDate": null,
+                  "Received": true,
+                  "SupplierSKU": "LY-ST-0458"
+                },
+                {
+                  "Date": "2026-11-24T00:00:00",
+                  "Quantity": 95,
+                  "ProductID": "b1a0c3d2-2210-4e11-9a01-000000002210",
+                  "SKU": "LAMP-CER-SAGE",
+                  "Name": "Ceramic table lamp, sage",
+                  "Location": "Harborview 3PL - Newark: A-04",
+                  "LocationID": "c7d4e5f6-0001-4a2b-8c3d-4e5f6a7b8c9d",
+                  "BatchSN": null,
+                  "ExpiryDate": null,
+                  "Received": true,
+                  "SupplierSKU": "LY-LP-2210"
+                }
+              ]
+            }
+          ],
+          "Invoice": [],
+          "CreditNote": []
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "advanced-purchase",
+        "query": {
+          "ID": "7c1e4b52-1043-4f0a-9d3e-5b8a2c6e1043"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "ID": "7c1e4b52-1043-4f0a-9d3e-5b8a2c6e1043",
+          "Supplier": "Dongguan Brightway Textiles Co., Ltd.",
+          "SupplierID": "5e2f7a10-0002-4b6c-9d8e-0f1a2b3c4d02",
+          "Location": "Harborview 3PL - Newark",
+          "Approach": "STOCK",
+          "BlindReceipt": false,
+          "BaseCurrency": "USD",
+          "SupplierCurrency": "CNY",
+          "CurrencyRate": 1.0,
+          "OrderNumber": "PO-1043",
+          "Status": "ORDERED",
+          "Note": "SHP-1042 / Bluewater Freight / 40HC, devanned 24 Nov",
+          "RequiredBy": "2026-11-23T00:00:00",
+          "LastUpdatedDate": "2026-11-24T21:10:00Z",
+          "Order": {
+            "Memo": "ASN keyed from the factory packing list",
+            "Status": "AUTHORISED",
+            "Lines": [
+              {
+                "ProductID": "b1a0c3d2-1317-4e11-9a01-000000013017",
+                "SKU": "THROW-LIN-130",
+                "Name": "Linen throw 130x170, oat",
+                "Quantity": 400,
+                "Price": 0.0,
+                "Discount": 0,
+                "Tax": 0,
+                "TaxRule": "Tax Exempt",
+                "SupplierSKU": "BW-TH-13017",
+                "Comment": "",
+                "Total": 0.0
+              },
+              {
+                "ProductID": "b1a0c3d2-1502-4e11-9a01-000000015020",
+                "SKU": "THROW-LIN-150",
+                "Name": "Linen throw 150x200, oat",
+                "Quantity": 200,
+                "Price": 0.0,
+                "Discount": 0,
+                "Tax": 0,
+                "TaxRule": "Tax Exempt",
+                "SupplierSKU": "BW-TH-15020",
+                "Comment": "",
+                "Total": 0.0
+              }
+            ],
+            "AdditionalCharges": [],
+            "TotalBeforeTax": 0.0,
+            "Tax": 0.0,
+            "Total": 0.0
+          },
+          "StockReceived": [
+            {
+              "TaskID": "3f9a6d10-2511-4c7e-8b21-0a5d1c252511",
+              "Status": "DRAFT",
+              "Lines": [
+                {
+                  "Date": "2026-11-24T00:00:00",
+                  "Quantity": 380,
+                  "ProductID": "b1a0c3d2-1317-4e11-9a01-000000013017",
+                  "SKU": "THROW-LIN-130",
+                  "Name": "Linen throw 130x170, oat",
+                  "Location": "Harborview 3PL - Newark: B-02",
+                  "LocationID": "c7d4e5f6-0001-4a2b-8c3d-4e5f6a7b8c9d",
+                  "BatchSN": null,
+                  "ExpiryDate": null,
+                  "Received": false,
+                  "SupplierSKU": "BW-TH-13017"
+                }
+              ]
+            }
+          ],
+          "Invoice": [],
+          "CreditNote": []
+        }
+      }
+    }
+  ]
+}

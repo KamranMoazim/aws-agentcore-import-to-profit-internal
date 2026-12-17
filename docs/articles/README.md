@@ -70,6 +70,21 @@ A set is 2 lamps, so it's 21.00. Book it as 50 and stock is half.
 Day 4 of 30 👇
 ```
 
+## 11. [What Arrived Is a Fact. What Was Invoiced Is a Claim - Cin7 Core, EventBridge Scheduler and a Hash](11-what-arrived-is-a-fact-what-was-invoiced-is-a-claim.md)
+
+![Cover 11](covers/cover-11.png)
+
+Share post:
+
+```
+The invoice says 100 lamps. The warehouse counted 95.
+- Cin7 Core receipts every 30 minutes
+- posted twice, stored once (hash)
+- held against the packing lists
+- FOB damage: our claim, in 3 days
+Day 11 of 30 👇
+```
+
 ## 16. [Port the Ledger Rules Into the Database - a Double-Entry Ledger for an Importer on Aurora PostgreSQL](16-port-the-ledger-rules-into-the-database.md)
 
 ![Cover 16](covers/cover-16.png)

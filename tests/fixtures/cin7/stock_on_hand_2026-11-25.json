@@ -1,0 +1,137 @@
+{
+  "note": "Recorded in the documented Cin7 Core v2 shape for the running example; not captured from a live account. scripts/live_cin7.py records real ones from the 14-day trial. Stock on hand at Harborview after both passes, before any Shopify order ships. THROW-LIN-130 shows 398 against 400 received: a planted difference for day 15.",
+  "now": "2026-11-25T22:30:00+00:00",
+  "exchanges": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "ref/productavailability",
+        "query": {
+          "Page": "1",
+          "Limit": "3",
+          "Location": "Harborview 3PL - Newark"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "Total": 5,
+          "Page": 1,
+          "ProductAvailabilityList": [
+            {
+              "ID": "b1a0c3d2-0458-4e11-9a01-000000000458",
+              "SKU": "OAK-SIDE-NAT",
+              "Name": "Oak side table, natural",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Newark",
+              "Bin": "A-01",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 237,
+              "Allocated": 0,
+              "Available": 237,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            },
+            {
+              "ID": "b1a0c3d2-0458-4e11-9a01-000000000458",
+              "SKU": "OAK-SIDE-NAT",
+              "Name": "Oak side table, natural",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Newark",
+              "Bin": "QUARANTINE",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 3,
+              "Allocated": 0,
+              "Available": 3,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            },
+            {
+              "ID": "b1a0c3d2-2210-4e11-9a01-000000002210",
+              "SKU": "LAMP-CER-SAGE",
+              "Name": "Ceramic table lamp, sage",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Newark",
+              "Bin": "A-04",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 95,
+              "Allocated": 0,
+              "Available": 95,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "ref/productavailability",
+        "query": {
+          "Page": "2",
+          "Limit": "3",
+          "Location": "Harborview 3PL - Newark"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json"
+        },
+        "body": {
+          "Total": 5,
+          "Page": 2,
+          "ProductAvailabilityList": [
+            {
+              "ID": "b1a0c3d2-1317-4e11-9a01-000000013017",
+              "SKU": "THROW-LIN-130",
+              "Name": "Linen throw 130x170, oat",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Newark",
+              "Bin": "B-02",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 398,
+              "Allocated": 0,
+              "Available": 398,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            },
+            {
+              "ID": "b1a0c3d2-1502-4e11-9a01-000000015020",
+              "SKU": "THROW-LIN-150",
+              "Name": "Linen throw 150x200, oat",
+              "Barcode": "",
+              "Location": "Harborview 3PL - Newark",
+              "Bin": "B-03",
+              "Batch": null,
+              "ExpiryDate": null,
+              "OnHand": 203,
+              "Allocated": 0,
+              "Available": 203,
+              "OnOrder": 0,
+              "StockOnHand": 0.0,
+              "InTransit": 0,
+              "NextDeliveryDate": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
