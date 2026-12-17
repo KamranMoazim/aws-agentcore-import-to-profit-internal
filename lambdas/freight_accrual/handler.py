@@ -4,7 +4,8 @@
                         at the departure estimate, and announce "Loaded On Board" and "Costs
                         Accrued" for the books (day 17). Once per shipment, however many boxes.
     ContainerClosedOut  the empty is back: keep demurrage and detention from the terminal's dates
-                        as accrued cost lines (not booked until they're invoiced, see ADR 0009).
+                        as accrued cost lines (not booked until they're invoiced, see ADR 0009),
+                        and recompute the landed cost with them (day 10).
 
 The duty estimate runs on the same ContainerLoaded (day 8). Whichever Lambda gets there first
 makes it, the other finds it made; a clash on the database's one-departure-estimate rule fails
@@ -20,7 +21,7 @@ import json
 import logging
 from datetime import date, datetime
 
-from db import duty_repo, freight_repo
+from db import costing_repo, duty_repo, freight_repo
 from db.purchasing_repo import NotFound
 
 log = logging.getLogger()
@@ -58,6 +59,16 @@ def _day(at) -> date | None:
         return None
 
 
+def _landed_cost(db, ref: str) -> dict:
+    """Free time changes the landed cost, and no event goes out for it (it isn't booked yet), so
+    the landed cost is recomputed here (day 10). A shipment that can't be costed yet says why."""
+    try:
+        r = costing_repo.run(db, ref, reason="free time accrued")
+        return {"version": r["version"], "basis": r["basis"], "changed": r["changed"]}
+    except (costing_repo.NoRate, freight_repo.Invalid, NotFound) as e:
+        return {"waiting": str(e)}
+
+
 def handler(event, _context=None, *, db=None, events=None):
     if db is None or events is None:
         d, e = _clients()
@@ -80,7 +91,10 @@ def handler(event, _context=None, *, db=None, events=None):
         if kind == CLOSED_OUT:
             box = str(detail.get("containerNumber") or "").upper()
             acc = freight_repo.accrue_free_time(db, box, shipment_ref=ref)
-            return {"shipmentRef": ref, "containerNumber": box, "accrued": acc.lines, "notes": acc.notes}
+            out = {"shipmentRef": ref, "containerNumber": box, "accrued": acc.lines, "notes": acc.notes}
+            if acc.lines:
+                out["landedCost"] = _landed_cost(db, ref)
+            return out
     except NotFound as e:
         return {"skipped": str(e)}
     except freight_repo.NoQuote as e:

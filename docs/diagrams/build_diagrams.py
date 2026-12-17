@@ -557,6 +557,53 @@ def day9(bare: bool = False) -> Path:
     return d.write()
 
 
+def day10(bare: bool = False) -> Path:
+    d = Diagram("day10-landed-cost-is-a-set-of-allocation-rules", 1500, 900, bare=bare)
+    d.title("TrueMargin day 10: landed cost is a set of allocation rules, not one number",
+            "Each cost spread over the lines by its own method, to the cent, kept as a version")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 100, 1090, 640, "cloud")
+    d.vertex("Costs Accrued and<br>Freight Billed (day 9),<br>Entry Summary<br>Filed (day 8)", EXTERNAL,
+             10, 155, 160, 100, "events")
+    d.vertex("Empty back:<br>free time accrued<br>(day 9 accrual)", EXTERNAL, 10, 400, 160, 80, "freetime")
+    d.vertex("Day 19 margin<br>cost per unit<br>(reads the latest)", EXTERNAL, 1300, 420, 180, 80, "margin")
+    d.client("controller", "Controller<br>reads every<br>version", 60, 620)
+
+    d.icon("bus", "Amazon EventBridge<br>rule: the three<br>cost events", "eventbridge", 280, 180)
+    d.icon("run", "Landed-cost Lambda<br>allocate each cost,<br>new version if changed", "lambda", 560, 180)
+    d.icon("acc", "Freight-accrual Lambda<br>recosts after<br>free time", "lambda", 280, 420)
+    d.icon("aurora", "Aurora PostgreSQL<br>costing.landed_cost_run<br>_allocation, _unit", "aurora", 1000, 380)
+    d.icon("apigw", "API Gateway HTTP API<br>IAM auth", "api_gateway", 560, 620)
+    d.icon("api", "Landed-cost API Lambda<br>a version, recompute,<br>a SKU's history", "lambda", 800, 620)
+
+    d.edge("events", "bus", "", "1")
+    d.edge("bus", "run", "", "2")
+    d.edge("run", "aurora", "PO lines, packing list,<br>cost lines, 7501", "3", exit_=(1, 0.5), entry=(0.5, 0),
+           points=[(1045, 222)], badge_at=0.6)
+    d.edge("freetime", "acc", "", "4")
+    d.edge("acc", "aurora", "same run", "", exit_=(1, 0.5), entry=(0, 0.5))
+    d.edge("controller", "apigw", "", "5", exit_=(1, 0.5), entry=(0, 0.5))
+    d.edge("apigw", "api", "", "")
+    d.edge("api", "aurora", "", "", exit_=(0.5, 0), entry=(0, 0.8), points=[(840, 444)])
+    d.edge("aurora", "margin", "per unit", "6", dashed=True, exit_=(1, 0.5), entry=(0, 0.5))
+
+    d.note("<b>Rules.</b> Ocean freight, THC, drayage, free time: by volume.<br>"
+           "Duty: exact, to the 7501 line's HTS number. MPF, HMF: by value.<br>"
+           "Broker's entry fee, ISF: by entry line. No volume yet: weight, then value.",
+           30, 760, 470, 80)
+    d.note("<b>SHP-1042 at departure.</b> Oak table $75.63 a unit by volume,<br>"
+           "$70.84 if freight went by value: $4.79 a table on 240 tables.<br>"
+           "The tables are 58% of the value and 87% of the box.",
+           520, 760, 450, 80)
+    d.note("<b>Versions.</b> Estimate at loading, recosted for the packing<br>"
+           "lists, free time and each bill; final with the 7501. A retry<br>"
+           "hashes the same and makes no version. Every cent lands.",
+           990, 760, 470, 80)
+    d.note("<b>Steps</b>: 1 a cost changed 2 rule target 3 every cost's share of every line, per-unit totals "
+           "4 free time recosted in the accrual 5 a person reads any version 6 day 19 reads the latest",
+           30, 845, 1430, 40)
+    return d.write()
+
+
 def day18(bare: bool = False) -> Path:
     d = Diagram("day18-the-invoice-in-yuan-in-dollars", 1500, 900, bare=bare)
     d.title("TrueMargin day 18: the invoice was 44,300 yuan. What did it cost in dollars?",
@@ -979,7 +1026,7 @@ def day13(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 9: day9, 11: day11, 12: day12, 13: day13, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

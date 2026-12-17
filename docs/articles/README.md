@@ -134,6 +134,22 @@ Quoted $4,200, billed $4,485.
 Day 9 of 30 👇
 ```
 
+## 10. [Landed Cost Is a Set of Allocation Rules, Not One Number: Spreading Freight, Duty and Fees per Unit on AWS](10-landed-cost-is-a-set-of-allocation-rules-not-one-number.md)
+
+![Cover 10](covers/cover-10.png)
+
+Share post:
+
+```
+One container: oak tables, lamps, linen throws.
+The tables are 58% of the value and 87% of the box.
+Freight by value: $9.99 a table. By volume: $14.77.
+- each cost spread by its own rule
+- every cent lands (Hypothesis checks it)
+- estimate at departure, final on the last bill
+Day 10 of 30 👇
+```
+
 ## 11. [What Arrived Is a Fact. What Was Invoiced Is a Claim - Cin7 Core, EventBridge Scheduler and a Hash](11-what-arrived-is-a-fact-what-was-invoiced-is-a-claim.md)
 
 ![Cover 11](covers/cover-11.png)

@@ -113,6 +113,20 @@ COVERS = {
                             "Events stored, sent identical"]),
         ],
     },
+    10: {
+        "subtitle": "Landed cost is a set of rules, not one number.",
+        "panels": [
+            ("Domain", ["Freight by volume, duty exact",
+                        "MPF, HMF by value; fees per entry",
+                        "Estimate first, final with the 7501"]),
+            ("AWS", ["Recost on three EventBridge events",
+                     "Versioned runs in Aurora",
+                     "A SKU's history over the API"]),
+            ("Guardrails", ["Every cent lands (Hypothesis)",
+                            "A retry makes no new version",
+                            "Fallbacks noted, never silent"]),
+        ],
+    },
     16: {
         "subtitle": "Port the ledger rules into the database.",
         "panels": [
