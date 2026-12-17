@@ -32,22 +32,26 @@
     {
       "sku": "OAK-SIDE-NAT",
       "name": "Oak side table, natural",
-      "base_uom": "EA"
+      "base_uom": "EA",
+      "description": "Solid oak, natural lacquer finish. 45 x 45 x 58 cm."
     },
     {
       "sku": "LAMP-CER-SAGE",
       "name": "Ceramic table lamp, sage",
-      "base_uom": "EA"
+      "base_uom": "EA",
+      "description": "Sage glaze, linen shade, US plug, UL listed."
     },
     {
       "sku": "THROW-LIN-130",
       "name": "Linen throw 130x170, oat",
-      "base_uom": "EA"
+      "base_uom": "EA",
+      "description": "Stonewashed linen, oat colour, 130 x 170 cm."
     },
     {
       "sku": "THROW-LIN-150",
       "name": "Linen throw 150x200, oat",
-      "base_uom": "EA"
+      "base_uom": "EA",
+      "description": "Stonewashed linen, oat colour, 150 x 200 cm."
     }
   ],
   "supplier_items": [

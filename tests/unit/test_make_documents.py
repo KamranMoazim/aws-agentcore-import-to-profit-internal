@@ -50,3 +50,13 @@ def test_packing_lists_print_the_planted_problems_as_the_factory_wrote_them(tmp_
     dgbw = " ".join(PdfReader(made["pl-dgbw-bw261107.pdf"]).pages[0].extract_text().split())
     assert "600.0 693.4" in dgbw                                              # lines add up to 639.4
     assert "33 BW-TH-15020" in dgbw and "1 8 8 PCS" in dgbw                   # the honest part carton
+
+
+def test_the_quote_prints_the_codes_the_item_master_has_never_seen(tmp_path):
+    import json
+    made = {p.name: p for p in _script().main(str(tmp_path))}
+    text = " ".join(PdfReader(made["quote-fsly-q261120.pdf"]).pages[0].extract_text().split())
+    quote = json.loads((ROOT / "tests" / "fixtures" / "example" / "quote_fsly_q261120.json").read_text())
+    for ln in quote["lines"]:
+        assert ln["item_code"] in text and ln["unit_price"] in text
+    assert "50 SETS 42.00 2,100.00" in text and "TOTAL 18,910.00" in text

@@ -53,7 +53,7 @@ def test_lambdas_are_arm64_python313_and_outside_the_vpc():
     assert {f["FunctionName"] for f in fns} == {
         "truemargin-migrate", "truemargin-po-api", "truemargin-doc-intake", "truemargin-doc-extract-start",
         "truemargin-doc-extract-check", "truemargin-doc-extract-failed", "truemargin-doc-normalize",
-        "truemargin-doc-crosscheck", "truemargin-shipment-api",
+        "truemargin-doc-crosscheck", "truemargin-shipment-api", "truemargin-item-match", "truemargin-item-api",
         "truemargin-ledger-api"}
     for f in fns:
         assert f["Runtime"] == "python3.13"
@@ -96,6 +96,8 @@ def test_every_route_needs_iam_auth():
     routes = resources(app, "AWS::ApiGatewayV2::Route")
     assert sorted(r["RouteKey"] for r in routes) == sorted([
         "GET /purchase-orders/{poNumber}", "GET /shipments/{shipmentRef}", "POST /purchase-orders", "POST /shipments",
+        "GET /item-matches", "POST /item-matches", "POST /sku-mappings", "POST /sku-mappings/rejections",
+        "POST /sku-mappings/retire",
         "POST /journal-entries", "GET /journal-entries/{entryId}", "POST /journal-entries/{entryId}/reversals",
         "GET /trial-balance"])
     assert all(r["AuthorizationType"] == "AWS_IAM" for r in routes)

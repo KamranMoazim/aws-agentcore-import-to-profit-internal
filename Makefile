@@ -14,3 +14,6 @@ diagrams:
 
 diagrams-png:
 	AWS_ICONS_DIR=package/icons python3 docs/diagrams/render_png.py
+
+live-titan:
+	python3 scripts/live_titan.py

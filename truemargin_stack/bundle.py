@@ -12,7 +12,7 @@ from aws_cdk import aws_lambda as lambda_
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / ".build" / "lambda"
-SHARED = ("truemargin", "db")
+SHARED = ("truemargin", "db", "integrations")
 _IGNORE = shutil.ignore_patterns("__pycache__", "*.pyc", "tests")
 
 

@@ -1,5 +1,5 @@
 """App stack: document inbox, schema migrations, the PO API (day 1), the document pipeline (day 2),
-and the shipment API with packing list checks (day 3)."""
+the shipment API with packing list checks (day 3), and the item API for SKU mapping (day 4)."""
 from __future__ import annotations
 
 from aws_cdk import CustomResource, Duration, RemovalPolicy, Stack
@@ -17,6 +17,7 @@ from db import migrate
 from truemargin_stack.bundle import lambda_code
 from truemargin_stack.data_stack import DB_NAME, DataStack
 from truemargin_stack.documents import DocumentPipeline
+from truemargin_stack.items import grant_embeddings
 from truemargin_stack.ledger import Books
 
 
@@ -87,7 +88,7 @@ class AppStack(Stack):
             inbox_domain=self.node.try_get_context("inbox_domain"),
             bda_profile=self.node.try_get_context("bda_profile") or "us.data-automation-v1")
         for f in (self.documents.intake, self.documents.start, self.documents.fail, self.documents.normalize,
-                  self.documents.crosscheck):
+                  self.documents.crosscheck, self.documents.match_items):
             f.node.add_dependency(self.schema)
 
         # Day 3: the forwarder's booking, and the load check of every packing list against it.
@@ -97,6 +98,15 @@ class AppStack(Stack):
         self.api.add_routes(path="/shipments", methods=[apigw.HttpMethod.POST], integration=ship_int)
         self.api.add_routes(path="/shipments/{shipmentRef}", methods=[apigw.HttpMethod.GET], integration=ship_int)
 
+        # Day 4: supplier codes to SKUs. Suggestions come from pgvector; only a signed-in person confirms.
+        item_fn = fn("ItemApi", "item_api", timeout_s=60)
+        item_fn.node.add_dependency(self.schema)
+        grant_embeddings(item_fn)
+        item_int = integ.HttpLambdaIntegration("ItemIntegration", item_fn)
+        self.api.add_routes(path="/item-matches", methods=[apigw.HttpMethod.GET, apigw.HttpMethod.POST],
+                            integration=item_int)
+        for path in ("/sku-mappings", "/sku-mappings/rejections", "/sku-mappings/retire"):
+            self.api.add_routes(path=path, methods=[apigw.HttpMethod.POST], integration=item_int)
         # Module 4 (days 16-20): the ledger, posting rules, FX, order margin, QuickBooks sync.
         self.books = Books(self, "Books", fn=fn, api=self.api, schema=self.schema)
 

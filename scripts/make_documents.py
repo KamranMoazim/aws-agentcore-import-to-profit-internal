@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate the running example's paperwork as PDFs, the way a small importer receives it.
 
-Day 1 makes the two purchase orders, day 2 the two commercial invoices, day 3 the two packing lists.
+Day 1 makes the two purchase orders, day 2 the two commercial invoices, day 3 the two packing lists,
+day 4 Foshan's quotation for the reorder, with item codes the item master has never seen.
 Later days add the bill of lading, freight invoice, arrival notice and entry summary to the same registry.
 
     python3 scripts/make_documents.py docs/examples/shipment-1042
@@ -10,6 +11,7 @@ from __future__ import annotations
 
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 from reportlab.lib import colors
@@ -203,6 +205,42 @@ def packing_list(pl_file: str, out: Path) -> Path:
     return path
 
 
+def quotation(quote_file: str, out: Path) -> Path:
+    """A factory's price quotation for the next order. New codes, new variants, a gift set."""
+    q = json.loads((EXAMPLE / quote_file).read_text())
+    path = out / q["file"]
+    doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=14 * mm, rightMargin=14 * mm,
+                            topMargin=12 * mm, bottomMargin=12 * mm, invariant=1,
+                            title=f"Quotation {q['quote_number']}", author=q["seller_name"])
+    story = [
+        Paragraph(q["seller_name"].upper(), TITLE),
+        Paragraph(q["seller_address"], SMALL),
+        Spacer(1, 4 * mm),
+        Paragraph("<b>PRICE QUOTATION</b>", STYLES["Heading2"]),
+        _grid([
+            ["To", "Quotation No.", "Date", "Valid until"],
+            [q["buyer_name"], q["quote_number"], q["quote_date"], q["valid_until"]],
+        ], [60 * mm, 42 * mm, 38 * mm, 42 * mm]),
+        Spacer(1, 4 * mm),
+    ]
+    rows = [["#", "Item No.", "Description", "Qty", "Unit", f"Unit price ({q['currency']})", "Amount"]]
+    total = 0
+    for ln in q["lines"]:
+        amount = Decimal(ln["unit_price"]) * ln["quantity"]
+        total += amount
+        rows.append([str(ln["line_no"]), ln["item_code"], Paragraph(ln["description"], SMALL),
+                     f"{ln['quantity']:,}", ln["unit"], ln["unit_price"], f"{amount:,.2f}"])
+    rows.append(["", "", "", "", "", "TOTAL", f"{total:,.2f}"])
+    story.append(_grid(rows, [8 * mm, 30 * mm, 66 * mm, 14 * mm, 14 * mm, 26 * mm, 24 * mm]))
+    story.append(Spacer(1, 4 * mm))
+    story.append(Paragraph(f"<b>Terms:</b> {q['incoterm']} {q['named_place']}. {q['terms']}", SMALL))
+    story.append(Paragraph(q["notes"], SMALL))
+    story.append(Spacer(1, 2 * mm))
+    story.append(Paragraph("(Sample document for TrueMargin; fictional companies.)", SMALL))
+    doc.build(story)
+    return path
+
+
 DOCUMENTS = [
     ("PO-1042 purchase order", lambda out: purchase_order("po_1042.json", out)),
     ("PO-1043 purchase order", lambda out: purchase_order("po_1043.json", out)),
@@ -210,6 +248,7 @@ DOCUMENTS = [
     ("Dongguan commercial invoice (CNY)", lambda out: commercial_invoice("ci_dgbw_bw261107.json", out)),
     ("Foshan packing list", lambda out: packing_list("pl_fsly_260918.json", out)),
     ("Dongguan packing list", lambda out: packing_list("pl_dgbw_bw261107.json", out)),
+    ("Foshan quotation for the reorder", lambda out: quotation("quote_fsly_q261120.json", out)),
 ]
 
 

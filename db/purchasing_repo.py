@@ -33,11 +33,15 @@ def upsert_master(db: Executor, master: dict) -> None:
                     UPDATE master.supplier SET bank_swift = :swift, bank_account_last4 = :last4
                     WHERE code = :code""",
                     {"swift": s["bank_swift"], "last4": s["bank_account_last4"], "code": s["code"]})
+        has_description = _has_column(tx, "sku", "description")
         for k in master["skus"]:
             tx.execute("""
                 INSERT INTO master.sku (sku, name, base_uom) VALUES (:sku, :name, :uom)
                 ON CONFLICT (sku) DO UPDATE SET name = EXCLUDED.name""",
                 {"sku": k["sku"], "name": k["name"], "uom": k["base_uom"]})
+            if has_description and k.get("description"):
+                tx.execute("UPDATE master.sku SET description = :d WHERE sku = :sku",
+                           {"d": k["description"], "sku": k["sku"]})
         for it in master["supplier_items"]:
             tx.execute("""
                 INSERT INTO master.supplier_item (supplier_id, code, description, uom, units_per_uom)
@@ -48,9 +52,13 @@ def upsert_master(db: Executor, master: dict) -> None:
 
 
 def _has_bank_columns(db: Executor) -> bool:
+    return _has_column(db, "supplier", "bank_swift")
+
+
+def _has_column(db: Executor, table: str, column: str) -> bool:
     return bool(db.execute("""
         SELECT 1 FROM information_schema.columns
-        WHERE table_schema = 'master' AND table_name = 'supplier' AND column_name = 'bank_swift'"""))
+        WHERE table_schema = 'master' AND table_name = :t AND column_name = :c""", {"t": table, "c": column}))
 
 
 def create(db: Executor, po: PurchaseOrder) -> int:

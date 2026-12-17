@@ -54,6 +54,22 @@ Its cartons say 19 x 5 = 95.
 Day 3 of 30 👇
 ```
 
+## 4. [Your Supplier's SKU Is Not Your SKU - Titan Embeddings, pgvector in Aurora and a Person Who Confirms Once](04-your-suppliers-sku-is-not-your-sku.md)
+
+![Cover 4](covers/cover-04.png)
+
+Share post:
+
+```
+The quote says 50 SETS at 42.00. Last order was 22.00 a lamp.
+A set is 2 lamps, so it's 21.00. Book it as 50 and stock is half.
+- Titan embeddings for supplier descriptions
+- pgvector HNSW in Aurora finds the SKU
+- walnut, UK plug, other size: flagged
+- a person confirms once, by IAM identity
+Day 4 of 30 👇
+```
+
 ## 16. [Port the Ledger Rules Into the Database - a Double-Entry Ledger for an Importer on Aurora PostgreSQL](16-port-the-ledger-rules-into-the-database.md)
 
 ![Cover 16](covers/cover-16.png)

@@ -43,6 +43,20 @@ COVERS = {
                             "Any order, same verdict"]),
         ],
     },
+    4: {
+        "subtitle": "Your supplier's SKU is not your SKU.",
+        "panels": [
+            ("Domain", ["Supplier code vs your SKU",
+                        "Set of 2, carton of 6, a dozen",
+                        "Wrong match: wrong cost and stock"]),
+            ("AWS", ["Titan Text Embeddings V2",
+                     "pgvector HNSW in Aurora",
+                     "MatchItems step, item API"]),
+            ("Guardrails", ["Never applied the first time",
+                            "Confirmed by a person's IAM ARN",
+                            "Size, colour, plug checked"]),
+        ],
+    },
     16: {
         "subtitle": "Port the ledger rules into the database.",
         "panels": [

@@ -156,6 +156,53 @@ def day3(bare: bool = False) -> Path:
     return d.write()
 
 
+def day4(bare: bool = False) -> Path:
+    d = Diagram("day04-matching-supplier-codes-to-skus", 1500, 900, bare=bare)
+    d.title("TrueMargin day 4: matching supplier item codes to your SKUs with pgvector",
+            "Exact confirmed mapping first, ranked suggestions second; a person confirms a code once, and it is reused")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 100, 1270, 630, "cloud")
+    d.vertex("Invoices and packing lists<br>stored on days 2 and 3", EXTERNAL, 10, 160, 160, 70, "docs")
+    d.client("ops", "Ops person: sends a<br>quote, reviews, confirms", 60, 590)
+
+    d.icon("sfn", "AWS Step Functions<br>Map, then MatchItems,<br>then CrossCheck", "step_functions", 290, 165)
+    d.icon("match", "MatchItems Lambda<br>exact? else neighbours;<br>never confirms", "lambda", 600, 165)
+    d.icon("titan", "Amazon Bedrock<br>Titan Text Embeddings V2<br>1024 dims, normalized", "bedrock", 900, 165)
+    d.icon("aurora", "Aurora PostgreSQL + pgvector<br>HNSW cosine on sku and<br>supplier_item; sku_mapping;<br>item_match",
+           "aurora", 1250, 380)
+    d.icon("api", "API Gateway HTTP API<br>IAM auth<br>/item-matches /sku-mappings", "api_gateway", 300, 590)
+    d.icon("itemapi", "Item API Lambda<br>confirmed_by = the<br>caller's IAM ARN", "lambda", 600, 590)
+
+    d.edge("docs", "sfn", "", "1")
+    d.edge("sfn", "match", "", "2")
+    d.edge("match", "titan", "new text only", "3", badge_at=-0.4)
+    d.edge("match", "aurora", "mapping first, else nearest<br>by cosine distance (HNSW)", "4", exit_=(0.5, 1),
+           entry=(0, 0.5), points=[(630, 410)], badge_at=-0.75)
+    d.edge("ops", "api", "", "5")
+    d.edge("api", "itemapi", "", "6")
+    d.edge("itemapi", "aurora", "confirm once:<br>open lines turn exact", "7", exit_=(1, 0.5), entry=(0.5, 1),
+           points=[(1280, 620)], badge_at=-0.75)
+    d.edge("itemapi", "titan", "quote lines", dashed=True, exit_=(0.75, 0), entry=(1, 0.5),
+           points=[(645, 480), (1100, 480), (1100, 195)])
+
+    d.note("<b>Neighbours are not twins.</b> Throws 130x170 and 150x200<br>"
+           "read almost the same to an embedding. Code reads size,<br>"
+           "colour and plug, and ranks the variant that agrees first.",
+           30, 750, 470, 80)
+    d.note("<b>Never alone the first time.</b> A 0.99 match is still a<br>"
+           "suggestion. A mapping row needs a person's IAM ARN; a<br>"
+           "different variant also needs a reason in words.",
+           520, 750, 450, 80)
+    d.note("<b>Units in code.</b> Foshan's gift set: 50 SETS at 42.00.<br>"
+           "Confirmed as 2 lamps a set: 100 lamps at 21.00 each,<br>"
+           "line total unchanged. PCS for a set is refused.",
+           990, 750, 470, 80)
+    d.note("<b>Steps</b>: 1 documents stored 2 MatchItems after the Map 3 embed new codes "
+           "4 exact mapping, else HNSW neighbours, verdicts to item_match 5 ops sends a quote or opens the queue "
+           "6 signed call 7 confirm with the caller's ARN",
+           30, 840, 1430, 40)
+    return d.write()
+
+
 def day16(bare: bool = False) -> Path:
     d = Diagram("day16-a-double-entry-ledger-in-postgres", 1500, 900, bare=bare)
     d.title("TrueMargin day 16: a double-entry ledger in Postgres",
@@ -193,7 +240,7 @@ def day16(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 16: day16}
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 16: day16}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

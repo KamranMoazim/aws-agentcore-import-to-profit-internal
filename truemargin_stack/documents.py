@@ -6,6 +6,9 @@ execution per object. The workflow registers each PDF by hash, skips files alrea
 runs Bedrock Data Automation, polls until it finishes, and stores the fields with their page
 and box, checked against the PO.
 
+Day 4 adds MatchItems before CrossCheck: every stored invoice and packing list line is matched to
+our SKUs (exact confirmed mapping, or ranked suggestions for a person), with Titan embeddings.
+
 Day 3 adds the packing list blueprint to the same project (BDA picks the blueprint that
 matches each document) and a last step, CrossCheck, that holds each invoice against its
 packing list and every packing list of a shipment against the container booked.
@@ -29,6 +32,7 @@ from aws_cdk import aws_stepfunctions_tasks as tasks
 from constructs import Construct
 
 from truemargin import bda
+from truemargin_stack.items import grant_embeddings
 
 BLUEPRINT_NAME = "truemargin-commercial-invoice"
 BLUEPRINTS = {                       # CloudFormation id -> (blueprint name, file in truemargin/blueprints)
@@ -82,6 +86,8 @@ class DocumentPipeline(Construct):
                        name="doc-extract-failed", env=extract_env)
         self.normalize = fn("DocNormalize", "doc_normalize", timeout_s=60, memory=512)
         self.crosscheck = fn("DocCrossCheck", "doc_crosscheck", timeout_s=60, memory=256)
+        self.match_items = fn("ItemMatch", "item_match", timeout_s=120, memory=256)
+        grant_embeddings(self.match_items)
 
         # BDA reads the input and writes the output with the caller's permissions.
         inbox.grant_read(self.start, "documents/*")
@@ -131,7 +137,13 @@ class DocumentPipeline(Construct):
                        result_path="$.crossCheck")
         cross.add_catch(sfn.Pass(self, "CrossCheckFailed").next(done_ok), errors=["States.ALL"],
                         result_path="$.crossCheckError")
-        definition = intake.next(each).next(cross).next(done_ok)
+        # Day 4: lines to SKUs. Suggestions wait for a person; a failure here loses nothing stored.
+        match_items = invoke("MatchItems", self.match_items,
+                             payload=sfn.TaskInput.from_object({"documents": sfn.JsonPath.object_at("$.results")}),
+                             result_path="$.itemMatch")
+        match_items.add_catch(sfn.Pass(self, "MatchItemsFailed").next(cross), errors=["States.ALL"],
+                              result_path="$.itemMatchError")
+        definition = intake.next(each).next(match_items).next(cross).next(done_ok)
 
         self.state_machine = sfn.StateMachine(
             self, "Workflow", state_machine_name="truemargin-documents",

@@ -1,0 +1,57 @@
+{
+  "file": "quote-fsly-q261120.pdf",
+  "supplier_code": "FSLY",
+  "quote_number": "LY-Q-261120",
+  "quote_date": "2026/11/20",
+  "valid_until": "2026/12/20",
+  "seller_name": "Foshan Lianyi Furniture Co., Ltd.",
+  "seller_address": "No. 18 Lecong Avenue, Shunde District, Foshan, Guangdong, China",
+  "buyer_name": "Oakline Home Co.",
+  "incoterm": "FOB",
+  "named_place": "Yantian, Shenzhen",
+  "currency": "USD",
+  "lines": [
+    {
+      "line_no": 1,
+      "item_code": "LY-ST-0458",
+      "description": "Solid oak side table 45x45x58cm natural lacquer",
+      "quantity": 240,
+      "unit": "PCS",
+      "unit_price": "49.00"
+    },
+    {
+      "line_no": 2,
+      "item_code": "LY-ST-0458-WN",
+      "description": "Solid oak side table 45x45x58cm walnut stain",
+      "quantity": 60,
+      "unit": "PCS",
+      "unit_price": "51.50"
+    },
+    {
+      "line_no": 3,
+      "item_code": "LY-LP-2210-UK",
+      "description": "Ceramic table lamp sage glaze, linen shade, UK plug",
+      "quantity": 40,
+      "unit": "PCS",
+      "unit_price": "22.00"
+    },
+    {
+      "line_no": 4,
+      "item_code": "LY-LP-2210-S2",
+      "description": "Ceramic table lamp sage glaze, linen shade, US plug, set of 2",
+      "quantity": 50,
+      "unit": "SETS",
+      "unit_price": "42.00"
+    },
+    {
+      "line_no": 5,
+      "item_code": "LY-MR-0800",
+      "description": "Round wall mirror 80cm, solid oak frame",
+      "quantity": 30,
+      "unit": "PCS",
+      "unit_price": "36.00"
+    }
+  ],
+  "terms": "Prices in USD. 30% T/T deposit, 70% against B/L copy. Lead time 45 days after deposit.",
+  "notes": "New for 2027: walnut stain side table, UK plug lamp for your UK store, lamp in a gift set of 2, oak mirror."
+}
