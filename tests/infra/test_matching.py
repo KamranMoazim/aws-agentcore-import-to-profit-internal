@@ -64,8 +64,9 @@ def test_the_dead_letter_queue_is_encrypted_tls_only_and_writable_only_by_the_ru
 
 
 def test_match_lambdas_use_the_database_and_nothing_else():
+    # day 13: a match may also start the debit note workflow and put the shipment's Goods Received
     for name in ("truemargin-match-on-receipt", "truemargin-match-api"):
-        assert _role_actions(app_template(), name) == DATA_API
+        assert _role_actions(app_template(), name) == DATA_API | {"states:StartExecution", "events:PutEvents"}
 
 
 def test_one_bundle_two_entry_points_timeouts_and_architecture():

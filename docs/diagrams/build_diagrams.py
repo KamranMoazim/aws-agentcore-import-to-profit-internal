@@ -872,7 +872,61 @@ def day27(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
+def day13(bare: bool = False) -> Path:
+    d = Diagram("day13-debit-notes-and-supplier-credit", 1500, 900, bare=bare)
+    d.title("TrueMargin day 13: the debit note",
+            "The system drafts the claim and waits; a person decides; the credit comes off the next PO")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 250, 100, 1210, 610, "cloud")
+    d.client("clerk", "AP clerk,<br>SigV4", 60, 580)
+
+    d.icon("match", "Match Lambda<br>(day 12) finds<br>5 lamps short", "lambda", 330, 170)
+    d.icon("sfn", "AWS Step Functions<br>Standard: draft, wait<br>7 days, escalate, settle", "step_functions",
+           620, 170)
+    d.icon("step", "Debit note Lambda<br>drafts, waits, settles.<br>Cannot approve", "lambda", 920, 170)
+    d.icon("s3", "Amazon S3<br>PDFs by SHA-256,<br>encrypted, private", "simple_storage_service", 1230, 150, "right")
+    d.icon("aurora", "Aurora PostgreSQL<br>matching.debit_note,<br>supplier_credit,<br>ops.exception",
+           "aurora", 1230, 400, "right")
+    d.icon("bus", "Amazon EventBridge<br>default bus,<br>source truemargin", "eventbridge", 330, 420)
+    d.icon("api", "API Gateway HTTP API<br>IAM auth<br>/debit-notes/...", "api_gateway", 330, 580)
+    d.icon("napi", "Debit note API<br>Lambda: the caller's<br>ARN decides", "lambda", 920, 580)
+
+    d.edge("match", "sfn", "StartExecution,<br>one per short", "1", badge_at=-0.75)
+    d.edge("sfn", "step", "draft, then wait<br>with a task token", "2", badge_at=-0.75)
+    d.edge("step", "s3", "draft PDF", "3", exit_=(1, 0.3), entry=(0, 0.5), points=[(1100, 188), (1100, 180)],
+           badge_at=-0.7)
+    d.edge("step", "aurora", "DN-2026-0001, token,<br>exception due in 7 days", "4", exit_=(1, 0.75),
+           entry=(0, 0.3), points=[(1130, 215), (1130, 418)], badge_at=-0.85)
+    d.edge("clerk", "api", "", "5")
+    d.edge("api", "napi", "approve credit", "6")
+    d.edge("napi", "aurora", "decision, exception<br>resolved, one transaction", "7", exit_=(1, 0.5),
+           entry=(0.5, 1), points=[(1260, 610)], badge_at=-0.85)
+    d.edge("napi", "sfn", "SendTaskSuccess", "8", exit_=(0, 0.2), entry=(0.75, 1), points=[(665, 592)],
+           badge_at=-0.5)
+    d.edge("sfn", "bus", "Supplier Credit<br>Applied", "9", exit_=(0.25, 1), entry=(1, 0.5), points=[(635, 450)],
+           badge_at=-0.3)
+    d.edge("match", "bus", "Goods<br>Received", dashed=True, exit_=(0, 0.5), entry=(0, 0.5),
+           points=[(300, 200), (300, 450)])
+
+    d.note("<b>Whose loss is it?</b> Packing list: 19 cartons x 5 = 95.<br>"
+           "Invoice: 100. Counted: 95. Never packed, so the<br>"
+           "factory's under any Incoterm. Not a transit loss.",
+           30, 730, 460, 80)
+    d.note("<b>Separation of duties.</b> The system drafts; only the<br>"
+           "API can send the token back, and the decider is a<br>"
+           "person's IAM ARN, never the drafter. Decided once.",
+           510, 730, 460, 80)
+    d.note("<b>Credit, not cash.</b> 110.00 USD raised, applied to<br>"
+           "PO-1044: payable 4,010.00 becomes 3,900.00. The<br>"
+           "ledger is append-only and never goes below zero.",
+           990, 730, 470, 80)
+    d.note("<b>Steps</b>: 1 a short outside tolerance starts the workflow 2 draft and wait 3 the PDF "
+           "4 the note and its token 5 a person asks 6 the API 7 records the decision "
+           "8 resumes the workflow 9 settled: the credit is on PO-1044 and the ledger hears of it",
+           30, 830, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 11: day11, 12: day12, 13: day13, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

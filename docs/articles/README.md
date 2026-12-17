@@ -149,6 +149,21 @@ Under 2% and under $200, or a person decides.
 Day 12 of 30 👇
 ```
 
+## 13. [95 Arrived, 100 Were Invoiced - a Debit Note Workflow on Step Functions, Task Tokens and a Supplier Credit Ledger](13-95-arrived-100-were-invoiced.md)
+
+![Cover 13](covers/cover-13.png)
+
+Share post:
+
+```
+Packing list: 19 cartons x 5 = 95. Invoice: 100.
+Never packed, so it's the factory's 110.00 USD.
+- the system drafts the debit note PDF
+- Step Functions waits for a person, 7 days
+- credit on the next PO, never spent twice
+Day 13 of 30 👇
+```
+
 ## 16. [Port the Ledger Rules Into the Database - a Double-Entry Ledger for an Importer on Aurora PostgreSQL](16-port-the-ledger-rules-into-the-database.md)
 
 ![Cover 16](covers/cover-16.png)

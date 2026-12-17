@@ -13,28 +13,46 @@ Day 12: the poll puts one "Receipt stored" event per PO it touched on the defaul
 EventBridge bus. A rule sends it to the match Lambda (2 retries within an hour, then an
 encrypted dead-letter queue). GET and POST /matches/{poNumber} read or run the match on
 demand. See docs/adr/0012.
+
+Day 13: a short the factory owes us becomes a debit note. After each match the match
+Lambdas start the `truemargin-debit-note` workflow (Step Functions Standard) per short
+outside tolerance. The workflow drafts the note (PDF in its own bucket, by hash), then waits
+with a task token for a person, up to 7 days, escalating to the controller twice before it
+gives up. A person decides through POST /debit-notes/{noteNumber}/decision (IAM auth); only
+that route's Lambda can send the token back. Then the workflow settles the credit and puts
+the result on the default bus for the ledger. The match Lambdas also put the shipment's
+"Goods Received" event once. See docs/adr/0013.
 """
 from __future__ import annotations
 
 from typing import Callable
 
-from aws_cdk import Duration, RemovalPolicy, Stack
+from aws_cdk import ArnFormat, Duration, RemovalPolicy, Stack
 from aws_cdk import aws_apigatewayv2 as apigw
 from aws_cdk import aws_apigatewayv2_integrations as integ
 from aws_cdk import aws_events as events
 from aws_cdk import aws_events_targets as event_targets
 from aws_cdk import aws_iam as iam
 from aws_cdk import aws_lambda as lambda_
+from aws_cdk import aws_logs as logs
+from aws_cdk import aws_s3 as s3
 from aws_cdk import aws_scheduler as scheduler
 from aws_cdk import aws_scheduler_targets as targets
 from aws_cdk import aws_secretsmanager as sm
 from aws_cdk import aws_sqs as sqs
+from aws_cdk import aws_stepfunctions as sfn
+from aws_cdk import aws_stepfunctions_tasks as tasks
 from constructs import Construct
 
 POLL_MINUTES = 30
 SECRET_NAME = "truemargin/cin7-core"
 RECEIPT_SOURCE = "truemargin.receiving"
 RECEIPT_DETAIL_TYPE = "Receipt stored"
+DEBIT_NOTE_MACHINE = "truemargin-debit-note"
+LEDGER_SOURCE = "truemargin"                     # what day 17's posting rule listens to
+DECISION_WAIT = Duration.days(7)
+MAX_ESCALATIONS = 2                              # then the workflow fails loudly; the exception stays open
+REJECTED_ERROR = "DebitNoteRejected"
 
 
 class Receiving(Construct):
@@ -100,6 +118,113 @@ class Receiving(Construct):
         api.add_routes(path="/matches/{poNumber}", methods=[apigw.HttpMethod.GET, apigw.HttpMethod.POST],
                        integration=match_int)
 
+        self._debit_notes(stack, fn, api)
+
         if depends_on is not None:
-            for f in (self.poll, self.api_fn, self.match_fn, self.match_api):
+            for f in (self.poll, self.api_fn, self.match_fn, self.match_api, self.note_fn, self.note_api):
                 f.node.add_dependency(depends_on)
+
+    def _debit_notes(self, stack: Stack, fn: Callable[..., lambda_.Function], api: apigw.HttpApi) -> None:
+        """Day 13: draft, wait for a person, settle."""
+        machine_arn = stack.format_arn(service="states", resource="stateMachine", resource_name=DEBIT_NOTE_MACHINE,
+                                       arn_format=ArnFormat.COLON_RESOURCE_NAME)
+        bus_arn = f"arn:aws:events:{stack.region}:{stack.account}:event-bus/default"
+
+        # The notes Oakline issues, by content hash. Private, encrypted, TLS only, versioned, kept.
+        self.notes_bucket = s3.Bucket(
+            self, "DebitNotes", block_public_access=s3.BlockPublicAccess.BLOCK_ALL,
+            encryption=s3.BucketEncryption.S3_MANAGED, enforce_ssl=True, versioned=True,
+            removal_policy=RemovalPolicy.RETAIN)
+        prefix = self.notes_bucket.arn_for_objects("debit-notes/*")
+
+        # The system's steps. It may write PDFs and use the database; it may not resume its own wait.
+        self.note_fn = fn("DebitNote", "debit_note", timeout_s=60, name="debit-note",
+                          env={"NOTES_BUCKET": self.notes_bucket.bucket_name})
+        self.note_fn.add_to_role_policy(iam.PolicyStatement(actions=["s3:PutObject"], resources=[prefix]))
+
+        # The person's door: read a note, decide it. It may resume this workflow and read the PDFs.
+        self.note_api = fn("DebitNoteApi", "debit_note_api", timeout_s=30, name="debit-note-api",
+                           env={"NOTES_BUCKET": self.notes_bucket.bucket_name,
+                                "SYSTEM_ROLES": self.note_fn.role.role_name})
+        self.note_api.add_to_role_policy(iam.PolicyStatement(
+            actions=["states:SendTaskSuccess", "states:SendTaskFailure"], resources=[machine_arn]))
+        self.note_api.add_to_role_policy(iam.PolicyStatement(actions=["s3:GetObject"], resources=[prefix]))
+        note_int = integ.HttpLambdaIntegration("DebitNoteIntegration", self.note_api)
+        api.add_routes(path="/debit-notes/{noteNumber}", methods=[apigw.HttpMethod.GET], integration=note_int)
+        api.add_routes(path="/debit-notes/{noteNumber}/decision", methods=[apigw.HttpMethod.POST],
+                       integration=note_int)
+        api.add_routes(path="/suppliers/{supplierCode}/credit", methods=[apigw.HttpMethod.GET], integration=note_int)
+
+        # After a match: start a note per short, and put the shipment's Goods Received for the ledger.
+        for f in (self.match_fn, self.match_api):
+            f.add_environment("DEBIT_NOTE_MACHINE_ARN", machine_arn)
+            f.add_environment("EVENT_BUS_NAME", "default")
+            f.add_to_role_policy(iam.PolicyStatement(actions=["states:StartExecution"], resources=[machine_arn]))
+            f.add_to_role_policy(iam.PolicyStatement(
+                actions=["events:PutEvents"], resources=[bus_arn],
+                conditions={"StringEquals": {"events:source": LEDGER_SOURCE}}))
+
+        # ---- the workflow ---------------------------------------------------------------------
+        def step(cid: str, payload: dict, result_path: str) -> tasks.LambdaInvoke:
+            return tasks.LambdaInvoke(self, cid, lambda_function=self.note_fn, payload_response_only=True,
+                                      payload=sfn.TaskInput.from_object(payload), result_path=result_path,
+                                      retry_on_service_exceptions=True)
+
+        note_no = sfn.JsonPath.string_at("$.draft.noteNumber")
+        draft = step("Draft debit note", {"action": "draft", "varianceKey": sfn.JsonPath.string_at("$.varianceKey")},
+                     "$.draft")
+        wait = tasks.LambdaInvoke(
+            self, "Wait for a person", lambda_function=self.note_fn,
+            integration_pattern=sfn.IntegrationPattern.WAIT_FOR_TASK_TOKEN,
+            payload=sfn.TaskInput.from_object({"action": "await", "noteNumber": note_no,
+                                               "token": sfn.JsonPath.task_token}),
+            task_timeout=sfn.Timeout.duration(DECISION_WAIT), result_path="$.decision")
+        escalate = step("Escalate to the controller", {"action": "escalate", "noteNumber": note_no}, "$.escalation")
+        settle = step("Settle the credit", {"action": "settle", "noteNumber": note_no}, "$.settled")
+        record_reject = step("Record the rejection", {"action": "rejected", "noteNumber": note_no}, "$.rejected")
+        default_bus = events.EventBus.from_event_bus_name(self, "LedgerBus", "default")
+
+        def announce(cid: str, at: str) -> tasks.EventBridgePutEvents:
+            return tasks.EventBridgePutEvents(self, cid, entries=[tasks.EventBridgePutEventsEntry(
+                event_bus=default_bus, source=LEDGER_SOURCE,
+                detail_type=sfn.JsonPath.string_at(f"{at}.event.detailType"),
+                detail=sfn.TaskInput.from_json_path_at(f"{at}.event.detail"))], result_path=sfn.JsonPath.DISCARD)
+
+        nothing = sfn.Succeed(self, "Nothing to claim from the supplier")
+        settled = sfn.Succeed(self, "Settled")
+        dropped = sfn.Succeed(self, "Claim dropped")
+        give_up = sfn.Fail(self, "No decision", error="NoDecision",
+                           cause="Nobody decided the debit note after the controller was asked; the exception is open")
+
+        wait.add_catch(escalate, errors=["States.Timeout"], result_path="$.timeout")
+        wait.add_catch(record_reject, errors=[REJECTED_ERROR], result_path="$.rejection")
+        again = sfn.Choice(self, "Asked the controller enough?")
+        again.when(sfn.Condition.number_greater_than_equals("$.escalation.attempts", MAX_ESCALATIONS), give_up)
+        again.otherwise(wait)
+        escalate.next(again)
+        wait.next(settle)
+        tell = sfn.Choice(self, "Anything for the ledger?")
+        tell.when(sfn.Condition.is_present("$.settled.event"), announce("Announce the settlement", "$.settled")
+                  .next(settled))
+        tell.otherwise(settled)
+        settle.next(tell)
+        record_reject.next(announce("Announce the rejection", "$.rejected")).next(dropped)
+
+        route = sfn.Choice(self, "Whose loss, and is it decided?")
+        route.when(sfn.Condition.or_(sfn.Condition.string_equals("$.draft.outcome", "not_supplier"),
+                                     sfn.Condition.string_equals("$.draft.outcome", "within_tolerance")), nothing)
+        route.when(sfn.Condition.string_equals("$.draft.status", "rejected"), dropped)
+        route.when(sfn.Condition.or_(sfn.Condition.string_equals("$.draft.status", "approved"),
+                                     sfn.Condition.string_equals("$.draft.status", "applied")), settle)
+        route.otherwise(wait)
+        draft.next(route)
+
+        self.debit_note_machine = sfn.StateMachine(
+            self, "DebitNoteFlow", state_machine_name=DEBIT_NOTE_MACHINE,
+            state_machine_type=sfn.StateMachineType.STANDARD,
+            definition_body=sfn.DefinitionBody.from_chainable(draft),
+            timeout=Duration.days(30), tracing_enabled=True,
+            logs=sfn.LogOptions(destination=logs.LogGroup(self, "DebitNoteFlowLogs",
+                                                          retention=logs.RetentionDays.ONE_WEEK,
+                                                          removal_policy=RemovalPolicy.DESTROY),
+                                level=sfn.LogLevel.ERROR))

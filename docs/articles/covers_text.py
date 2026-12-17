@@ -253,4 +253,18 @@ COVERS = {
                             "Gate role can't call a model"]),
         ],
     },
+    13: {
+        "subtitle": "95 arrived, 100 were invoiced.",
+        "panels": [
+            ("Domain", ["Never packed: the factory's loss",
+                        "Packed, then lost: ours under FOB",
+                        "Credit on the next PO, not a T/T"]),
+            ("AWS", ["Step Functions waitForTaskToken",
+                     "7 days, then the controller",
+                     "PDFs in S3 by their own hash"]),
+            ("Guardrails", ["The drafter can never approve",
+                            "Credit never goes below zero",
+                            "Applied once, refused twice"]),
+        ],
+    },
 }

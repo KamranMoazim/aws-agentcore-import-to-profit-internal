@@ -74,8 +74,8 @@ def pass1_receipt() -> Receipt:
 def test_migration_adds_the_matching_schema(seeded):
     tables = {r["t"] for r in seeded.execute(
         "SELECT table_schema || '.' || table_name AS t FROM information_schema.tables WHERE table_schema = 'matching'")}
-    assert tables == {"matching.line_policy", "matching.match_run", "matching.match_result", "matching.variance",
-                      "matching.current_variance"}
+    assert {"matching.line_policy", "matching.match_run", "matching.match_result", "matching.variance",
+            "matching.current_variance"} <= tables          # day 13 adds the debit note tables beside them
 
 
 def test_a_variance_outside_tolerance_cannot_be_stored_without_an_exception(pass1):
@@ -430,7 +430,11 @@ def test_received_but_not_billed_is_an_accrual_not_a_variance(asn_ready):
 @pytest.fixture()
 def handler(pass1, monkeypatch):
     import lambdas.match.handler as h
+    from tests.support import aws_fakes
     monkeypatch.setattr(h, "_db", pass1)
+    monkeypatch.setattr(h, "_sfn", aws_fakes.StepFunctions())       # day 13: drafting starts after a match
+    monkeypatch.setattr(h, "_events", aws_fakes.Events())
+    monkeypatch.setenv("DEBIT_NOTE_MACHINE_ARN", "arn:aws:states:us-east-1:111122223333:stateMachine:dn")
     return h
 
 

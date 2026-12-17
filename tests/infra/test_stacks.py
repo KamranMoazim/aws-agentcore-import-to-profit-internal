@@ -62,7 +62,9 @@ def test_lambdas_are_arm64_python313_and_outside_the_vpc():
         "truemargin-delay-impact", "truemargin-delay-api",
         "truemargin-sales", "truemargin-qbo-sync",
         "truemargin-triage-read", "truemargin-triage-propose", "truemargin-triage-worker", "truemargin-triage-api",
-        "truemargin-duty-estimate", "truemargin-hts-sync", "truemargin-duty-api"}
+        "truemargin-duty-estimate", "truemargin-hts-sync", "truemargin-duty-api",
+        "truemargin-sales",
+        "truemargin-debit-note", "truemargin-debit-note-api"}
     for f in fns:
         assert f["Runtime"] == "python3.13"
         assert f["Architectures"] == ["arm64"]
@@ -119,7 +121,9 @@ def test_every_route_needs_iam_auth():
         "GET /shipments/{shipmentRef}/tracking",
         "GET /matches/{poNumber}", "POST /matches/{poNumber}",
         "GET /shipments/{shipmentRef}/delays", "POST /delay-impacts/{impactId}/review",
-        "GET /shipments/{shipmentRef}/duty", "POST /shipments/{shipmentRef}/duty-estimates", "PUT /skus/{sku}/hts"])
+        "GET /shipments/{shipmentRef}/duty", "POST /shipments/{shipmentRef}/duty-estimates", "PUT /skus/{sku}/hts",
+        "GET /debit-notes/{noteNumber}", "POST /debit-notes/{noteNumber}/decision",
+        "GET /suppliers/{supplierCode}/credit"])
     assert all(r["AuthorizationType"] == "AWS_IAM" for r in routes if r["RouteKey"] not in SIGNED_BY_SENDER)
     assert all(r.get("AuthorizationType", "NONE") == "NONE" for r in routes if r["RouteKey"] in SIGNED_BY_SENDER)
 
