@@ -22,4 +22,13 @@ input, select, textarea, button { font:inherit; padding:6px 8px; border:1px soli
 button { background:var(--accent); color:#fff; border:none; cursor:pointer; }
 .error { color:var(--bad); }
 ol.history { padding-left:18px; } ol.history li { margin-bottom:4px; }
+.approval { border-top:1px solid var(--line); margin-top:12px; padding-top:8px; }
+.approval h4 { margin:12px 0 4px; }
+table.diff td, table.diff th { padding:4px 6px; font-variant-numeric: tabular-nums; }
+ul.evidence { padding-left:18px; } ul.evidence code { font-size:12px; color:var(--muted); }
+.crops { display:flex; flex-wrap:wrap; gap:12px; }
+.crop { margin:0; width:150px; font-size:12px; }
+.crop .page { position:relative; width:100%; aspect-ratio: 8.5 / 11; border:1px solid var(--line); background:#fff; }
+.crop .box { position:absolute; border:2px solid var(--bad); background:rgba(180,35,24,.12); }
+.decisions { display:flex; flex-wrap:wrap; gap:12px; }
 @media (max-width: 900px) { main { grid-template-columns: 1fr; } }

@@ -163,10 +163,14 @@ def test_records_chain_across_exceptions_and_cannot_be_changed_or_removed(raised
     assert triage_repo.verify_chain(raised)["intact"]
 
     for sql in ("UPDATE ops.decision_record SET body = '{}'::jsonb", "DELETE FROM ops.decision_record",
-                "TRUNCATE ops.decision_record"):
+                "TRUNCATE ops.decision_record CASCADE"):
         with pytest.raises(DatabaseError, match="append-only"):
             with raised.transaction() as tx:
                 tx.execute(sql, {})
+    # Day 24's ops.approval points at decision records, so a plain TRUNCATE is refused by the key first.
+    with pytest.raises(Exception, match="append-only|referenced in a foreign key"):
+        with raised.transaction() as tx:
+            tx.execute("TRUNCATE ops.decision_record", {})
     tampered = [dict(r, body=dict(r["body"])) for r in rs]
     tampered[0]["body"]["details"] = {"amount_minor": 1, "currency": "USD"}
     assert decision_record.first_break(tampered) == 0

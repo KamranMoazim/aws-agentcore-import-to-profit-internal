@@ -295,6 +295,20 @@ COVERS = {
                             "Settled by the rules, not the agent"]),
         ],
     },
+    24: {
+        "subtitle": "An approval screen is not a notification",
+        "panels": [
+            ("Domain", ["The numbers, evidence, what approve does",
+                        "Owner decides under $2,500, else controller",
+                        "An edit keeps both values"]),
+            ("AWS", ["Step Functions waitForTaskToken",
+                     "Cognito JWT API, packet and its hash",
+                     "BDA page boxes, 5-minute S3 links"]),
+            ("Guardrails", ["A changed packet is refused",
+                            "Database first, then SendTaskSuccess",
+                            "Only a person decides, never the asker"]),
+        ],
+    },
     26: {
         "subtitle": "The agent can't pay anyone. Here's the whole path to money.",
         "panels": [

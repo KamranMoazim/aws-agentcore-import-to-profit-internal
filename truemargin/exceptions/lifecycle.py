@@ -170,7 +170,9 @@ def apply(row: dict, ev: Event, actor: Actor, now: datetime) -> dict:
     if ev.action in ("resolve", "dismiss", "approve", "auto_resolve"):
         out["resolved_at"] = now
         out["resolution"] = ev.resolution or row.get("resolution")
-        out["resolved_by"] = actor.id
+        # the approval workflow records an approval for the person who made it (day 24)
+        out["resolved_by"] = ev.details.get("decidedBy") if ev.action == "approve" and ev.details.get("decidedBy") \
+            else actor.id
     if ev.action == "reopen":
         out.update(resolved_at=None, resolution=None, resolved_by=None,
                    due_at=aging.due_at(now, taxonomy.get(row["type"]).sla_hours))

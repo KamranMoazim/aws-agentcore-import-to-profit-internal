@@ -6,13 +6,15 @@ them for an agent anyway.
 """
 from __future__ import annotations
 
+import logging
 import os
 
-from db import exceptions_repo, triage_repo
+from db import approvals_aws, exceptions_repo, triage_repo
 from db.runtime import data_api_from_env
 from truemargin.triage import tools
 
 _db = None
+_sfn = None
 
 
 def database():
@@ -22,6 +24,23 @@ def database():
     return _db
 
 
+def start_approval(exception_id: int, record_id: int) -> str | None:
+    """Day 24: a proposal waits for a person in the approval workflow. Starting it is idempotent; if it
+    fails, the proposal stays proposed and its owner can still resolve it in the inbox."""
+    global _sfn
+    arn = os.environ.get("APPROVAL_STATE_MACHINE_ARN")
+    if not arn:
+        return None
+    if _sfn is None:
+        import boto3
+        _sfn = boto3.client("stepfunctions")
+    try:
+        return approvals_aws.start(_sfn, arn, exception_id, record_id)
+    except Exception:                          # the proposal is recorded either way
+        logging.getLogger(__name__).exception("could not start the approval workflow")
+        return None
+
+
 def run(name: str, args: dict, db) -> dict:
     if name != "propose_resolution":
         raise PermissionError(f"{name} is not served here")
@@ -29,6 +48,7 @@ def run(name: str, args: dict, db) -> dict:
     record = triage_repo.propose_resolution(
         db, a["exception_id"], a["resolution"], a["reasoning"], a["evidence"], a.get("details") or {},
         model_id=os.environ.get("MODEL_ID", ""))
+    start_approval(a["exception_id"], record["id"])
     return {"proposed": True, "decisionRecordId": record["id"], "hash": record["hash"],
             "status": "proposed", "leftForApprover": record["leftForApprover"],
             "message": "A person decides. Nothing was resolved."}

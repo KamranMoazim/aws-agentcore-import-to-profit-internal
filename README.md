@@ -16,7 +16,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 2 | 6-10 | Inbound logistics and landed cost | days 6-10 done |
 | 3 | 11-15 | Receiving and inventory | done |
 | 4 | 16-20 | Ledger and true profit | done |
-| 5 | 21-25 | Agents and exceptions | days 21-23 done |
+| 5 | 21-25 | Agents and exceptions | days 21-24 done |
 | 6 | 26-30 | Running it | days 26-27 done |
 
 ## Days
@@ -46,6 +46,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 21 | Exceptions as the job: 34 types with one owner each, SLAs in New York business hours, what resolved means, bank changes closed by call-back | Exception queue on Aurora with an append-only history, Cognito groups as roles with MFA, HTTP API with a JWT authorizer, inbox on S3 and CloudFront, hourly aging to CloudWatch and SNS | [When agents take the routine work, the exceptions are the job](docs/articles/21-when-agents-take-the-routine-work-the-exceptions-are-the-job.md) |
 | 22 | What a reviewer needs to decide an exception; the agent proposes with evidence, a person decides; what an agent may remember about a supplier | Strands agent on AgentCore Runtime, AgentCore Gateway with two Lambda targets (5 read tools, 1 propose), AgentCore Memory with expiry and forget rules, Cognito JWT on Runtime and Gateway, hash-chained append-only decision records, async worker | [An agent that proposes, with receipts](docs/articles/22-an-agent-that-proposes-with-receipts.md) |
 | 23 | Decision rights: which exceptions the system settles alone, limits per call vs limits that need a count or a sum, settled for the rules and not the agent | AgentCore Policy on the Gateway (8 Cedar policies, default deny, LOG_ONLY then ENFORCE), a third Lambda target that re-reads the numbers, a daily cap under an advisory lock, cedarpy policy matrix | [Which decisions can the system make without asking?](docs/articles/23-which-decisions-can-the-system-make-without-asking.md) |
+| 24 | What an approver needs to judge a proposal: the numbers, the evidence, what approve does, who decided similar cases; who decides, edits that keep both values, escalation | Step Functions Standard workflow per proposal with waitForTaskToken and a 3-day nudge, approval API on the Cognito JWT inbox API, a hashed approval packet, BDA page boxes with 5-minute S3 links, EventBridge ExceptionApproved, Aurora rules that a person decides | [An approval screen is not a notification](docs/articles/24-an-approval-screen-is-not-a-notification.md) |
 | 26 | Payment runs from terms and due dates, the 70% against the B/L copy, dual control, bank detail changes, recovery | Mercury send-money approval requests (sandbox), Step Functions submit and hourly check, own HTTP API, tm_payments DB role, Cedar and IAM tests that no agent can pay | [The agent can't pay anyone](docs/articles/26-the-agent-cant-pay-anyone.md) |
 | 27 | A release gate from 22 cases written by the AP clerk, controller, ops and buyer from real exceptions, adversarial cases (poisoned invoice line, bank-change emails, an agent reaching for a payment tool), model IDs pinned in one file | CodeBuild gate defined in CDK scoring recorded outputs and failing the build below 0.90 or on any critical miss, AgentCore Evaluations evaluators and online config as L1 CfnResources, a code-based evaluator Lambda | [Who wrote your agent's test set?](docs/articles/27-who-wrote-your-agents-test-set.md) |
 
@@ -67,6 +68,8 @@ Day 21's inbox shows every exception type, but most of days 5 to 20 are not buil
 Day 22's triage agent is tested through its contract (prompt, tool budget, memory rules) and its tools end to end; the Strands loop and the AgentCore Runtime, Gateway and Memory have not run against AWS. Day 24 adds the approval side of the decision records and a Triage button in the inbox; until then triage is `POST /exceptions/{id}/triage`.
 
 Day 23's decision rights deploy in LOG_ONLY (`-c policy_mode=ENFORCE` turns them on). The Cedar policies are checked offline with cedarpy against a schema built from our tool definitions, not the one AgentCore generates. Day 9 landed while day 23 was being built: it raises one freight exception per bill line that differs, without the bill and accrual totals in USD that the settle tool reads (`billedUsdMinor`, `accruedUsdMinor`). So for now the tool refuses every freight exception and the AP clerk decides each one; reading day 9's line records is a follow-up. Day 12's in-tolerance acceptances at match time don't count toward the daily cap.
+
+Day 24's approval limit (2,500.00 USD; at or over it the controller decides) is my number: PLAN.md says "within limits" without one. Document crops are the page and BDA's box drawn on a page outline with a 5-minute link to the PDF, not pixel crops: that needs page images at intake or a PDF renderer in a Lambda. `ExceptionApproved` has no consumer yet. The inbox approval panel was not opened in a browser.
 
 ## Layout
 

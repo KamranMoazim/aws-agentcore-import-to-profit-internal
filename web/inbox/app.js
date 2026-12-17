@@ -93,7 +93,9 @@ async function showDetail(id) {
     ${d.evidence && d.evidence.seeded ? `<p class="muted">Stand-in until day ${esc(d.evidence.raised_for_real_on_day)} raises this for real.</p>` : ""}
     <h3>History</h3>
     <ol class="history">${d.events.map((e) => `<li>${esc(new Date(e.at).toLocaleString())} · ${esc(e.actor)}
-        · ${esc(e.action)}${e.resolution ? ` (${esc(e.resolution)})` : ""}${e.note ? `: ${esc(e.note)}` : ""}</li>`).join("")}</ol>
+        · ${esc(e.action)}${e.resolution ? ` (${esc(e.resolution)})` : ""}${e.details && e.details.decidedBy
+          ? ` for ${esc(e.details.decidedBy)}` : ""}${e.note ? `: ${esc(e.note)}` : ""}</li>`).join("")}</ol>
+    <div id="approval"></div>
     ${d.canAct && !["resolved", "dismissed"].includes(d.status) ? `
     <form id="act">
       <select name="action">
@@ -109,6 +111,7 @@ async function showDetail(id) {
       <button>Save</button>
       <p class="error" id="err"></p>
     </form>` : ""}`;
+  if (d.status === "awaiting_approval") await showApproval(id);
   const form = $("#act");
   if (!form) return;
   const sync = () => {
@@ -132,6 +135,104 @@ async function showDetail(id) {
         waitingOn: form.waitingOn.value, details }) });
       await loadList(); await showDetail(id);
     } catch (e) { $("#err").textContent = e.message; }
+  });
+}
+
+// ---- day 24: the approval packet ----------------------------------------------------------------
+
+function cell(v) { return v == null ? "" : esc(String(v)); }
+
+function crop(c) {
+  // BDA gives the page and a box as fractions of the page. The box is drawn on an outline of the
+  // page, and the link opens the stored PDF at that page for five minutes.
+  const b = c.box;
+  const link = c.url ? `<a href="${esc(c.url)}#page=${esc(c.page)}" target="_blank" rel="noopener noreferrer">open page ${esc(c.page)}</a>`
+    : `page ${esc(c.page)}`;
+  return `<figure class="crop">
+      <div class="page"><span class="box" data-box="${esc([b.left, b.top, b.width, b.height].join(","))}"></span></div>
+      <figcaption><strong>${esc(c.value)}</strong><br>${esc(c.path)}${c.confidence != null ? ` · ${Math.round(c.confidence * 100)}%` : ""}
+        <br>${esc(c.fileName)} · ${link}</figcaption></figure>`;
+}
+
+async function showApproval(id) {
+  let p;
+  try { p = await api(`/exceptions/${id}/approval`); } catch (e) {
+    $("#approval").innerHTML = `<p class="muted">${esc(e.message)}</p>`; return;
+  }
+  const prop = p.proposal;
+  const fills = prop.leftForApprover.map((k) => `<input name="f_${esc(k)}" placeholder="${esc(k.replaceAll("_", " "))}">`).join("");
+  const options = p.resolutions.map((r) => `<option value="${esc(r.code)}" data-needs="${esc(r.needs.join(","))}"
+      ${r.code === prop.resolution ? "selected" : ""}>${esc(r.code.replaceAll("_", " "))}</option>`).join("");
+  $("#approval").innerHTML = `
+    <div class="approval">
+      <h3>Waiting on the ${esc(p.approval.requiredRole.replace("_", " "))}</h3>
+      <p class="muted">${esc(p.approval.reason)}. Asked by ${esc(p.approval.requestedBy)}.</p>
+      ${p.diff.rows.length ? `<table class="diff"><thead><tr>${p.diff.columns.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+        <tbody>${p.diff.rows.map((r) => `<tr>${r.map((v) => `<td>${cell(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : ""}
+      <h4>The agent proposes: ${esc(prop.resolution.replaceAll("_", " "))}</h4>
+      <p>${esc(prop.reasoning)}</p>
+      <p class="muted">${esc(prop.by)}${prop.model ? ` · ${esc(prop.model)}` : ""} · ${Object.entries(prop.details)
+        .map(([k, v]) => `${esc(k)}: ${v == null || v === "" ? "<em>left for you</em>" : esc(String(v))}`).join(" · ")}</p>
+      <h4>Evidence it cites</h4>
+      <ul class="evidence">${p.evidence.map((e) => `<li class="${e.missing ? "late" : ""}"><code>${esc(e.ref)}</code>
+          ${esc(e.label)}${e.missing ? " (not found: check before approving)" : ""}</li>`).join("")}</ul>
+      ${p.crops.length ? `<h4>Where it is on the page</h4><div class="crops">${p.crops.map(crop).join("")}</div>` : ""}
+      <p><strong>Decision rights:</strong> ${esc(p.policy.reason)}</p>
+      <p><strong>If you approve:</strong> ${esc(p.onApprove)}</p>
+      ${p.earlier.length ? `<h4>Before you</h4><ul>${p.earlier.map((e) => `<li>${esc(e.by)} · ${esc(e.kind)}: ${esc(e.note)}</li>`).join("")}</ul>` : ""}
+      ${p.similar.length ? `<h4>Similar cases this year</h4><ul>${p.similar.map((s) => `<li>${esc(s.title)} · ${esc(s.resolution || "")}
+          ${s.amount ? `· ${esc(s.amount)}` : ""} · ${esc(s.how)} by ${esc(s.decidedBy || "")}${s.sameSupplier ? " · same supplier" : ""}</li>`).join("")}</ul>` : ""}
+      ${p.canDecide ? `
+      <form id="decide">
+        <div class="decisions">
+          <label><input type="radio" name="decision" value="approve" checked> Approve</label>
+          <label><input type="radio" name="decision" value="edit"> Edit, then approve</label>
+          <label><input type="radio" name="decision" value="reject"> Reject</label>
+          ${p.canEscalate ? '<label><input type="radio" name="decision" value="escalate"> Escalate to the controller</label>' : ""}
+        </div>
+        <div id="fills">${fills}</div>
+        <div id="edit" hidden><select name="resolution">${options}</select><div id="editNeeds"></div></div>
+        <textarea name="note" rows="2" placeholder="Why (needed to edit, reject or escalate)"></textarea>
+        <button>Record my decision</button>
+        <p class="error" id="decideErr"></p>
+      </form>` : `<p class="muted">${esc(p.whyNot)}</p>`}
+    </div>`;
+  // The inbox's CSP blocks inline style attributes; setting the style from script is allowed.
+  document.querySelectorAll(".crop .box").forEach((el) => {
+    const [l, t, w, h] = el.dataset.box.split(",").map(Number);
+    Object.assign(el.style, { left: `${l * 100}%`, top: `${t * 100}%`, width: `${Math.max(w * 100, 1)}%`,
+      height: `${Math.max(h * 100, 1)}%` });
+  });
+  const form = $("#decide");
+  if (!form) return;
+  const sync = () => {
+    const d = form.decision.value;
+    $("#fills").hidden = !["approve", "edit"].includes(d);
+    $("#edit").hidden = d !== "edit";
+    const opt = form.resolution.selectedOptions[0];
+    $("#editNeeds").innerHTML = !opt ? "" : opt.dataset.needs.split(",").filter(Boolean)
+      .filter((n) => !prop.leftForApprover.includes(n))
+      .map((n) => `<input name="e_${esc(n)}" placeholder="${esc(n.replaceAll("_", " "))}" value="${esc(prop.details[n] ?? "")}">`).join("");
+  };
+  form.querySelectorAll("input[name=decision]").forEach((r) => r.addEventListener("change", sync));
+  form.resolution.addEventListener("change", sync);
+  sync();
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const decision = form.decision.value;
+    const body = { decision, packetHash: p.packetHash, note: form.note.value, fills: {}, details: {} };
+    form.querySelectorAll("input[name^=f_]").forEach((i) => { if (i.value) body.fills[i.name.slice(2)] = i.value; });
+    if (decision === "edit") {
+      body.resolution = form.resolution.value;
+      form.querySelectorAll("input[name^=e_]").forEach((i) => {
+        const k = i.name.slice(2);
+        body.details[k] = k === "amount_minor" ? Math.round(Number(i.value)) : i.value;
+      });
+    }
+    try {
+      await api(`/exceptions/${id}/approval`, { method: "POST", body: JSON.stringify(body) });
+      await loadList(); await showDetail(id);
+    } catch (e) { $("#decideErr").textContent = e.message; }
   });
 }
 

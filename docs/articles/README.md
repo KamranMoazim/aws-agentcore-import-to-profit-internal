@@ -370,6 +370,22 @@ I wrote the table down, then made it the only thing the agent can do.
 Day 23 of 30 👇
 ```
 
+## 24. [An Approval Screen Is Not a Notification - Step Functions Task Tokens, an Approval Packet and a Hash on AWS](24-an-approval-screen-is-not-a-notification.md)
+
+![Cover 24](covers/cover-24.png)
+
+Share post:
+
+```
+Most approval screens are a notification with a button.
+Mine shows what the approver is agreeing to, and remembers it.
+- ordered, billed, received, payable, side by side
+- every cited record in a line, and where it sits on the page
+- the decision names a hash of what was shown
+- recorded in the database first, then the workflow resumes
+Day 24 of 30 👇
+```
+
 ## 26. [The Agent Can't Pay Anyone. Here's the Whole Path to Money - Payment Runs, Mercury Approval Requests and Step Functions](26-the-agent-cant-pay-anyone.md)
 
 ![Cover 26](covers/cover-26.png)

@@ -1226,9 +1226,56 @@ def day15(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 5: day5, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11,
-        12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20,
-        21: day21, 22: day22, 23: day23, 26: day26, 27: day27}
+def day24(bare: bool = False) -> Path:
+    d = Diagram("day24-an-approval-screen-is-not-a-notification", 1500, 900, bare=bare)
+    d.title("TrueMargin day 24: what the approver sees",
+            "A workflow waits for a person; the person decides from a hashed packet; the database hears first")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 90, 1270, 640, "cloud")
+    d.client("people", "AP clerk,<br>controller<br>(inbox)", 60, 480)
+
+    d.icon("prop", "triage-propose Lambda<br>(day 22)<br>a proposal", "lambda", 300, 140)
+    d.icon("sfn", "AWS Step Functions<br>exception-approval<br>one per proposal", "step_functions", 620, 140)
+    d.icon("bus", "Amazon EventBridge<br>ExceptionApproved", "eventbridge", 1250, 121)
+    d.icon("flow", "Approval flow Lambda<br>stores the task token,<br>says when overdue", "lambda", 930, 300)
+    d.icon("api", "API Gateway HTTP API<br>Cognito JWT<br>/exceptions/{id}/approval", "api_gateway", 300, 480)
+    d.icon("apifn", "Approvals API Lambda<br>packet and its hash,<br>decide, then resume", "lambda", 620, 480)
+    d.icon("aurora", "Aurora PostgreSQL<br>ops.approval<br>decision_record<br>exception", "aurora", 1250, 400)
+    d.icon("s3", "Amazon S3<br>stored PDFs,<br>5-minute links", "simple_storage_service", 1000, 620)
+
+    d.edge("prop", "sfn", "start", "1")
+    d.edge("sfn", "flow", "wait for a person<br>(task token)", "2", exit_=(1, 0.75), entry=(0.5, 0),
+           points=[(969, 198.5)], badge_at=-0.5)
+    d.edge("flow", "aurora", "pending approval,<br>awaiting_approval", "3", exit_=(1, 0.5), entry=(0, 0.25),
+           points=[(1150, 339), (1150, 420)], badge_at=-0.6)
+    d.edge("people", "api", "open, decide", "4")
+    d.edge("api", "apifn", "", "5")
+    d.edge("apifn", "aurora", "check the hash,<br>one transaction", "6", exit_=(1, 0.5), entry=(0, 0.75),
+           points=[(1150, 520), (1150, 460)], badge_at=-0.3)
+    d.edge("apifn", "s3", "page, box, link", "7", exit_=(1, 0.75), entry=(0, 0.5), points=[(840, 540), (840, 660)])
+    d.edge("apifn", "sfn", "SendTaskSuccess", "8", exit_=(0, 0.25), entry=(0, 0.75),
+           points=[(560, 499.5), (560, 198.5)], badge_at=-0.5)
+    d.edge("sfn", "bus", "approve or edit", "9", exit_=(1, 0.25), entry=(0, 0.5))
+
+    d.note("<b>The packet.</b> The diff (ordered, billed, received,<br>"
+           "payable), every cited ref in a line, the boxes on the page,<br>"
+           "what approving does, the policy reason, similar cases.",
+           30, 750, 470, 80)
+    d.note("<b>The rules.</b> Owner's role under 2,500.00 USD, else the<br>"
+           "controller. A person decides, never whoever asked. An edit<br>"
+           "keeps both values. A changed packet is refused.",
+           520, 750, 450, 80)
+    d.note("<b>The running example.</b> Lamps, 5 short, debit note<br>"
+           "110.00 USD: the AP clerk decides. Approve fills in DN-0007.<br>"
+           "Escalate: the controller, not the clerk who escalated.",
+           990, 750, 470, 80)
+    d.note("<b>Steps</b>: 1 a proposal starts the workflow 2 it waits for a person 3 the token is stored "
+           "4 the approver opens the packet and decides 5-6 the decision is recorded first 7 links to the page "
+           "8 then the workflow resumes 9 an approval is announced",
+           30, 840, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 5: day5, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 23: day23, 24: day24, 26: day26, 27: day27}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

@@ -1,7 +1,7 @@
 """App stack: document inbox, schema migrations, the PO API (day 1), the document pipeline (day 2),
 the shipment API with packing list checks (day 3), the item API for SKU mapping (day 4), the
 document reviewer agent on AgentCore with read-only tools (day 5), container tracking (day 6),
-the exception inbox (day 21) and the triage agent (day 22)."""
+the exception inbox (day 21), the triage agent (day 22) and approvals (day 24)."""
 from __future__ import annotations
 
 from aws_cdk import CustomResource, Duration, RemovalPolicy, Stack
@@ -19,6 +19,7 @@ from db import migrate
 from truemargin_stack.bundle import lambda_code
 from truemargin_stack.data_stack import DB_NAME, DataStack
 from truemargin_stack.delays import Delays
+from truemargin_stack.approvals import Approvals
 from truemargin_stack.documents import DocumentPipeline
 from truemargin_stack.duty import Duty
 from truemargin_stack.freight import Freight
@@ -163,6 +164,13 @@ class AppStack(Stack):
         self.landed_cost = LandedCost(self, "Costing", fn=fn, api=self.api)
         for f in self.landed_cost.functions:
             f.node.add_dependency(self.schema)
+
+        # Day 24: a proposal waits for a person, who sees the evidence and decides; the workflow resumes.
+        self.approvals = Approvals(self, "Approvals", fn=fn, api=self.exceptions.api, documents=self.inbox,
+                                   proposer=self.triage.propose_fn)
+        for f in self.approvals.functions:
+            f.node.add_dependency(self.schema)
+
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:
     """Data API access written as identity policies in this stack.

@@ -70,7 +70,9 @@ def test_lambdas_are_arm64_python313_and_outside_the_vpc():
         "truemargin-landed-cost", "truemargin-landed-cost-api",
         "truemargin-wac", "truemargin-wac-api",
         "truemargin-stock-recon", "truemargin-stock-recon-api",
-        "truemargin-triage-resolve"}
+        "truemargin-triage-resolve",
+        "truemargin-approval-flow",
+        "truemargin-approvals-api"}
     for f in fns:
         assert f["Runtime"] == "python3.13"
         assert f["Architectures"] == ["arm64"]
