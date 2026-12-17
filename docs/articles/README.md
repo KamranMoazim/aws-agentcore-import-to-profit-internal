@@ -386,6 +386,22 @@ Mine shows what the approver is agreeing to, and remembers it.
 Day 24 of 30 👇
 ```
 
+## 25. [The Agent Writes the Email. A Person Presses Send. - Supplier Letters, SES and a Bank-Change Screen on AWS](25-the-agent-writes-the-email-a-person-presses-send.md)
+
+![Cover 25](covers/cover-25.png)
+
+Share post:
+
+```
+My agent writes letters to suppliers, in English and Chinese.
+It can't send one.
+- the facts come from the records, with a hash
+- no invented number, bank detail or promise gets stored
+- the address comes from the supplier master, never an email
+- "our bank account has changed" goes to the controller, not the agent
+Day 25 of 30 👇
+```
+
 ## 26. [The Agent Can't Pay Anyone. Here's the Whole Path to Money - Payment Runs, Mercury Approval Requests and Step Functions](26-the-agent-cant-pay-anyone.md)
 
 ![Cover 26](covers/cover-26.png)

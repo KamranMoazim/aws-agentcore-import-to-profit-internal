@@ -1275,7 +1275,64 @@ def day24(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 5: day5, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 23: day23, 24: day24, 26: day26, 27: day27}
+def day25(bare: bool = False) -> Path:
+    d = Diagram("day25-the-agent-writes-the-email-a-person-presses-send", 1500, 900, bare=bare)
+    d.title("TrueMargin day 25: the agent drafts, a person sends",
+            "Supplier letters checked before anyone reads them; bank-change emails screened by rules, not the agent")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 90, 1270, 640, "cloud")
+    d.client("clerk", "AP clerk<br>(inbox)", 60, 160)
+
+    d.icon("api", "API Gateway HTTP API<br>Cognito JWT<br>letters, send, reject", "api_gateway", 300, 140)
+    d.icon("apifn", "Comms API Lambda<br>the only sender,<br>To from the master", "lambda", 580, 140)
+    d.icon("ses", "Amazon SES<br>SendEmail,<br>From pinned", "simple_email_service", 1300, 140)
+    d.icon("worker", "Comms worker Lambda<br>async, asks the agent", "lambda", 580, 340)
+    d.icon("runtime", "AgentCore Runtime<br>supplier comms agent<br>6 tool calls at most", "bedrock_agentcore", 840, 340)
+    d.icon("model", "Amazon Bedrock<br>one pinned model", "bedrock", 1080, 340)
+    d.icon("gw", "AgentCore Gateway<br>two tools, no send,<br>no recipient", "bedrock_agentcore", 840, 520)
+    d.icon("tools", "Comms tools Lambda<br>get_letter_facts<br>save_draft (checked)", "lambda", 1080, 520)
+    d.icon("aurora", "Aurora PostgreSQL<br>supplier_letter<br>supplier_contact<br>bank_change_report", "aurora", 1300, 400)
+    d.icon("s3", "Amazon S3<br>mail/ (day 2)", "simple_storage_service", 300, 620)
+    d.icon("bus", "Amazon EventBridge<br>Object Created", "eventbridge", 480, 620)
+    d.icon("screen", "Mail screen Lambda<br>rules in English<br>and Chinese", "lambda", 660, 620)
+
+    d.edge("clerk", "api", "ask, read,<br>send", "1")
+    d.edge("api", "apifn", "", "2")
+    d.edge("apifn", "worker", "invoke<br>(async)", "3", exit_=(0, 0.75), entry=(0, 0.5),
+           points=[(540, 198.5), (540, 379)])
+    d.edge("worker", "runtime", "draft it", "4")
+    d.edge("runtime", "model", "", "5")
+    d.edge("runtime", "gw", "MCP", "6", exit_=(0, 0.75), entry=(0, 0.5), points=[(800, 398.5), (800, 559)])
+    d.edge("gw", "tools", "", "7")
+    d.edge("tools", "aurora", "facts and hash,<br>the draft", "8", exit_=(1, 0.5), entry=(0, 0.5),
+           points=[(1220, 559), (1220, 439)], badge_at=-0.5)
+    d.edge("apifn", "aurora", "sending, sent", "9", exit_=(1, 0.75), entry=(0, 0.25),
+           points=[(1200, 198.5), (1200, 419.5)], badge_at=-0.5)
+    d.edge("apifn", "ses", "SendEmail", "10", exit_=(1, 0.25), entry=(0, 0.25))
+    d.edge("s3", "bus", "", "11")
+    d.edge("bus", "screen", "", "12")
+    d.edge("screen", "aurora", "vendor_bank_change,<br>payee held", "13", exit_=(1, 0.5), entry=(0, 0.75),
+           points=[(1240, 659), (1240, 458.5)], badge_at=-0.3)
+
+    d.note("<b>The checks.</b> Every reference and amount exactly, in each<br>"
+           "language; no other number; no bank details, promises, links<br>"
+           "or addresses. A changed fact refuses the draft.",
+           30, 750, 470, 80)
+    d.note("<b>The rules.</b> The agent never sends and never picks the<br>"
+           "recipient. A person sends; a failed send waits for them.<br>"
+           "The draft and what was sent are both kept.",
+           520, 750, 450, 80)
+    d.note("<b>The running example.</b> Lamps, debit note DN-2026-0001,<br>"
+           "110.00 USD, to Foshan Lianyi's accounts contact in English<br>"
+           "and Chinese. A bank-change email goes to the controller.",
+           990, 750, 470, 80)
+    d.note("<b>Steps</b>: 1-2 the clerk asks for a letter 3-7 the agent reads the facts and saves a checked draft "
+           "8 it is stored 1-2 the clerk reads and sends 9-10 recorded, then SES 11-13 every inbound email is screened "
+           "for bank changes",
+           30, 840, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 5: day5, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 23: day23, 24: day24, 25: day25, 26: day26, 27: day27}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

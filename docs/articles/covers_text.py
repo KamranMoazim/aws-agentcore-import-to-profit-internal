@@ -309,6 +309,20 @@ COVERS = {
                             "Only a person decides, never the asker"]),
         ],
     },
+    25: {
+        "subtitle": "The agent writes the email. A person presses send.",
+        "panels": [
+            ("Domain", ["Debit note to the supplier, EN and ZH",
+                        "Facts from the records, not the agent",
+                        "Bank-change emails go to the controller"]),
+            ("AWS", ["AgentCore Runtime and a two-tool Gateway",
+                     "SES SendEmail, From address pinned",
+                     "EventBridge screens every inbound email"]),
+            ("Guardrails", ["No send tool, no recipient for the agent",
+                            "No invented number, bank detail or promise",
+                            "Payee held until a call-back"]),
+        ],
+    },
     26: {
         "subtitle": "The agent can't pay anyone. Here's the whole path to money.",
         "panels": [

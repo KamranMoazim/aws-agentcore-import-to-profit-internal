@@ -1,7 +1,8 @@
 """App stack: document inbox, schema migrations, the PO API (day 1), the document pipeline (day 2),
 the shipment API with packing list checks (day 3), the item API for SKU mapping (day 4), the
 document reviewer agent on AgentCore with read-only tools (day 5), container tracking (day 6),
-the exception inbox (day 21), the triage agent (day 22) and approvals (day 24)."""
+the exception inbox (day 21), the triage agent (day 22), approvals (day 24) and supplier letters
+with the bank-change screen (day 25)."""
 from __future__ import annotations
 
 from aws_cdk import CustomResource, Duration, RemovalPolicy, Stack
@@ -20,6 +21,7 @@ from truemargin_stack.bundle import lambda_code
 from truemargin_stack.data_stack import DB_NAME, DataStack
 from truemargin_stack.delays import Delays
 from truemargin_stack.approvals import Approvals
+from truemargin_stack.comms import CommsStack
 from truemargin_stack.documents import DocumentPipeline
 from truemargin_stack.duty import Duty
 from truemargin_stack.freight import Freight
@@ -52,24 +54,27 @@ class AppStack(Stack):
 
         db_env = {"CLUSTER_ARN": cluster.cluster_arn, "SECRET_ARN": secret.secret_arn, "DB_NAME": DB_NAME}
 
-        code_cache: dict[str, lambda_.Code] = {}
+        code_cache: dict[tuple[str, str], lambda_.Code] = {}
 
         def fn(cid: str, handler_dir: str, timeout_s: int, memory: int = 256, *, handler: str = "handler.handler",
-               name: str | None = None, env: dict | None = None, needs_db: bool = True) -> lambda_.Function:
-            if handler_dir not in code_cache:
-                code_cache[handler_dir] = lambda_code(handler_dir)
+               name: str | None = None, env: dict | None = None, needs_db: bool = True,
+               scope: Construct | None = None) -> lambda_.Function:
+            owner = scope or self   # day 25: a nested stack passes itself; an asset belongs to one stack
+            key = (owner.node.path, handler_dir)
+            if key not in code_cache:
+                code_cache[key] = lambda_code(handler_dir)
             name = name or handler_dir.replace("_", "-")
             f = lambda_.Function(
-                self, cid,
+                owner, cid,
                 function_name=f"truemargin-{name}",
                 runtime=lambda_.Runtime.PYTHON_3_13,
                 architecture=lambda_.Architecture.ARM_64,
                 handler=handler,
-                code=code_cache[handler_dir],
+                code=code_cache[key],
                 timeout=Duration.seconds(timeout_s),
                 memory_size=memory,
                 environment={**(db_env if needs_db else {}), **(env or {})},
-                log_group=logs.LogGroup(self, f"{cid}Logs", retention=logs.RetentionDays.ONE_WEEK,
+                log_group=logs.LogGroup(owner, f"{cid}Logs", retention=logs.RetentionDays.ONE_WEEK,
                                         removal_policy=RemovalPolicy.DESTROY),
             )
             if needs_db:
@@ -170,6 +175,16 @@ class AppStack(Stack):
                                    proposer=self.triage.propose_fn)
         for f in self.approvals.functions:
             f.node.add_dependency(self.schema)
+        # Day 25: the comms agent drafts letters, a person sends them; inbound mail is screened for bank changes.
+        inbox_domain = self.node.try_get_context("inbox_domain")
+        # It is a nested stack: this stack would pass CloudFormation's 500-resource limit with it.
+        self.comms_stack = CommsStack(self, "Comms", fn=fn, api=self.exceptions.api, users=self.exceptions.users,
+                                      client=self.exceptions.client, inbox=self.inbox,
+                                      from_address=self.node.try_get_context("letters_from")
+                                      or (f"accounts@{inbox_domain}" if inbox_domain else None),
+                                      model_id=self.node.try_get_context("agent_model_id"))
+        self.comms = self.comms_stack.comms
+        self.comms_stack.node.add_dependency(self.schema)
 
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:

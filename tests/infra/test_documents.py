@@ -14,11 +14,16 @@ from truemargin_stack.documents import MAX_POLLS
 
 
 @lru_cache(maxsize=2)
-def app_template(domain: str | None = None) -> Template:
+def app_stack(domain: str | None = None) -> AppStack:
     app = cdk.App(context={"inbox_domain": domain} if domain else {})
     env = cdk.Environment(account="111122223333", region="us-east-1")
     data = DataStack(app, "TrueMarginData", env=env)
-    return Template.from_stack(AppStack(app, "TrueMarginApp", data=data, env=env))
+    return AppStack(app, "TrueMarginApp", data=data, env=env)
+
+
+@lru_cache(maxsize=2)
+def app_template(domain: str | None = None) -> Template:
+    return Template.from_stack(app_stack(domain))
 
 
 @lru_cache(maxsize=1)

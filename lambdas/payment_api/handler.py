@@ -66,7 +66,8 @@ def _prepare(db, body: dict, who: str) -> dict:
     payables = payments_repo.po_payables(db, evidence) + [codec.bill_from_json(b) for b in body.get("bills", [])]
     run = runs.build_run(run_ref, run_date, payables, payments_repo.current_accounts(db),
                          discrepancies=payments_repo.open_discrepancies(db, sorted(evidence)),
-                         in_flight=payments_repo.in_flight(db), include=set(body.get("include", [])))
+                         in_flight=payments_repo.in_flight(db), include=set(body.get("include", [])),
+                         bank_change_open=payments_repo.bank_change_open(db))
     payments_repo.save_run(db, run, who)
     return codec.run_to_json(run)
 

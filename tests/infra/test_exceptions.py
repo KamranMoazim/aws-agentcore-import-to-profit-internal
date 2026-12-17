@@ -48,8 +48,9 @@ def test_every_ops_route_checks_a_cognito_jwt():
     assert sorted(r["RouteKey"] for r in routes) == [
         "GET /exception-types", "GET /exceptions", "GET /exceptions/{id}",
         "GET /exceptions/{id}/approval", "GET /exceptions/{id}/decisions",  # days 24 and 22
-        "GET /me", "POST /exceptions/{id}/approval", "POST /exceptions/{id}/events",  # day 24
-        "POST /exceptions/{id}/triage"]
+        "GET /exceptions/{id}/letters", "GET /me", "POST /exceptions/{id}/approval",  # days 25 and 24
+        "POST /exceptions/{id}/events", "POST /exceptions/{id}/letters", "POST /exceptions/{id}/triage",
+        "POST /letters/{id}/reject", "POST /letters/{id}/send"]  # day 25
     assert all(r["AuthorizationType"] == "JWT" for r in routes)
     tpl.has_resource_properties("AWS::ApiGatewayV2::Authorizer", {
         "ApiId": {"Ref": api}, "AuthorizerType": "JWT",

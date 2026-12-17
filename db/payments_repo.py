@@ -156,6 +156,16 @@ def open_discrepancies(db: Executor, po_numbers: list[str]) -> dict[str, list[tu
     return out
 
 
+def bank_change_open(db: Executor) -> set[str]:
+    """Day 25: payees whose supplier has a vendor_bank_change exception still open (from an email the
+    screen flagged, or an invoice whose bank details differ). The payments role reads three columns of
+    ops.exception for this and nothing else (V021)."""
+    rows = db.execute("""SELECT DISTINCT p.code FROM ops.payee p JOIN master.supplier s ON s.id = p.supplier_id
+                         JOIN ops.exception e ON e.supplier_code = s.code
+                         WHERE e.type = 'vendor_bank_change' AND e.status NOT IN ('resolved', 'dismissed')""")
+    return {r["code"] for r in rows}
+
+
 def in_flight(db: Executor) -> set[str]:
     rows = db.execute("SELECT source_ref FROM ops.payment_request WHERE status IN ('prepared', 'approved', "
                       "'submitted', 'instruction_ready', 'cancel_requested', 'released')")

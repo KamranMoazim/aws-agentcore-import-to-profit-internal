@@ -95,14 +95,18 @@ def _bank_holds(p: Payable, acct: PayeeAccount | None, run_date: date) -> tuple[
 
 def build_run(run_ref: str, run_date: date, payables: list[Payable], accounts: dict[str, PayeeAccount], *,
               discrepancies: dict[str, list[tuple[str, str]]] | None = None, in_flight: set[str] | None = None,
-              include: set[str] | None = None, lookahead_days: int = LOOKAHEAD_DAYS) -> PaymentRun:
+              include: set[str] | None = None, lookahead_days: int = LOOKAHEAD_DAYS,
+              bank_change_open: set[str] | None = None) -> PaymentRun:
     """discrepancies: open document errors per PO number (code, message), e.g. day 3's
     invoiced_vs_packed. in_flight: source refs already in a live request of another run.
     include: refs the preparer asked to pay now even though they are not due by the run's
-    horizon. They go into the run, and the checks still decide whether they can be paid."""
+    horizon. They go into the run, and the checks still decide whether they can be paid.
+    bank_change_open (day 25): payees whose supplier has a bank-detail change the controller is
+    still checking, from an email or an invoice. Everything to them is held until it is settled."""
     if not RUN_REF.match(run_ref):
         raise RunError(f"run reference {run_ref!r} is not PR-YYYY-MM-DD[-X]")
     discrepancies = discrepancies or {}
+    bank_change_open = bank_change_open or set()
     in_flight = in_flight or set()
     include = include or set()
     run = PaymentRun(run_ref, run_date)
@@ -149,6 +153,10 @@ def build_run(run_ref: str, run_date: date, payables: list[Payable], accounts: d
                     holds.append(Hold("possible_duplicate",
                                       f"{p.invoice_number} has the same amount ({p.amount}) as {other.invoice_number} "
                                       f"from {p.payee_code} within {NEAR_DUPLICATE_DAYS} days"))
+        if p.payee_code in bank_change_open:
+            holds.append(Hold("bank_change_reported",
+                              f"{p.payee_code} has a bank-detail change the controller is still checking by calling "
+                              f"the number on file; nothing is paid to them until it is settled"))
         bank_holds, warnings, rail = _bank_holds(p, accounts.get(p.payee_code), run_date)
         holds += bank_holds
         warnings = early + warnings
