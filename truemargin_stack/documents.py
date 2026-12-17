@@ -3,8 +3,12 @@
 SES (optional, needs a verified domain) writes raw mail to ``mail/``; people can also drop a PDF
 in ``uploads/``. S3 sends "Object Created" to EventBridge, which starts one Step Functions
 execution per object. The workflow registers each PDF by hash, skips files already seen,
-runs Bedrock Data Automation with the commercial invoice blueprint, polls until it finishes,
-and stores the fields with their page and box, checked against the PO.
+runs Bedrock Data Automation, polls until it finishes, and stores the fields with their page
+and box, checked against the PO.
+
+Day 3 adds the packing list blueprint to the same project (BDA picks the blueprint that
+matches each document) and a last step, CrossCheck, that holds each invoice against its
+packing list and every packing list of a shipment against the container booked.
 """
 from __future__ import annotations
 
@@ -27,6 +31,10 @@ from constructs import Construct
 from truemargin import bda
 
 BLUEPRINT_NAME = "truemargin-commercial-invoice"
+BLUEPRINTS = {                       # CloudFormation id -> (blueprint name, file in truemargin/blueprints)
+    "InvoiceBlueprint": (BLUEPRINT_NAME, "commercial_invoice"),
+    "PackingListBlueprint": ("truemargin-packing-list", "packing_list"),
+}
 PROJECT_NAME = "truemargin-documents"
 POLL_SECONDS = 15
 MAX_POLLS = 40          # 10 minutes; a two-page invoice usually takes well under one
@@ -39,15 +47,18 @@ class DocumentPipeline(Construct):
         super().__init__(scope, cid)
         stack = Stack.of(self)
 
-        # ---- Bedrock Data Automation: one blueprint, one project -------------------------
-        self.blueprint = bedrock.CfnBlueprint(
-            self, "InvoiceBlueprint", blueprint_name=BLUEPRINT_NAME, type="DOCUMENT",
-            schema=bda.load_blueprint("commercial_invoice"))
+        # ---- Bedrock Data Automation: one blueprint per document type, one project -----------
+        self.blueprints = {
+            cfn_id: bedrock.CfnBlueprint(self, cfn_id, blueprint_name=name, type="DOCUMENT",
+                                         schema=bda.load_blueprint(file))
+            for cfn_id, (name, file) in BLUEPRINTS.items()}
+        self.blueprint = self.blueprints["InvoiceBlueprint"]
         self.project = bedrock.CfnDataAutomationProject(
             self, "Project", project_name=PROJECT_NAME,
             project_description="Supplier, forwarder and broker documents for TrueMargin",
             custom_output_configuration={"blueprints": [
-                {"blueprintArn": self.blueprint.attr_blueprint_arn, "blueprintStage": "LIVE"}]},
+                {"blueprintArn": bp.attr_blueprint_arn, "blueprintStage": "LIVE"}
+                for bp in self.blueprints.values()]},
             standard_output_configuration={"document": {
                 "extraction": {"granularity": {"types": ["PAGE", "ELEMENT"]}, "boundingBox": {"state": "ENABLED"}},
                 "outputFormat": {"textFormat": {"types": ["MARKDOWN"]},
@@ -70,6 +81,7 @@ class DocumentPipeline(Construct):
         self.fail = fn("DocExtractFailed", "doc_extract", timeout_s=15, handler="handler.mark_failed",
                        name="doc-extract-failed", env=extract_env)
         self.normalize = fn("DocNormalize", "doc_normalize", timeout_s=60, memory=512)
+        self.crosscheck = fn("DocCrossCheck", "doc_crosscheck", timeout_s=60, memory=256)
 
         # BDA reads the input and writes the output with the caller's permissions.
         inbox.grant_read(self.start, "documents/*")
@@ -112,7 +124,14 @@ class DocumentPipeline(Construct):
                        result_path="$.results")
         each.item_processor(seen)
         intake = invoke("Intake", self.intake)
-        definition = intake.next(each).next(sfn.Succeed(self, "Done"))
+        done_ok = sfn.Succeed(self, "Done")
+        # Every document is already stored; a failed cross check is recorded, not fatal.
+        cross = invoke("CrossCheck", self.crosscheck,
+                       payload=sfn.TaskInput.from_object({"documents": sfn.JsonPath.object_at("$.results")}),
+                       result_path="$.crossCheck")
+        cross.add_catch(sfn.Pass(self, "CrossCheckFailed").next(done_ok), errors=["States.ALL"],
+                        result_path="$.crossCheckError")
+        definition = intake.next(each).next(cross).next(done_ok)
 
         self.state_machine = sfn.StateMachine(
             self, "Workflow", state_machine_name="truemargin-documents",

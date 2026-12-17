@@ -1,0 +1,19 @@
+{
+  "shipment_ref": "SHP-1042",
+  "forwarder": "Bluewater Freight",
+  "booking_number": "BWF-SZX-2610-0817",
+  "container_type": "40HC",
+  "container_count": 1,
+  "port_of_loading": "Yantian, Shenzhen",
+  "port_of_discharge": "Newark, NJ",
+  "cargo_ready_date": "2026-10-20",
+  "etd": "2026-10-28",
+  "po_numbers": [
+    "PO-1042",
+    "PO-1043"
+  ],
+  "booked_packages": 293,
+  "booked_gross_kg": "4300.0",
+  "booked_volume_cbm": "48.000",
+  "notes": "Booked from PO quantities and the factories' quoted carton specs before packing."
+}

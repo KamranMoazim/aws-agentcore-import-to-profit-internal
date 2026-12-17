@@ -37,3 +37,19 @@ The most expensive email an importer gets.
 - new bank details hold the payment
 Day 2 of 30 👇
 ```
+
+## 3. [The Packing List Is Where the Container's Truth Lives - Cartons, CBM and Checks Across Documents on AWS](03-the-packing-list-is-where-the-containers-truth-lives.md)
+
+![Cover 3](covers/cover-03.png)
+
+Share post:
+
+```
+The invoice says 100 lamps. The packing list says 100.
+Its cartons say 19 x 5 = 95.
+- second BDA blueprint for packing lists
+- Postgres computes cartons x units
+- invoice vs packing list, line by line
+- booking vs container, CBM and kg
+Day 3 of 30 👇
+```

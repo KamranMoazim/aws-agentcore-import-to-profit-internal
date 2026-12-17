@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Packing list from an overseas factory to a US importer, for goods shipped by sea in cartons. It lists, per line, the carton numbers, cartons, units per carton, weights, carton size and cubic metres, and usually quotes the commercial invoice and purchase order numbers.",
+  "class": "Packing list",
+  "type": "object",
+  "definitions": {
+    "PackingLine": {
+      "type": "object",
+      "properties": {
+        "carton_numbers": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "The carton number range for this line, such as 1-240 or 33, exactly as printed. Empty if none is printed."
+        },
+        "item_code": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "The seller's item or model number for this line, exactly as printed."
+        },
+        "description": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "The goods description for this line, exactly as printed."
+        },
+        "cartons": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Number of cartons (packages) on this line, as printed, without the unit."
+        },
+        "units_per_carton": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Units packed in each carton on this line (PCS/CTN), as printed, without the unit."
+        },
+        "quantity": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Total quantity on this line as printed in the quantity column, without the unit. Do not calculate it."
+        },
+        "unit": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Unit of measure for the quantity, such as PCS, SETS or PAIRS."
+        },
+        "net_weight": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Total net weight for this line exactly as printed, without the unit. Not the per-carton figure."
+        },
+        "gross_weight": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Total gross weight for this line exactly as printed, without the unit. Not the per-carton figure."
+        },
+        "carton_size": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Outside size of one carton, length x width x height, exactly as printed, such as 55x55x68."
+        },
+        "volume": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Total volume in cubic metres (CBM, M3) for this line exactly as printed, without the unit. Do not calculate it."
+        }
+      }
+    }
+  },
+  "properties": {
+    "packing_list_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The packing list number. If the list only quotes an invoice number as its reference, use that."
+    },
+    "packing_list_date": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The packing list date exactly as printed."
+    },
+    "invoice_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The commercial invoice number this packing list belongs to."
+    },
+    "po_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The buyer's purchase order number quoted on the packing list, such as PO-1042."
+    },
+    "seller_name": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Legal name of the seller, exporter or shipper issuing the packing list."
+    },
+    "buyer_name": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Legal name of the buyer or consignee."
+    },
+    "port_of_loading": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Port of loading."
+    },
+    "port_of_discharge": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Port of discharge or destination port."
+    },
+    "shipping_marks": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "The shipping marks printed on the cartons, exactly as printed, all lines joined with spaces."
+    },
+    "weight_unit": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Unit used in the weight columns, such as KGS or LBS."
+    },
+    "dimension_unit": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Unit used for the carton size, such as CM, MM or IN."
+    },
+    "line_items": {
+      "type": "array",
+      "instruction": "Every goods line on the packing list, in printed order. A line split into full cartons and one part carton is two lines. Do not include the totals row.",
+      "items": {
+        "$ref": "#/definitions/PackingLine"
+      }
+    },
+    "total_cartons": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Total number of cartons or packages from the totals row or the 'say total' sentence, as printed, digits only."
+    },
+    "total_quantity": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Total quantity from the totals row, as printed, without the unit."
+    },
+    "total_net_weight": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Total net weight from the totals row exactly as printed, without the unit."
+    },
+    "total_gross_weight": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Total gross weight from the totals row exactly as printed, without the unit."
+    },
+    "total_volume": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Total volume in cubic metres from the totals row exactly as printed, without the unit."
+    }
+  }
+}

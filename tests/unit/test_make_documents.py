@@ -33,9 +33,20 @@ def test_recorded_bda_output_matches_what_is_printed_on_the_invoices(tmp_path):
     import json
     from truemargin import bda
     made = {p.name: p for p in _script().main(str(tmp_path))}
-    for pdf, result in (("ci-fsly-260918.pdf", "ci_fsly_260918"), ("ci-dgbw-bw261107.pdf", "ci_dgbw_bw261107")):
+    for pdf, result in (("ci-fsly-260918.pdf", "ci_fsly_260918"), ("ci-dgbw-bw261107.pdf", "ci_dgbw_bw261107"),
+                        ("pl-fsly-260918.pdf", "pl_fsly_260918"), ("pl-dgbw-bw261107.pdf", "pl_dgbw_bw261107")):
         text = " ".join(PdfReader(made[pdf]).pages[0].extract_text().split())
         ex = bda.normalize(json.loads((ROOT / "tests" / "fixtures" / "bda" / f"{result}.result.json").read_text()))
         for f in ex.fields:
             if f.value and not f.value.startswith("****"):
                 assert " ".join(f.value.split()) in text, (pdf, f.path, f.value)
+
+
+def test_packing_lists_print_the_planted_problems_as_the_factory_wrote_them(tmp_path):
+    made = {p.name: p for p in _script().main(str(tmp_path))}
+    fsly = " ".join(PdfReader(made["pl-fsly-260918.pdf"]).pages[0].extract_text().split())
+    assert "241-259 LY-LP-2210" in fsly and "19 5 100 PCS" in fsly          # 19 cartons of 5 is not 100
+    assert "SAY TOTAL TWO HUNDRED AND FIFTY-NINE (259) CARTONS ONLY" in fsly
+    dgbw = " ".join(PdfReader(made["pl-dgbw-bw261107.pdf"]).pages[0].extract_text().split())
+    assert "600.0 693.4" in dgbw                                              # lines add up to 639.4
+    assert "33 BW-TH-15020" in dgbw and "1 8 8 PCS" in dgbw                   # the honest part carton

@@ -104,7 +104,59 @@ def day2(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2}
+def day3(bare: bool = False) -> Path:
+    d = Diagram("day03-packing-lists-cartons-and-cbm", 1500, 900, bare=bare)
+    d.title("TrueMargin day 3: packing lists, cartons and CBM",
+            "A second blueprint in the same BDA project, and checks that hold the invoice, the packing list and the container together")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 100, 1270, 630, "cloud")
+    d.vertex("Foshan Lianyi<br>Dongguan Brightway<br>email CI + PL", EXTERNAL, 10, 160, 160, 70, "factory")
+    d.client("buyer", "Buyer records<br>the forwarder's<br>booking", 60, 620)
+
+    d.icon("inbox", "Amazon S3 inbox<br>mail/ uploads/", "simple_storage_service", 260, 165)
+    d.icon("bus", "Amazon EventBridge<br>Object Created", "eventbridge", 430, 165)
+    d.icon("sfn", "AWS Step Functions<br>Map per document,<br>then CrossCheck", "step_functions", 610, 290)
+    d.icon("bda", "Bedrock Data Automation<br>2 blueprints: commercial<br>invoice, packing list", "bedrock", 840, 140)
+    d.icon("normalize", "Normalize Lambda<br>parser chosen by blueprint;<br>carton math, totals", "lambda", 840, 330)
+    d.icon("cross", "CrossCheck Lambda<br>invoice vs packing list,<br>load vs container", "lambda", 840, 500)
+    d.icon("aurora", "Aurora PostgreSQL<br>docs.packing_list,<br>docs.cross_check,<br>logistics.shipment", "aurora", 1250, 400)
+    d.icon("api", "API Gateway HTTP API<br>IAM auth<br>/shipments", "api_gateway", 300, 620)
+    d.icon("ship", "Shipment API Lambda<br>booking in, load report out", "lambda", 560, 620)
+
+    d.edge("factory", "inbox", "", "1")
+    d.edge("inbox", "bus", "", "2")
+    d.edge("bus", "sfn", "", "3", exit_=(0.5, 1), entry=(0, 0.5), points=[(460, 320)])
+    d.edge("sfn", "bda", "", "4", exit_=(0.5, 0), entry=(0, 0.5), points=[(640, 170)])
+    d.edge("sfn", "normalize", "", "5")
+    d.edge("sfn", "cross", "", "6", exit_=(0.5, 1), entry=(0, 0.5), points=[(640, 530)])
+    d.edge("normalize", "aurora", "lines in grams<br>and cm3", "7", exit_=(1, 0.5), entry=(0.5, 0),
+           points=[(1280, 360)], badge_at=-0.6)
+    d.edge("cross", "aurora", "verdicts replace<br>the last run", "8", exit_=(1, 0.5), entry=(0, 0.5),
+           points=[(1150, 530), (1150, 430)], badge_at=-0.6)
+    d.edge("buyer", "api", "", "9")
+    d.edge("api", "ship", "")
+    d.edge("ship", "aurora", "POST /shipments<br>GET /shipments/SHP-1042", "10", exit_=(1, 0.5), entry=(1, 0.5),
+           points=[(1420, 650), (1420, 430)], badge_at=-0.8)
+
+    d.note("<b>The cartons are the truth.</b> Foshan's packing list says 100 lamps,<br>"
+           "but 19 cartons x 5 = 95. The invoice bills 100. Two errors,<br>"
+           "one cause: the quantity was copied, not counted.",
+           30, 750, 470, 80)
+    d.note("<b>Totals are recomputed.</b> Dongguan's total gross weight<br>"
+           "693.4 kg is 639.4 with two digits swapped. The load<br>"
+           "check uses the lines, never the printed total.",
+           520, 750, 450, 80)
+    d.note("<b>Against the box.</b> 292 cartons, 4,489.9 kg, 57.017 CBM<br>"
+           "fit one 40HC at 84%, but the booking said 293 and 48 CBM.<br>"
+           "The forwarder gets the packing list figures before the B/L.",
+           990, 750, 470, 80)
+    d.note("<b>Steps</b>: 1 factory emails 2 S3 event 3 one execution per file 4 BDA picks the blueprint "
+           "5 parse and check each list 6 cross check after the Map 7 store with sources 8 store verdicts "
+           "9 buyer records the booking 10 load report",
+           30, 840, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

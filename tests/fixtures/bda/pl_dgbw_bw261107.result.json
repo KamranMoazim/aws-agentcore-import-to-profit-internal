@@ -1,0 +1,870 @@
+{
+ "matched_blueprint": {
+  "arn": "arn:aws:bedrock:us-east-1:111122223333:blueprint/packing-list",
+  "name": "truemargin-packing-list",
+  "confidence": 0.95
+ },
+ "document_class": {
+  "type": "Packing list"
+ },
+ "split_document": {
+  "page_indices": [
+   0
+  ]
+ },
+ "inference_result": {
+  "packing_list_number": "BW2026-1107-PL",
+  "packing_list_date": "2026/10/24",
+  "invoice_number": "BW2026-1107",
+  "po_number": "PO-1043",
+  "seller_name": "Dongguan Brightway Textiles Co., Ltd.",
+  "buyer_name": "Oakline Home Co.",
+  "port_of_loading": "Shenzhen",
+  "port_of_discharge": "Newark",
+  "shipping_marks": "OAKLINE / PO-1043 / NEWARK",
+  "weight_unit": "KGS",
+  "dimension_unit": "CM",
+  "line_items": [
+   {
+    "carton_numbers": "1-20",
+    "item_code": "BW-TH-13017",
+    "description": "Stonewashed linen throw 130x170 oatmeal",
+    "cartons": "20",
+    "units_per_carton": "20",
+    "quantity": "400",
+    "unit": "PCS",
+    "net_weight": "360.0",
+    "gross_weight": "384.0",
+    "carton_size": "60x40x45",
+    "volume": "2.160"
+   },
+   {
+    "carton_numbers": "21-32",
+    "item_code": "BW-TH-15020",
+    "description": "Stonewashed linen throw 150x200 oatmeal",
+    "cartons": "12",
+    "units_per_carton": "16",
+    "quantity": "192",
+    "unit": "PCS",
+    "net_weight": "230.4",
+    "gross_weight": "244.8",
+    "carton_size": "60x40x50",
+    "volume": "1.440"
+   },
+   {
+    "carton_numbers": "33",
+    "item_code": "BW-TH-15020",
+    "description": "Stonewashed linen throw 150x200 oatmeal",
+    "cartons": "1",
+    "units_per_carton": "8",
+    "quantity": "8",
+    "unit": "PCS",
+    "net_weight": "9.6",
+    "gross_weight": "10.6",
+    "carton_size": "60x40x50",
+    "volume": "0.120"
+   }
+  ],
+  "total_cartons": "33",
+  "total_quantity": "600",
+  "total_net_weight": "600.0",
+  "total_gross_weight": "693.4",
+  "total_volume": "3.720"
+ },
+ "explainability_info": [
+  {
+   "packing_list_number": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.62,
+       "top": 0.08
+      }
+     }
+    ],
+    "value": "BW2026-1107-PL"
+   },
+   "packing_list_date": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.62,
+       "top": 0.105
+      }
+     }
+    ],
+    "value": "2026/10/24"
+   },
+   "invoice_number": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.62,
+       "top": 0.13
+      }
+     }
+    ],
+    "value": "BW2026-1107"
+   },
+   "po_number": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.62,
+       "top": 0.155
+      }
+     }
+    ],
+    "value": "PO-1043"
+   },
+   "seller_name": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.18
+      }
+     }
+    ],
+    "value": "Dongguan Brightway Textiles Co., Ltd."
+   },
+   "buyer_name": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.205
+      }
+     }
+    ],
+    "value": "Oakline Home Co."
+   },
+   "port_of_loading": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.23
+      }
+     }
+    ],
+    "value": "Shenzhen"
+   },
+   "port_of_discharge": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.255
+      }
+     }
+    ],
+    "value": "Newark"
+   },
+   "shipping_marks": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.28
+      }
+     }
+    ],
+    "value": "OAKLINE / PO-1043 / NEWARK"
+   },
+   "weight_unit": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.305
+      }
+     }
+    ],
+    "value": "KGS"
+   },
+   "dimension_unit": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.33
+      }
+     }
+    ],
+    "value": "CM"
+   },
+   "line_items": [
+    {
+     "carton_numbers": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.04,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "1-20"
+     },
+     "item_code": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.125,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "BW-TH-13017"
+     },
+     "description": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.21,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "Stonewashed linen throw 130x170 oatmeal"
+     },
+     "cartons": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.295,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "20"
+     },
+     "units_per_carton": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.38,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "20"
+     },
+     "quantity": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.465,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "400"
+     },
+     "unit": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.55,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "PCS"
+     },
+     "net_weight": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.635,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "360.0"
+     },
+     "gross_weight": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.72,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "384.0"
+     },
+     "carton_size": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.805,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "60x40x45"
+     },
+     "volume": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.89,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "2.160"
+     }
+    },
+    {
+     "carton_numbers": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.04,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "21-32"
+     },
+     "item_code": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.125,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "BW-TH-15020"
+     },
+     "description": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.21,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "Stonewashed linen throw 150x200 oatmeal"
+     },
+     "cartons": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.295,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "12"
+     },
+     "units_per_carton": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.38,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "16"
+     },
+     "quantity": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.465,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "192"
+     },
+     "unit": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.55,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "PCS"
+     },
+     "net_weight": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.635,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "230.4"
+     },
+     "gross_weight": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.72,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "244.8"
+     },
+     "carton_size": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.805,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "60x40x50"
+     },
+     "volume": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.89,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "1.440"
+     }
+    },
+    {
+     "carton_numbers": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.04,
+         "top": 0.5
+        }
+       }
+      ],
+      "value": "33"
+     },
+     "item_code": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.125,
+         "top": 0.5
+        }
+       }
+      ],
+      "value": "BW-TH-15020"
+     },
+     "description": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.21,
+         "top": 0.5
+        }
+       }
+      ],
+      "value": "Stonewashed linen throw 150x200 oatmeal"
+     },
+     "cartons": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.295,
+         "top": 0.5
+        }
+       }
+      ],
+      "value": "1"
+     },
+     "units_per_carton": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.38,
+         "top": 0.5
+        }
+       }
+      ],
+      "value": "8"
+     },
+     "quantity": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.465,
+         "top": 0.5
+        }
+       }
+      ],
+      "value": "8"
+     },
+     "unit": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.55,
+         "top": 0.5
+        }
+       }
+      ],
+      "value": "PCS"
+     },
+     "net_weight": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.635,
+         "top": 0.5
+        }
+       }
+      ],
+      "value": "9.6"
+     },
+     "gross_weight": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.72,
+         "top": 0.5
+        }
+       }
+      ],
+      "value": "10.6"
+     },
+     "carton_size": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.805,
+         "top": 0.5
+        }
+       }
+      ],
+      "value": "60x40x50"
+     },
+     "volume": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.89,
+         "top": 0.5
+        }
+       }
+      ],
+      "value": "0.120"
+     }
+    }
+   ],
+   "total_cartons": {
+    "success": true,
+    "confidence": 0.95,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.7,
+       "top": 0.56
+      }
+     }
+    ],
+    "value": "33"
+   },
+   "total_quantity": {
+    "success": true,
+    "confidence": 0.95,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.7,
+       "top": 0.56
+      }
+     }
+    ],
+    "value": "600"
+   },
+   "total_net_weight": {
+    "success": true,
+    "confidence": 0.95,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.7,
+       "top": 0.56
+      }
+     }
+    ],
+    "value": "600.0"
+   },
+   "total_gross_weight": {
+    "success": true,
+    "confidence": 0.93,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.7,
+       "top": 0.56
+      }
+     }
+    ],
+    "value": "693.4"
+   },
+   "total_volume": {
+    "success": true,
+    "confidence": 0.95,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.7,
+       "top": 0.56
+      }
+     }
+    ],
+    "value": "3.720"
+   }
+  }
+ ]
+}

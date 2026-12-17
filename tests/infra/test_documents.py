@@ -32,10 +32,11 @@ def test_blueprint_is_the_file_in_the_repo():
         "Schema": bda.load_blueprint("commercial_invoice")})
 
 
-def test_project_uses_the_blueprint_and_keeps_bounding_boxes():
+def test_project_uses_the_blueprints_and_keeps_bounding_boxes():
     app_template().has_resource_properties("AWS::Bedrock::DataAutomationProject", {
         "ProjectName": "truemargin-documents",
-        "CustomOutputConfiguration": {"Blueprints": [Match.object_like({"BlueprintStage": "LIVE"})]},
+        "CustomOutputConfiguration": {"Blueprints": [Match.object_like({"BlueprintStage": "LIVE"}),
+                                                     Match.object_like({"BlueprintStage": "LIVE"})]},
         "StandardOutputConfiguration": {"Document": Match.object_like({
             "Extraction": {"Granularity": {"Types": ["PAGE", "ELEMENT"]}, "BoundingBox": {"State": "ENABLED"}}})},
     })
@@ -75,6 +76,7 @@ def stubs(statuses=("InProgress", "Success"), normalize=None, intake_docs=None):
         "CheckExtraction": check,
         "Normalize": normalize or (lambda item: {"documentId": item["documentId"], "status": "extracted", "checks": []}),
         "MarkFailed": failed,
+        "CrossCheck": lambda e: {"pos": {}, "shipments": {}},
     }
 
 
@@ -84,7 +86,8 @@ def test_new_invoice_is_extracted_then_normalized():
     out = asl.run(definition(), event(), tasks, trace=trace)
     assert out["results"] == [{"documentId": 7, "status": "extracted", "checks": []}]
     assert trace == ["Intake", "EachDocument", "AlreadySeen?", "StartExtraction", "WaitForBda", "CheckExtraction",
-                     "ExtractionDone?", "WaitForBda", "CheckExtraction", "ExtractionDone?", "Normalize", "Done"]
+                     "ExtractionDone?", "WaitForBda", "CheckExtraction", "ExtractionDone?", "Normalize", "CrossCheck",
+                     "Done"]
     # The poll step gets only the job, not the whole item.
     assert set(seen["check_inputs"][0]) == {"invocationArn", "attempts", "status"}
 

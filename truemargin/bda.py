@@ -23,7 +23,10 @@ BLUEPRINT_DIR = Path(__file__).resolve().parent / "blueprints"
 
 # Fields where a wrong read costs money; below this confidence a person checks them.
 CRITICAL = ("invoice_number", "po_number", "currency", "total_amount", "incoterm",
-            "quantity", "unit_price", "amount", "bank.")
+            "quantity", "unit_price", "amount", "bank.",
+            # packing lists (day 3): what the container plan, the B/L and the VGM are built from
+            "packing_list_number", "cartons", "units_per_carton", "net_weight", "gross_weight", "volume",
+            "total_cartons", "total_gross_weight", "total_volume")
 CRITICAL_MIN = 0.80
 OTHER_MIN = 0.60
 MASKED = ("bank.account_number",)

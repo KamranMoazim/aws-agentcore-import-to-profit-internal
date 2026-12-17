@@ -113,13 +113,7 @@ def save_invoice_extraction(db: Executor, document_id: int, ex: Extraction) -> d
             tx.execute("DELETE FROM docs.extracted_field WHERE document_id = :d", {"d": document_id})
             tx.execute("DELETE FROM docs.document_check WHERE document_id = :d", {"d": document_id})
             tx.execute("DELETE FROM docs.commercial_invoice WHERE document_id = :d", {"d": document_id})
-            for f in ex.fields:
-                tx.execute("""
-                    INSERT INTO docs.extracted_field (document_id, path, value, confidence, page, bbox, needs_review)
-                    VALUES (:d, :path, :value, :conf, :page, CAST(:bbox AS jsonb), :review)""",
-                    {"d": document_id, "path": f.path, "value": f.value,
-                     "conf": None if f.confidence is None else str(f.confidence),
-                     "page": f.page, "bbox": f.bbox.as_json() if f.bbox else None, "review": f.needs_review})
+            store_fields(tx, document_id, ex)
             if inv:
                 tx.execute("""
                     INSERT INTO docs.commercial_invoice (document_id, supplier_id, purchase_order_id, invoice_number,
@@ -139,17 +133,8 @@ def save_invoice_extraction(db: Executor, document_id: int, ex: Extraction) -> d
                          "hs": ln.hs_code, "origin": ln.origin, "qty": ln.quantity, "unit": ln.unit,
                          "price": ln.unit_price.minor, "amount": ln.amount.minor})
             status = "needs_review" if any(c.severity == "error" for c in checks) else "extracted"
-            for c in checks:
-                tx.execute("""
-                    INSERT INTO docs.document_check (document_id, code, severity, message, path)
-                    VALUES (:d, :code, :sev, :msg, :path)""",
-                    {"d": document_id, "code": c.code, "sev": c.severity, "msg": c.message, "path": c.path})
-            tx.execute("""
-                UPDATE docs.document SET status = :status, doc_class = :cls, blueprint = :bp,
-                       blueprint_confidence = :bpc, extracted_at = now(), error = NULL
-                WHERE id = :d""",
-                {"status": status, "cls": ex.document_class, "bp": ex.blueprint,
-                 "bpc": None if ex.blueprint_confidence is None else str(ex.blueprint_confidence), "d": document_id})
+            store_checks(tx, document_id, checks)
+            finish(tx, document_id, status, ex)
     except DatabaseError as e:
         if e.kind != "unique":
             raise
@@ -161,6 +146,33 @@ def save_invoice_extraction(db: Executor, document_id: int, ex: Extraction) -> d
             {"d": document_id, "msg": f"{inv.invoice_number} from this supplier is already on file under another file"})
         return {"documentId": document_id, "status": "needs_review", "checks": ["duplicate_invoice_number"]}
     return {"documentId": document_id, "status": status, "checks": [c.code for c in checks]}
+
+
+def store_fields(db: Executor, document_id: int, ex: Extraction) -> None:
+    for f in ex.fields:
+        db.execute("""
+            INSERT INTO docs.extracted_field (document_id, path, value, confidence, page, bbox, needs_review)
+            VALUES (:d, :path, :value, :conf, :page, CAST(:bbox AS jsonb), :review)""",
+            {"d": document_id, "path": f.path, "value": f.value,
+             "conf": None if f.confidence is None else str(f.confidence),
+             "page": f.page, "bbox": f.bbox.as_json() if f.bbox else None, "review": f.needs_review})
+
+
+def store_checks(db: Executor, document_id: int, checks: list) -> None:
+    for c in checks:
+        db.execute("""
+            INSERT INTO docs.document_check (document_id, code, severity, message, path)
+            VALUES (:d, :code, :sev, :msg, :path)""",
+            {"d": document_id, "code": c.code, "sev": c.severity, "msg": c.message, "path": c.path})
+
+
+def finish(db: Executor, document_id: int, status: str, ex: Extraction) -> None:
+    db.execute("""
+        UPDATE docs.document SET status = :status, doc_class = :cls, blueprint = :bp,
+               blueprint_confidence = :bpc, extracted_at = now(), error = NULL
+        WHERE id = :d""",
+        {"status": status, "cls": ex.document_class, "bp": ex.blueprint,
+         "bpc": None if ex.blueprint_confidence is None else str(ex.blueprint_confidence), "d": document_id})
 
 
 def _same_name(a: str, b: str) -> bool:

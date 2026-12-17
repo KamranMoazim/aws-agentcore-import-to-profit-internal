@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Generate the running example's paperwork as PDFs, the way a small importer receives it.
 
-Day 1 makes the two purchase orders, day 2 the two commercial invoices. Later days add packing lists,
-bill of lading, freight invoice, arrival notice and entry summary to the same registry.
+Day 1 makes the two purchase orders, day 2 the two commercial invoices, day 3 the two packing lists.
+Later days add the bill of lading, freight invoice, arrival notice and entry summary to the same registry.
 
     python3 scripts/make_documents.py docs/examples/shipment-1042
 """
@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 from reportlab.lib import colors
-from reportlab.lib.pagesizes import A4
+from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
@@ -154,11 +154,62 @@ def commercial_invoice(ci_file: str, out: Path) -> Path:
     return path
 
 
+def packing_list(pl_file: str, out: Path) -> Path:
+    """The factory's packing list: one row per carton range, weights and cubic metres per row.
+
+    Landscape, because a packing list has more columns than an invoice. Values are printed
+    exactly as the fixture has them, mistakes included: the running example's packing lists
+    carry the problems day 3's validators are meant to find.
+    """
+    pl = json.loads((EXAMPLE / pl_file).read_text())
+    path = out / pl["file"]
+    doc = SimpleDocTemplate(str(path), pagesize=landscape(A4), leftMargin=12 * mm, rightMargin=12 * mm,
+                            topMargin=10 * mm, bottomMargin=10 * mm, invariant=1,
+                            title=f"Packing list {pl['packing_list_number']}", author=pl["seller_name"])
+    wu, du = pl["weight_unit"], pl["dimension_unit"]
+    story = [
+        Paragraph(pl["seller_name"].upper(), TITLE),
+        Paragraph(pl["seller_address"], SMALL),
+        Spacer(1, 3 * mm),
+        Paragraph("<b>PACKING LIST</b>", STYLES["Heading2"]),
+        _grid([
+            [Paragraph(f"<b>Messrs / Consignee</b><br/>{pl['buyer_name']}<br/>{pl['buyer_address']}", SMALL),
+             Paragraph(f"<b>P/L No.:</b> {pl['packing_list_number']}<br/><b>Date:</b> {pl['packing_list_date']}"
+                       f"<br/><b>Invoice No.:</b> {pl['invoice_number']}<br/><b>Your order:</b> {pl['po_number']}", SMALL)],
+            [Paragraph(f"<b>Shipper / Exporter:</b> {pl['seller_name']}<br/>"
+                       f"<b>Port of loading:</b> {pl['port_of_loading']}", SMALL),
+             Paragraph(f"<b>Port of discharge:</b> {pl['port_of_discharge']}", SMALL)],
+        ], [140 * mm, 133 * mm], header=False),
+        Spacer(1, 3 * mm),
+    ]
+    rows = [["C/No.", "Item No.", "Description", "Ctns", "Pcs/Ctn", "Qty", "Unit",
+             f"N.W. ({wu})", f"G.W. ({wu})", f"Meas. ({du})", "CBM"]]
+    for li in pl["line_items"]:
+        rows.append([li["carton_numbers"], li["item_code"], Paragraph(li["description"], SMALL), li["cartons"],
+                     li["units_per_carton"], li["quantity"], li["unit"], li["net_weight"], li["gross_weight"],
+                     li["carton_size"], li["volume"]])
+    rows.append(["TOTAL", "", "", pl["total_cartons"], "", pl["total_quantity"], "", pl["total_net_weight"],
+                 pl["total_gross_weight"], "", pl["total_volume"]])
+    story.append(_grid(rows, [18 * mm, 24 * mm, 82 * mm, 14 * mm, 16 * mm, 14 * mm, 12 * mm, 22 * mm, 22 * mm,
+                              26 * mm, 23 * mm]))
+    story.append(Spacer(1, 3 * mm))
+    story.append(Paragraph(f"<b>{pl['say_total']}</b>", SMALL))
+    story.append(Spacer(1, 2 * mm))
+    story.append(Paragraph(f"<b>Shipping marks:</b> {pl['shipping_marks']}", SMALL))
+    story.append(Paragraph(pl["notes"], SMALL))
+    story.append(Spacer(1, 2 * mm))
+    story.append(Paragraph("(Sample document for TrueMargin; fictional companies.)", SMALL))
+    doc.build(story)
+    return path
+
+
 DOCUMENTS = [
     ("PO-1042 purchase order", lambda out: purchase_order("po_1042.json", out)),
     ("PO-1043 purchase order", lambda out: purchase_order("po_1043.json", out)),
     ("Foshan commercial invoice (USD)", lambda out: commercial_invoice("ci_fsly_260918.json", out)),
     ("Dongguan commercial invoice (CNY)", lambda out: commercial_invoice("ci_dgbw_bw261107.json", out)),
+    ("Foshan packing list", lambda out: packing_list("pl_fsly_260918.json", out)),
+    ("Dongguan packing list", lambda out: packing_list("pl_dgbw_bw261107.json", out)),
 ]
 
 

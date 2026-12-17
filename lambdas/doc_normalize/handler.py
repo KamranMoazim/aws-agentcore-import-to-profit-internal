@@ -2,15 +2,21 @@
 
 BDA writes ``job_metadata.json``; it points at one ``custom_output/<n>/result.json`` per
 segment. A document that matched no blueprint is not an error in BDA's eyes, but it is for
-us: it goes to a person.
+us: it goes to a person. The blueprint BDA matched decides which parser reads it: the
+commercial invoice (day 2) or the packing list (day 3).
 """
 from __future__ import annotations
 
 import json
 
-from db import documents_repo
+from db import documents_repo, packing_repo
 from db.runtime import data_api_from_env, split_s3_uri
 from truemargin import bda
+
+SAVERS = {
+    "truemargin-commercial-invoice": documents_repo.save_invoice_extraction,
+    "truemargin-packing-list": packing_repo.save_packing_list_extraction,
+}
 
 _db = None
 _s3 = None
@@ -45,7 +51,11 @@ def handler(event, _context=None):
         documents_repo.mark(db, doc_id, "needs_review", error="no blueprint matched this document")
         return {"documentId": doc_id, "status": "needs_review", "checks": ["no_blueprint_match"]}
     extraction = bda.normalize(_read_json(matched[0]))
-    summary = documents_repo.save_invoice_extraction(db, doc_id, extraction)
+    save = SAVERS.get(extraction.blueprint or "")
+    if save is None:
+        documents_repo.mark(db, doc_id, "needs_review", error=f"no parser for blueprint {extraction.blueprint!r}")
+        return {"documentId": doc_id, "status": "needs_review", "checks": ["unknown_blueprint"]}
+    summary = save(db, doc_id, extraction)
     if len(matched) > 1:
         summary["checks"].append("more_than_one_document_in_file")
     return summary

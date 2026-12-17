@@ -1,0 +1,679 @@
+{
+ "matched_blueprint": {
+  "arn": "arn:aws:bedrock:us-east-1:111122223333:blueprint/packing-list",
+  "name": "truemargin-packing-list",
+  "confidence": 0.95
+ },
+ "document_class": {
+  "type": "Packing list"
+ },
+ "split_document": {
+  "page_indices": [
+   0
+  ]
+ },
+ "inference_result": {
+  "packing_list_number": "LY-PL-260918",
+  "packing_list_date": "Oct. 18, 2026",
+  "invoice_number": "LY-CI-260918",
+  "po_number": "PO-1042",
+  "seller_name": "Foshan Lianyi Furniture Co., Ltd.",
+  "buyer_name": "Oakline Home Co.",
+  "port_of_loading": "Yantian, China",
+  "port_of_discharge": "New York / Newark, USA",
+  "shipping_marks": "OAKLINE / PO-1042 / NEWARK / C/NO. 1-UP",
+  "weight_unit": "KGS",
+  "dimension_unit": "CM",
+  "line_items": [
+   {
+    "carton_numbers": "1-240",
+    "item_code": "LY-ST-0458",
+    "description": "Solid oak side table 45x45x58cm natural lacquer",
+    "cartons": "240",
+    "units_per_carton": "1",
+    "quantity": "240",
+    "unit": "PCS",
+    "net_weight": "2,880.0",
+    "gross_weight": "3,480.0",
+    "carton_size": "55x55x68",
+    "volume": "49.440"
+   },
+   {
+    "carton_numbers": "241-259",
+    "item_code": "LY-LP-2210",
+    "description": "Ceramic table lamp sage glaze, linen shade, US plug",
+    "cartons": "19",
+    "units_per_carton": "5",
+    "quantity": "100",
+    "unit": "PCS",
+    "net_weight": "304.0",
+    "gross_weight": "370.5",
+    "carton_size": "75x45x60",
+    "volume": "3.857"
+   }
+  ],
+  "total_cartons": "259",
+  "total_quantity": "340",
+  "total_net_weight": "3,184.0",
+  "total_gross_weight": "3,850.5",
+  "total_volume": "53.297"
+ },
+ "explainability_info": [
+  {
+   "packing_list_number": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.62,
+       "top": 0.08
+      }
+     }
+    ],
+    "value": "LY-PL-260918"
+   },
+   "packing_list_date": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.62,
+       "top": 0.105
+      }
+     }
+    ],
+    "value": "Oct. 18, 2026"
+   },
+   "invoice_number": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.62,
+       "top": 0.13
+      }
+     }
+    ],
+    "value": "LY-CI-260918"
+   },
+   "po_number": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.62,
+       "top": 0.155
+      }
+     }
+    ],
+    "value": "PO-1042"
+   },
+   "seller_name": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.18
+      }
+     }
+    ],
+    "value": "Foshan Lianyi Furniture Co., Ltd."
+   },
+   "buyer_name": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.205
+      }
+     }
+    ],
+    "value": "Oakline Home Co."
+   },
+   "port_of_loading": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.23
+      }
+     }
+    ],
+    "value": "Yantian, China"
+   },
+   "port_of_discharge": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.255
+      }
+     }
+    ],
+    "value": "New York / Newark, USA"
+   },
+   "shipping_marks": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.28
+      }
+     }
+    ],
+    "value": "OAKLINE / PO-1042 / NEWARK / C/NO. 1-UP"
+   },
+   "weight_unit": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.305
+      }
+     }
+    ],
+    "value": "KGS"
+   },
+   "dimension_unit": {
+    "success": true,
+    "confidence": 0.96,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.08,
+       "top": 0.33
+      }
+     }
+    ],
+    "value": "CM"
+   },
+   "line_items": [
+    {
+     "carton_numbers": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.04,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "1-240"
+     },
+     "item_code": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.125,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "LY-ST-0458"
+     },
+     "description": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.21,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "Solid oak side table 45x45x58cm natural lacquer"
+     },
+     "cartons": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.295,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "240"
+     },
+     "units_per_carton": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.38,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "1"
+     },
+     "quantity": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.465,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "240"
+     },
+     "unit": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.55,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "PCS"
+     },
+     "net_weight": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.635,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "2,880.0"
+     },
+     "gross_weight": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.72,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "3,480.0"
+     },
+     "carton_size": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.805,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "55x55x68"
+     },
+     "volume": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.89,
+         "top": 0.42
+        }
+       }
+      ],
+      "value": "49.440"
+     }
+    },
+    {
+     "carton_numbers": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.04,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "241-259"
+     },
+     "item_code": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.125,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "LY-LP-2210"
+     },
+     "description": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.21,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "Ceramic table lamp sage glaze, linen shade, US plug"
+     },
+     "cartons": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.295,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "19"
+     },
+     "units_per_carton": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.38,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "5"
+     },
+     "quantity": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.465,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "100"
+     },
+     "unit": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.55,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "PCS"
+     },
+     "net_weight": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.635,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "304.0"
+     },
+     "gross_weight": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.72,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "370.5"
+     },
+     "carton_size": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.805,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "75x45x60"
+     },
+     "volume": {
+      "success": true,
+      "confidence": 0.95,
+      "geometry": [
+       {
+        "page": 1,
+        "boundingBox": {
+         "width": 0.18,
+         "height": 0.016,
+         "left": 0.89,
+         "top": 0.46
+        }
+       }
+      ],
+      "value": "3.857"
+     }
+    }
+   ],
+   "total_cartons": {
+    "success": true,
+    "confidence": 0.95,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.7,
+       "top": 0.52
+      }
+     }
+    ],
+    "value": "259"
+   },
+   "total_quantity": {
+    "success": true,
+    "confidence": 0.95,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.7,
+       "top": 0.52
+      }
+     }
+    ],
+    "value": "340"
+   },
+   "total_net_weight": {
+    "success": true,
+    "confidence": 0.95,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.7,
+       "top": 0.52
+      }
+     }
+    ],
+    "value": "3,184.0"
+   },
+   "total_gross_weight": {
+    "success": true,
+    "confidence": 0.95,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.7,
+       "top": 0.52
+      }
+     }
+    ],
+    "value": "3,850.5"
+   },
+   "total_volume": {
+    "success": true,
+    "confidence": 0.95,
+    "geometry": [
+     {
+      "page": 1,
+      "boundingBox": {
+       "width": 0.18,
+       "height": 0.016,
+       "left": 0.7,
+       "top": 0.52
+      }
+     }
+    ],
+    "value": "53.297"
+   }
+  }
+ ]
+}

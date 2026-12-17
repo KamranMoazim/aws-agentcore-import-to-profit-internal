@@ -1,0 +1,51 @@
+{
+  "file": "pl-fsly-260918.pdf",
+  "packing_list_number": "LY-PL-260918",
+  "packing_list_date": "Oct. 18, 2026",
+  "invoice_number": "LY-CI-260918",
+  "po_number": "PO-1042",
+  "seller_name": "Foshan Lianyi Furniture Co., Ltd.",
+  "seller_address": "No. 18 Lecong Avenue, Shunde District, Foshan, Guangdong, China",
+  "buyer_name": "Oakline Home Co.",
+  "buyer_address": "410 Harbor Way, Newark, NJ 07114, USA",
+  "port_of_loading": "Yantian, China",
+  "port_of_discharge": "New York / Newark, USA",
+  "shipping_marks": "OAKLINE / PO-1042 / NEWARK / C/NO. 1-UP",
+  "weight_unit": "KGS",
+  "dimension_unit": "CM",
+  "line_items": [
+    {
+      "carton_numbers": "1-240",
+      "item_code": "LY-ST-0458",
+      "description": "Solid oak side table 45x45x58cm natural lacquer",
+      "cartons": "240",
+      "units_per_carton": "1",
+      "quantity": "240",
+      "unit": "PCS",
+      "net_weight": "2,880.0",
+      "gross_weight": "3,480.0",
+      "carton_size": "55x55x68",
+      "volume": "49.440"
+    },
+    {
+      "carton_numbers": "241-259",
+      "item_code": "LY-LP-2210",
+      "description": "Ceramic table lamp sage glaze, linen shade, US plug",
+      "cartons": "19",
+      "units_per_carton": "5",
+      "quantity": "100",
+      "unit": "PCS",
+      "net_weight": "304.0",
+      "gross_weight": "370.5",
+      "carton_size": "75x45x60",
+      "volume": "3.857"
+    }
+  ],
+  "total_cartons": "259",
+  "total_quantity": "340",
+  "total_net_weight": "3,184.0",
+  "total_gross_weight": "3,850.5",
+  "total_volume": "53.297",
+  "say_total": "SAY TOTAL TWO HUNDRED AND FIFTY-NINE (259) CARTONS ONLY",
+  "notes": "Lamps packed 5 inner boxes per master carton. Tables shipped assembled, 1 per carton."
+}

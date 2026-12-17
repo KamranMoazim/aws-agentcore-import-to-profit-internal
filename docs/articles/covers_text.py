@@ -29,4 +29,18 @@ COVERS = {
                             "Account number cut to last 4"]),
         ],
     },
+    3: {
+        "subtitle": "The packing list is where the container's truth lives.",
+        "panels": [
+            ("Domain", ["19 cartons x 5 is 95, not 100",
+                        "Gross, net, CBM, carton numbers",
+                        "40HC: 76 CBM inside, ~68 loads"]),
+            ("AWS", ["2nd BDA blueprint, same project",
+                     "CrossCheck step after the Map",
+                     "Shipment API: booking vs load"]),
+            ("Guardrails", ["Grams and cm3, never floats",
+                            "Totals recomputed from lines",
+                            "Any order, same verdict"]),
+        ],
+    },
 }

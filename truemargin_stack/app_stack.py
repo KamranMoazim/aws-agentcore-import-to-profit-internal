@@ -1,4 +1,5 @@
-"""App stack: document inbox, schema migrations, the PO API (day 1) and the document pipeline (day 2)."""
+"""App stack: document inbox, schema migrations, the PO API (day 1), the document pipeline (day 2),
+and the shipment API with packing list checks (day 3)."""
 from __future__ import annotations
 
 from aws_cdk import CustomResource, Duration, RemovalPolicy, Stack
@@ -84,8 +85,16 @@ class AppStack(Stack):
             self, "Documents", inbox=self.inbox, fn=fn,
             inbox_domain=self.node.try_get_context("inbox_domain"),
             bda_profile=self.node.try_get_context("bda_profile") or "us.data-automation-v1")
-        for f in (self.documents.intake, self.documents.start, self.documents.fail, self.documents.normalize):
+        for f in (self.documents.intake, self.documents.start, self.documents.fail, self.documents.normalize,
+                  self.documents.crosscheck):
             f.node.add_dependency(self.schema)
+
+        # Day 3: the forwarder's booking, and the load check of every packing list against it.
+        ship_fn = fn("ShipmentApi", "shipment_api", timeout_s=30)
+        ship_fn.node.add_dependency(self.schema)
+        ship_int = integ.HttpLambdaIntegration("ShipmentIntegration", ship_fn)
+        self.api.add_routes(path="/shipments", methods=[apigw.HttpMethod.POST], integration=ship_int)
+        self.api.add_routes(path="/shipments/{shipmentRef}", methods=[apigw.HttpMethod.GET], integration=ship_int)
 
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:
