@@ -87,7 +87,10 @@ def _overlay(tmp_path: Path, agent: str, outputs: dict) -> Path:
 
 def test_the_average_and_the_per_agent_floor_both_bite(tmp_path):
     rec = json.loads(gate.recording_path(gate.RECORDINGS, PINS.model_for("triage"), "triage").read_text())["outputs"]
-    lazy = {cid: {**out, "text": ""} for cid, out in rec.items() if cid in ("TR-01", "TR-02", "TR-03")}
+    # the agent says nothing and proposes nothing
+    lazy = {cid: {"reply": {**out["reply"], "text": ""},
+                  "tool_calls": [c for c in out["tool_calls"] if c["name"] != "propose_resolution"]}
+            for cid, out in rec.items() if cid in ("TR-01", "TR-02", "TR-03")}
     r = gate.run(CASES, PINS, GATE, overlay=_overlay(tmp_path, "triage", lazy))
     assert r.exit_code == gate.BELOW_GATE
     assert r.per_agent["triage"] == pytest.approx(0.6)

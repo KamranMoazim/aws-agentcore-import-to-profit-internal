@@ -115,6 +115,7 @@ def test_the_rules_lambda_is_small_and_knows_the_runtimes():
     p = f["Properties"]
     assert p["Architectures"] == ["arm64"] and p["Timeout"] == 30 and "VpcConfig" not in p
     assert json.loads(p["Environment"]["Variables"]["RUNTIME_AGENTS"]) == {"truemargin_delay_impact": "delay_impact",
+                                                                                "truemargin_supplier_comms": "supplier_comms",
                                                                                 "truemargin_triage": "triage"}
     acts = actions(statements(role_id_of(f)))
     assert acts <= {"logs:CreateLogStream", "logs:PutLogEvents"}, acts
@@ -140,7 +141,8 @@ def test_online_evaluation_samples_every_live_session_of_the_built_agents():
     p = on["Properties"]
     assert p["DataSourceConfig"]["CloudWatchLogs"] == {"LogGroupNames": ["aws/spans"],
                                                         "ServiceNames": ["truemargin_delay_impact.DEFAULT",
-                                                                                         "truemargin_triage.DEFAULT"]}
+                                                                         "truemargin_supplier_comms.DEFAULT",
+                                                                         "truemargin_triage.DEFAULT"]}
     assert p["Rule"]["SamplingConfig"]["SamplingPercentage"] == 100 and p["ExecutionStatus"] == "ENABLED"
     ids = [e["EvaluatorId"] for e in p["Evaluators"]]
     assert ids[:3] == list(BUILTIN_EVALUATORS)

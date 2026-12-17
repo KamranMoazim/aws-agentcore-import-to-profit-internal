@@ -17,7 +17,7 @@
       "day": 25,
       "model_id": "us.anthropic.claude-sonnet-5",
       "runtime_name": "truemargin_supplier_comms",
-      "built": false
+      "built": true
     },
     "delay_impact": {
       "day": 7,

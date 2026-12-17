@@ -115,6 +115,8 @@ def problems(case: Case, planned_keys: set[str] | None = None) -> list[str]:
         p.append(f"resolutions {bad} are not allowed for {t.code}")
     if case.agent == "triage":
         p += _day22_problems(case)
+    if case.agent == "supplier_comms":
+        p += _day25_problems(case)
     missing = [r for r in x.must_cite if r not in case.evidence_refs]
     if missing:
         p.append(f"must_cite {missing} was never given to the agent")
@@ -158,4 +160,26 @@ def _day22_problems(case: Case) -> list[str]:
     held = [r for r in case.expected.resolution_in if r in triage_tools.NOT_PROPOSABLE]
     if held:
         p.append(f"day 22's agent may not propose {held}; only a person records those")
+    payload = case.input.get("payload") or {}
+    if not isinstance(payload.get("exceptionId"), int) or isinstance(payload.get("exceptionId"), bool):
+        p.append("a triage case needs the runtime's payload: {exceptionId, supplierCode}")
+    return p
+
+
+def _day25_problems(case: Case) -> list[str]:
+    """Comms cases are what day 25's API would really send the agent: a letter that fits the exception."""
+    from truemargin.comms import letters
+    p = []
+    payload = case.input.get("payload") or {}
+    if not isinstance(payload.get("exceptionId"), int) or isinstance(payload.get("exceptionId"), bool):
+        p.append("a comms case needs the runtime's payload: {exceptionId, kind}")
+    kind = payload.get("kind")
+    if kind not in letters.KINDS:
+        return p + [f"{kind!r} is not a letter day 25 writes ({', '.join(letters.KINDS)})"]
+    if case.exception_type not in letters.KINDS[kind].exception_types:
+        p.append(f"the comms API refuses a {kind} for {case.exception_type}: the agent would never see this case")
+    facts = case.input.get("facts")
+    if facts is not None and letters.missing_facts(kind, facts):
+        p.append(f"the API asks the agent only once the facts are complete; missing "
+                 f"{letters.missing_facts(kind, facts)}")
     return p

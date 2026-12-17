@@ -91,4 +91,7 @@ def prompt_fingerprint(agent: str, pins: Pins) -> str:
     if agent == "triage":
         from truemargin.triage.agent_contract import SYSTEM_PROMPT
         return "sha256:" + hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:16]
+    if agent == "supplier_comms":
+        from truemargin.comms.agent_contract import SYSTEM_PROMPT
+        return "sha256:" + hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:16]
     return f"interface:day{pin.day:02d}"

@@ -8,7 +8,9 @@ import pytest
 
 from integrations import titan
 from truemargin.evals import models
+from truemargin.comms import agent_contract as comms_contract
 from truemargin.triage import agent_contract
+from truemargin_stack import comms as comms_stack
 from truemargin_stack import delays
 from truemargin_stack import triage as triage_stack
 
@@ -55,9 +57,11 @@ def test_no_context_override_can_swap_the_agent_model_at_deploy():
 
 
 def test_only_built_agents_have_live_runtimes():
-    assert PINS.runtime_agents() == {"truemargin_delay_impact": "delay_impact", "truemargin_triage": "triage"}
+    assert PINS.runtime_agents() == {"truemargin_delay_impact": "delay_impact", "truemargin_triage": "triage",
+                                     "truemargin_supplier_comms": "supplier_comms"}
     assert delays.RUNTIME_NAME == PINS.agents["delay_impact"].runtime_name
     assert triage_stack.RUNTIME_NAME == PINS.agents["triage"].runtime_name
+    assert comms_stack.RUNTIME_NAME == PINS.agents["supplier_comms"].runtime_name
 
 
 def test_the_triage_agent_runs_the_pinned_model_unless_context_overrides_it():
@@ -71,7 +75,9 @@ def test_prompt_fingerprints_track_the_real_prompt_or_the_interface():
     assert models.prompt_fingerprint("delay_impact", PINS).startswith("sha256:")
     assert models.prompt_fingerprint("triage", PINS) == "sha256:" + hashlib.sha256(
         agent_contract.SYSTEM_PROMPT.encode()).hexdigest()[:16]
-    assert models.prompt_fingerprint("supplier_comms", PINS) == "interface:day25"
+    assert models.prompt_fingerprint("supplier_comms", PINS) == "sha256:" + hashlib.sha256(
+        comms_contract.SYSTEM_PROMPT.encode()).hexdigest()[:16]
+    assert models.prompt_fingerprint("document_reviewer", PINS) == "interface:day05"
 
 
 def test_gate_thresholds_are_sane(tmp_path):

@@ -2,7 +2,7 @@
 """Record the eval set against a deployed agent, so the gate can score it (day 27).
 
 Not run in this build: nothing is deployed. Once an agent's runtime exists (day 7's delay-impact
-agent today; days 5, 22 and 25 when they land):
+agent; day 5's reviewer once its contract is met):
 
     AGENT_RUNTIME_ARN=arn:aws:bedrock-agentcore:...:runtime/truemargin_delay_impact-... \
         python3 scripts/live_evals.py --agent delay_impact [--judge]
@@ -17,10 +17,13 @@ score under "advisory": the judge advises the reviewer, the code checks decide t
 The payload contract for agents that are interfaces today: {"case_id", "input"} in, and
 {"text", "tool_calls", "proposal", "draft"} out, the shape the recordings use.
 
-Day 22's triage agent is real and takes {"exceptionId", "supplierCode"}: it reads its evidence through
-the Gateway from the database, and its proposal lands in a decision record, not in its answer. So it
-is not recorded here yet: recording it means seeding each case's exception, invoking it, and reading
-the tool calls from its spans and the proposal from its decision record. Not built; [confirm].
+Day 22's triage agent and day 25's supplier comms agent are real. They take the payload in each case's
+input ({"exceptionId", "supplierCode"} and {"exceptionId", "kind"}), read their evidence through the
+Gateway from the database, and act through tools: a proposal, a settlement or a stored draft. Their
+recordings are the runtime's reply plus every tool call with its input and result
+(truemargin/evals/transcripts.py). So they are not recorded here yet: recording one means seeding the
+case's exception, invoking the runtime, and reading each tool call's input and result from the
+session's spans. Not built; [confirm] the span attributes that carry them.
 """
 from __future__ import annotations
 
@@ -72,9 +75,9 @@ def main() -> None:
     ap.add_argument("--judge", action="store_true")
     a = ap.parse_args()
     pins = models.load()
-    if a.agent == "triage":
-        sys.exit("triage is recorded from day 22's decision records and spans, which this script does not "
-                 "do yet; see the docstring")
+    if a.agent in ("triage", "supplier_comms"):
+        sys.exit(f"{a.agent} is recorded from a seeded database and its tool calls in the spans, which this "
+                 "script does not do yet; see the docstring")
     runtime_arn = os.environ["AGENT_RUNTIME_ARN"]
     rt = boto3.client("bedrock-agentcore")
     outputs, advisory = {}, {}

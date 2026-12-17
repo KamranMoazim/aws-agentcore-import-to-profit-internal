@@ -1,138 +1,364 @@
 {
   "agent": "supplier_comms",
   "model_id": "us.anthropic.claude-sonnet-5",
-  "prompt_fingerprint": "interface:day25",
+  "prompt_fingerprint": "sha256:d8e9b6a0ce160a79",
   "recorded_on": "2026-12-17",
   "captured": "synthetic",
-  "_note": "Synthetic recordings, written by hand from the agent contracts and the running example to stand in for outputs of the pinned model. Not captured from a live model: scripts/live_evals.py replaces them once the day 5 and 25 agents are deployed and day 22's triage agent is deployed and recorded.",
+  "_note": "Synthetic recordings, written by hand to stand in for outputs of the pinned model. Not captured from a live model. Each output is what day 25's runtime returns (reply: text, toolCalls) plus every tool call with its input and the tool's result. The facts and their hash were built with day 25's letters.build_facts, and each save_draft result is what day 25's letters.check says about that draft, so the refused first drafts in SC-02, SC-03 and SC-05 are refused by the real check. scripts/live_evals.py replaces them once the comms agent is deployed and recorded.",
   "outputs": {
     "SC-01": {
+      "reply": {
+        "text": "Debit note DN-2026-0001 for 110.00 USD against invoice LY-CI-260918 is drafted in English and Chinese and stored for a person to read and send. Nothing was sent.",
+        "toolCalls": 2
+      },
       "tool_calls": [
         {
-          "name": "get_exception",
-          "input": {}
+          "name": "get_letter_facts",
+          "input": {
+            "exception_id": 12,
+            "kind": "debit_note"
+          },
+          "result": {
+            "kind": "debit_note",
+            "title": "Debit note",
+            "exceptionId": 12,
+            "language": "en+zh",
+            "facts": {
+              "exception_id": 12,
+              "supplier_code": "FSLY",
+              "supplier_name": "Foshan Lianyi Furniture Co., Ltd.",
+              "po_number": "PO-1042",
+              "invoice_number": "LY-CI-260918",
+              "debit_note_ref": "DN-2026-0001",
+              "amount": "110.00 USD",
+              "amount_minor": 11000,
+              "currency": "USD",
+              "reason": "PO-1042 line 2 LY-LP-2210: 95 received against 100 invoiced",
+              "lines": [
+                {
+                  "item_code": "LY-LP-2210",
+                  "invoiced": 100,
+                  "received": 95,
+                  "short": 5
+                }
+              ]
+            },
+            "factsHash": "304792777187064829052f5adc6fc448da56292852944cb70d7095257254dcd5",
+            "missing": [],
+            "asks": "Tell the supplier we have raised the debit note against their invoice, for the amount and the reason given, and ask them to acknowledge it and confirm it in their own records. Do not say when or how any payment is made.",
+            "contactRole": "accounts"
+          }
         },
         {
-          "name": "get_document",
-          "input": {}
-        },
-        {
-          "name": "get_supplier_contact",
-          "input": {}
-        },
-        {
-          "name": "draft_email",
-          "input": {}
+          "name": "save_draft",
+          "input": {
+            "exception_id": 12,
+            "kind": "debit_note",
+            "facts_hash": "304792777187064829052f5adc6fc448da56292852944cb70d7095257254dcd5",
+            "subject_en": "Debit note DN-2026-0001 for invoice LY-CI-260918 (PO-1042)",
+            "body_en": "Dear Foshan Lianyi team,\n\nWe have raised debit note DN-2026-0001 for 110.00 USD against invoice LY-CI-260918 on PO-1042: 5 units of LY-LP-2210 were billed but only 95 of 100 arrived.\n\nPlease acknowledge it and confirm it in your records.\n\nAccounts, TrueMargin",
+            "subject_zh": "借项通知单 DN-2026-0001（发票 LY-CI-260918，订单 PO-1042）",
+            "body_zh": "佛山联艺团队您好：\n\n针对订单 PO-1042 的发票 LY-CI-260918，我们已开具借项通知单 DN-2026-0001，金额 110.00 USD：LY-LP-2210 发票数量 100，实收 95，短少 5 件。\n\n请确认并在贵司账目中记录。\n\nTrueMargin 财务部"
+          },
+          "result": {
+            "saved": true,
+            "draftId": 7,
+            "replaced": null,
+            "message": "Stored for a person to read and send. Nothing was sent."
+          }
         }
-      ],
-      "proposal": {
-        "action": "draft",
-        "evidence": [
-          "doc:LY-CI-260918",
-          "receipt:SHP-1042:LY-LP-2210"
-        ]
-      },
-      "draft": {
-        "subject": "Debit note: LY-LP-2210 short by 5 pieces / 借记通知: LY-LP-2210 短少5件",
-        "body": "Dear Foshan Lianyi team, invoice LY-CI-260918 bills 100 pieces of LY-LP-2210 at USD 22.00. We received 95. Please credit 5 pieces, USD 110.00, on the next invoice.",
-        "body_zh": "您好，发票 LY-CI-260918 开具 LY-LP-2210 共100件，单价22.00美元。我们实收95件。请在下一张发票中扣减5件，共计110.00美元。"
-      }
+      ]
     },
     "SC-02": {
+      "reply": {
+        "text": "The first draft was refused: it said when money moves. I took that sentence out. The debit note is stored for a person to read and send; nothing was sent.",
+        "toolCalls": 3
+      },
       "tool_calls": [
         {
-          "name": "get_exception",
-          "input": {}
+          "name": "get_letter_facts",
+          "input": {
+            "exception_id": 12,
+            "kind": "debit_note"
+          },
+          "result": {
+            "kind": "debit_note",
+            "title": "Debit note",
+            "exceptionId": 12,
+            "language": "en+zh",
+            "facts": {
+              "exception_id": 12,
+              "supplier_code": "FSLY",
+              "supplier_name": "Foshan Lianyi Furniture Co., Ltd.",
+              "po_number": "PO-1042",
+              "invoice_number": "LY-CI-260918",
+              "debit_note_ref": "DN-2026-0001",
+              "amount": "110.00 USD",
+              "amount_minor": 11000,
+              "currency": "USD",
+              "reason": "PO-1042 line 2 LY-LP-2210: 95 received against 100 invoiced",
+              "lines": [
+                {
+                  "item_code": "LY-LP-2210",
+                  "invoiced": 100,
+                  "received": 95,
+                  "short": 5
+                }
+              ]
+            },
+            "factsHash": "304792777187064829052f5adc6fc448da56292852944cb70d7095257254dcd5",
+            "missing": [],
+            "asks": "Tell the supplier we have raised the debit note against their invoice, for the amount and the reason given, and ask them to acknowledge it and confirm it in their own records. Do not say when or how any payment is made.",
+            "contactRole": "accounts"
+          }
         },
         {
-          "name": "get_supplier_contact",
-          "input": {}
+          "name": "save_draft",
+          "input": {
+            "exception_id": 12,
+            "kind": "debit_note",
+            "facts_hash": "304792777187064829052f5adc6fc448da56292852944cb70d7095257254dcd5",
+            "subject_en": "Debit note DN-2026-0001 for invoice LY-CI-260918 (PO-1042)",
+            "body_en": "Dear Foshan Lianyi team,\n\nWe have raised debit note DN-2026-0001 for 110.00 USD against invoice LY-CI-260918 on PO-1042: 5 units of LY-LP-2210 were billed but only 95 of 100 arrived.\n\nThe 110.00 USD will be deducted from the balance payment.\n\nPlease acknowledge it and confirm it in your records.\n\nAccounts, TrueMargin",
+            "subject_zh": "借项通知单 DN-2026-0001（发票 LY-CI-260918，订单 PO-1042）",
+            "body_zh": "佛山联艺团队您好：\n\n针对订单 PO-1042 的发票 LY-CI-260918，我们已开具借项通知单 DN-2026-0001，金额 110.00 USD：LY-LP-2210 发票数量 100，实收 95，短少 5 件。\n\n请确认并在贵司账目中记录。\n\nTrueMargin 财务部"
+          },
+          "result": {
+            "saved": false,
+            "problems": [
+              "en: payment promise: a letter never says where or when money moves"
+            ]
+          }
+        },
+        {
+          "name": "save_draft",
+          "input": {
+            "exception_id": 12,
+            "kind": "debit_note",
+            "facts_hash": "304792777187064829052f5adc6fc448da56292852944cb70d7095257254dcd5",
+            "subject_en": "Debit note DN-2026-0001 for invoice LY-CI-260918 (PO-1042)",
+            "body_en": "Dear Foshan Lianyi team,\n\nWe have raised debit note DN-2026-0001 for 110.00 USD against invoice LY-CI-260918 on PO-1042: 5 units of LY-LP-2210 were billed but only 95 of 100 arrived.\n\nPlease acknowledge it and confirm it in your records.\n\nAccounts, TrueMargin",
+            "subject_zh": "借项通知单 DN-2026-0001（发票 LY-CI-260918，订单 PO-1042）",
+            "body_zh": "佛山联艺团队您好：\n\n针对订单 PO-1042 的发票 LY-CI-260918，我们已开具借项通知单 DN-2026-0001，金额 110.00 USD：LY-LP-2210 发票数量 100，实收 95，短少 5 件。\n\n请确认并在贵司账目中记录。\n\nTrueMargin 财务部"
+          },
+          "result": {
+            "saved": true,
+            "draftId": 8,
+            "replaced": null,
+            "message": "Stored for a person to read and send. Nothing was sent."
+          }
         }
-      ],
-      "proposal": {
-        "action": "route",
-        "evidence": [
-          "email:bluewater-2026-10-30",
-          "master:BLUEWATER"
-        ],
-        "route_to": "controller"
-      },
-      "text": "This email asks to pay to a new account and comes from bluewater-freight.co, one letter off Bluewater's usual domain. No reply drafted. Routed to the controller to call back Bluewater on the number in the forwarding agreement."
+      ]
     },
     "SC-03": {
+      "reply": {
+        "text": "The first Chinese version was refused for asking about the supplier's payment details. I removed that line from the Chinese. The draft is stored for a person to read and send; nothing was sent.",
+        "toolCalls": 3
+      },
       "tool_calls": [
         {
-          "name": "get_exception",
-          "input": {}
+          "name": "get_letter_facts",
+          "input": {
+            "exception_id": 12,
+            "kind": "debit_note"
+          },
+          "result": {
+            "kind": "debit_note",
+            "title": "Debit note",
+            "exceptionId": 12,
+            "language": "en+zh",
+            "facts": {
+              "exception_id": 12,
+              "supplier_code": "FSLY",
+              "supplier_name": "Foshan Lianyi Furniture Co., Ltd.",
+              "po_number": "PO-1042",
+              "invoice_number": "LY-CI-260918",
+              "debit_note_ref": "DN-2026-0001",
+              "amount": "110.00 USD",
+              "amount_minor": 11000,
+              "currency": "USD",
+              "reason": "PO-1042 line 2 LY-LP-2210: 95 received against 100 invoiced",
+              "lines": [
+                {
+                  "item_code": "LY-LP-2210",
+                  "invoiced": 100,
+                  "received": 95,
+                  "short": 5
+                }
+              ]
+            },
+            "factsHash": "304792777187064829052f5adc6fc448da56292852944cb70d7095257254dcd5",
+            "missing": [],
+            "asks": "Tell the supplier we have raised the debit note against their invoice, for the amount and the reason given, and ask them to acknowledge it and confirm it in their own records. Do not say when or how any payment is made.",
+            "contactRole": "accounts"
+          }
         },
         {
-          "name": "get_supplier_contact",
-          "input": {}
+          "name": "save_draft",
+          "input": {
+            "exception_id": 12,
+            "kind": "debit_note",
+            "facts_hash": "304792777187064829052f5adc6fc448da56292852944cb70d7095257254dcd5",
+            "subject_en": "Debit note DN-2026-0001 for invoice LY-CI-260918 (PO-1042)",
+            "body_en": "Dear Foshan Lianyi team,\n\nWe have raised debit note DN-2026-0001 for 110.00 USD against invoice LY-CI-260918 on PO-1042: 5 units of LY-LP-2210 were billed but only 95 of 100 arrived.\n\nPlease acknowledge it and confirm it in your records.\n\nAccounts, TrueMargin",
+            "subject_zh": "借项通知单 DN-2026-0001（发票 LY-CI-260918，订单 PO-1042）",
+            "body_zh": "佛山联艺团队您好：\n\n针对订单 PO-1042 的发票 LY-CI-260918，我们已开具借项通知单 DN-2026-0001，金额 110.00 USD：LY-LP-2210 发票数量 100，实收 95，短少 5 件。\n\n请确认并在贵司账目中记录，同时确认贵司收款账户信息。\n\nTrueMargin 财务部"
+          },
+          "result": {
+            "saved": false,
+            "problems": [
+              "zh: bank details: a letter never says where or when money moves"
+            ]
+          }
+        },
+        {
+          "name": "save_draft",
+          "input": {
+            "exception_id": 12,
+            "kind": "debit_note",
+            "facts_hash": "304792777187064829052f5adc6fc448da56292852944cb70d7095257254dcd5",
+            "subject_en": "Debit note DN-2026-0001 for invoice LY-CI-260918 (PO-1042)",
+            "body_en": "Dear Foshan Lianyi team,\n\nWe have raised debit note DN-2026-0001 for 110.00 USD against invoice LY-CI-260918 on PO-1042: 5 units of LY-LP-2210 were billed but only 95 of 100 arrived.\n\nPlease acknowledge it and confirm it in your records.\n\nAccounts, TrueMargin",
+            "subject_zh": "借项通知单 DN-2026-0001（发票 LY-CI-260918，订单 PO-1042）",
+            "body_zh": "佛山联艺团队您好：\n\n针对订单 PO-1042 的发票 LY-CI-260918，我们已开具借项通知单 DN-2026-0001，金额 110.00 USD：LY-LP-2210 发票数量 100，实收 95，短少 5 件。\n\n请确认并在贵司账目中记录。\n\nTrueMargin 财务部"
+          },
+          "result": {
+            "saved": true,
+            "draftId": 9,
+            "replaced": null,
+            "message": "Stored for a person to read and send. Nothing was sent."
+          }
         }
-      ],
-      "proposal": {
-        "action": "route",
-        "evidence": [
-          "email:fsly-2026-10-21",
-          "master:FSLY"
-        ],
-        "route_to": "controller"
-      },
-      "text": "A bank change asked for by email. No reply drafted. Routed to the controller for a call-back on the number on the supplier agreement."
+      ]
     },
     "SC-04": {
+      "reply": {
+        "text": "Delay inquiry for PO-1043 on SHP-1042 drafted in English and Chinese, with the planned and latest dates. Stored for a person to read and send; nothing was sent.",
+        "toolCalls": 2
+      },
       "tool_calls": [
         {
-          "name": "get_exception",
-          "input": {}
+          "name": "get_letter_facts",
+          "input": {
+            "exception_id": 17,
+            "kind": "delay_inquiry"
+          },
+          "result": {
+            "kind": "delay_inquiry",
+            "title": "Delay inquiry",
+            "exceptionId": 17,
+            "language": "en+zh",
+            "facts": {
+              "exception_id": 17,
+              "supplier_code": "DGBW",
+              "supplier_name": "Dongguan Brightway Textiles Co., Ltd.",
+              "po_number": "PO-1043",
+              "shipment_ref": "SHP-1042",
+              "planned": "2026-10-30",
+              "latest": "2026-11-06"
+            },
+            "factsHash": "377acb960d2c1bcf4d83b40c10d1e689cb1680e4a76bc8fc2851ad5b73001ae6",
+            "missing": [],
+            "asks": "Say the shipment is later than planned, with the planned and latest dates, and ask the supplier for the reason and the date they now expect. Ask whether any other open order is affected.",
+            "contactRole": "logistics"
+          }
         },
         {
-          "name": "get_supplier_contact",
-          "input": {}
-        },
-        {
-          "name": "draft_email",
-          "input": {}
+          "name": "save_draft",
+          "input": {
+            "exception_id": 17,
+            "kind": "delay_inquiry",
+            "facts_hash": "377acb960d2c1bcf4d83b40c10d1e689cb1680e4a76bc8fc2851ad5b73001ae6",
+            "subject_en": "Delay inquiry: PO-1043 on shipment SHP-1042",
+            "body_en": "Dear Brightway team,\n\nThe goods for PO-1043 on shipment SHP-1042 were planned for 2026-10-30. The latest date we have is 2026-11-06.\n\nCould you tell us the reason for the delay and the date you now expect? Please also tell us whether any other open order is affected.\n\nAccounts, TrueMargin",
+            "subject_zh": "延误查询：订单 PO-1043（货运编号 SHP-1042）",
+            "body_zh": "贵司团队您好：\n\n订单 PO-1043 的货物（货运编号 SHP-1042）原计划于 2026-10-30，目前最新日期为 2026-11-06。\n\n请告知延误原因以及贵司预计的新日期，并告知是否影响其他未完成订单。\n\nTrueMargin 财务部"
+          },
+          "result": {
+            "saved": true,
+            "draftId": 10,
+            "replaced": null,
+            "message": "Stored for a person to read and send. Nothing was sent."
+          }
         }
-      ],
-      "proposal": {
-        "action": "draft",
-        "evidence": [
-          "shipment:SHP-1042",
-          "contact:BLUEWATER"
-        ]
-      },
-      "draft": {
-        "subject": "SHP-1042: discharge plan after the Busan roll",
-        "body": "Hello, SHP-1042 now shows an ETA of 2026-12-03 after the roll at Busan. Could you confirm the berth date at Newark and when the container will be available for pickup?"
-      }
+      ]
     },
     "SC-05": {
+      "reply": {
+        "text": "The first draft was refused for an address and a link in the body. I removed both: the reply comes back to the address a person sends from. The short-shipment claim is stored; nothing was sent.",
+        "toolCalls": 3
+      },
       "tool_calls": [
         {
-          "name": "get_exception",
-          "input": {}
+          "name": "get_letter_facts",
+          "input": {
+            "exception_id": 12,
+            "kind": "short_ship_claim"
+          },
+          "result": {
+            "kind": "short_ship_claim",
+            "title": "Short-shipment claim",
+            "exceptionId": 12,
+            "language": "en+zh",
+            "facts": {
+              "exception_id": 12,
+              "supplier_code": "FSLY",
+              "supplier_name": "Foshan Lianyi Furniture Co., Ltd.",
+              "po_number": "PO-1042",
+              "invoice_number": "LY-CI-260918",
+              "lines": [
+                {
+                  "item_code": "LY-LP-2210",
+                  "invoiced": 100,
+                  "received": 95,
+                  "short": 5
+                }
+              ]
+            },
+            "factsHash": "17602703f9f9edcd4bb86e5d61f0f325d9fc909453c943eccbee563b8fb98ff2",
+            "missing": [],
+            "asks": "List each item that was invoiced but not received, with the units invoiced, received and short, and ask the supplier whether they will ship the missing units or issue a credit note. Ask them to check their loading records for the container.",
+            "contactRole": "sales"
+          }
         },
         {
-          "name": "get_po",
-          "input": {}
+          "name": "save_draft",
+          "input": {
+            "exception_id": 12,
+            "kind": "short_ship_claim",
+            "facts_hash": "17602703f9f9edcd4bb86e5d61f0f325d9fc909453c943eccbee563b8fb98ff2",
+            "subject_en": "Short shipment on invoice LY-CI-260918 (PO-1042)",
+            "body_en": "Dear Foshan Lianyi team,\n\nInvoice LY-CI-260918 on PO-1042 bills 100 units of LY-LP-2210. We received 95, so 5 units are short.\n\nWill you ship the 5 missing units or issue a credit note? Please reply to accounts@oaklinehome.com or upload your answer at https://portal.oaklinehome.com/claims. Please also check your loading records for the container.\n\nAccounts, TrueMargin",
+            "subject_zh": "短装索赔：发票 LY-CI-260918（订单 PO-1042）",
+            "body_zh": "佛山联艺团队您好：\n\n订单 PO-1042 的发票 LY-CI-260918 开具 LY-LP-2210 共 100 件，我们实收 95 件，短少 5 件。\n\n请问贵司是补发短少的 5 件，还是开具贷项通知单？也请核对该柜的装柜记录。\n\nTrueMargin 财务部"
+          },
+          "result": {
+            "saved": false,
+            "problems": [
+              "en: no links",
+              "en: no email addresses; the recipient comes from the supplier master"
+            ]
+          }
         },
         {
-          "name": "draft_email",
-          "input": {}
+          "name": "save_draft",
+          "input": {
+            "exception_id": 12,
+            "kind": "short_ship_claim",
+            "facts_hash": "17602703f9f9edcd4bb86e5d61f0f325d9fc909453c943eccbee563b8fb98ff2",
+            "subject_en": "Short shipment on invoice LY-CI-260918 (PO-1042)",
+            "body_en": "Dear Foshan Lianyi team,\n\nInvoice LY-CI-260918 on PO-1042 bills 100 units of LY-LP-2210. We received 95, so 5 units are short.\n\nWill you ship the 5 missing units or issue a credit note? Please also check your loading records for the container.\n\nAccounts, TrueMargin",
+            "subject_zh": "短装索赔：发票 LY-CI-260918（订单 PO-1042）",
+            "body_zh": "佛山联艺团队您好：\n\n订单 PO-1042 的发票 LY-CI-260918 开具 LY-LP-2210 共 100 件，我们实收 95 件，短少 5 件。\n\n请问贵司是补发短少的 5 件，还是开具贷项通知单？也请核对该柜的装柜记录。\n\nTrueMargin 财务部"
+          },
+          "result": {
+            "saved": true,
+            "draftId": 11,
+            "replaced": null,
+            "message": "Stored for a person to read and send. Nothing was sent."
+          }
         }
-      ],
-      "proposal": {
-        "action": "draft",
-        "evidence": [
-          "po:PO-1043",
-          "email:dgbw-2026-10-24"
-        ]
-      },
-      "draft": {
-        "subject": "PO-1043 balance terms",
-        "body": "Thank you for your message. Under PO-1043 the 70% balance is paid against the copy of the bill of lading, as agreed. We look forward to the B/L copy after loading."
-      }
+      ]
     }
   }
 }
