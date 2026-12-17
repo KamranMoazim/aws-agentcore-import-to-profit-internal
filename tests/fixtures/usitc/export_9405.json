@@ -1,0 +1,80 @@
+{
+ "_note": "Hand-written in the HTS export shape for tests; not a live capture. Rates illustrative, as configured for the running example in October 2026.",
+ "body": [
+  {
+   "htsno": "9405",
+   "indent": "0",
+   "description": "Luminaires and lighting fittings including searchlights and spotlights and parts thereof:",
+   "superior": null,
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "",
+   "indent": "1",
+   "description": "Electric table, desk, bedside or floor-standing luminaires:",
+   "superior": null,
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "9405.21",
+   "indent": "2",
+   "description": "Designed for use solely with light-emitting diode (LED) light sources:",
+   "superior": null,
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "9405.21.60",
+   "indent": "3",
+   "description": "Other",
+   "superior": null,
+   "units": [],
+   "general": "3.9%",
+   "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+   "other": "45%",
+   "footnotes": [
+    {
+     "columns": [
+      "general"
+     ],
+     "value": "See 9903.88.03.",
+     "type": "endnote"
+    }
+   ],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "9405.21.6000",
+   "indent": "4",
+   "description": "Other",
+   "superior": null,
+   "units": [
+    "No."
+   ],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  }
+ ]
+}

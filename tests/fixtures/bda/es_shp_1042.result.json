@@ -1,0 +1,1154 @@
+{
+  "matched_blueprint": {
+    "arn": "arn:aws:bedrock:us-east-1:111122223333:blueprint/entry-summary",
+    "name": "truemargin-entry-summary",
+    "confidence": 0.94
+  },
+  "document_class": {
+    "type": "Entry summary (CBP Form 7501)"
+  },
+  "split_document": {
+    "page_indices": [
+      0
+    ]
+  },
+  "inference_result": {
+    "entry_number": "XYZ-0421042-6",
+    "entry_type": "01",
+    "summary_date": "12/04/2026",
+    "port_code": "4601",
+    "entry_date": "12/02/2026",
+    "importing_carrier": "MERIDIAN HARMONY",
+    "mode_of_transport": "11",
+    "country_of_origin": "CN",
+    "import_date": "12/02/2026",
+    "bl_number": "ONEYSZXF07316500",
+    "exporting_country": "CN",
+    "export_date": "10/28/2026",
+    "foreign_port_of_lading": "57078",
+    "port_of_unlading": "4601",
+    "importer_number": "12-3456789AA",
+    "reference_number": "SHP-1042",
+    "importer_of_record": "OAKLINE HOME CO.",
+    "tariff_rows": [
+      {
+        "line_number": "001",
+        "description": "WOODEN FURNITURE, SIDE TABLES (OAK)",
+        "hts_number": "9903.88.03",
+        "net_quantity": "",
+        "entered_value": "",
+        "rate": "25%",
+        "duty": "2910.00"
+      },
+      {
+        "line_number": "001",
+        "description": "",
+        "hts_number": "9403.60.8081",
+        "net_quantity": "240 NO",
+        "entered_value": "11640",
+        "rate": "Free",
+        "duty": ""
+      },
+      {
+        "line_number": "002",
+        "description": "CERAMIC TABLE LAMPS, ELECTRIC",
+        "hts_number": "9903.88.03",
+        "net_quantity": "",
+        "entered_value": "",
+        "rate": "25%",
+        "duty": "550.00"
+      },
+      {
+        "line_number": "002",
+        "description": "",
+        "hts_number": "9405.21.6000",
+        "net_quantity": "100 NO",
+        "entered_value": "2200",
+        "rate": "3.9%",
+        "duty": "85.80"
+      },
+      {
+        "line_number": "003",
+        "description": "LINEN THROWS",
+        "hts_number": "9903.88.15",
+        "net_quantity": "",
+        "entered_value": "",
+        "rate": "7.5%",
+        "duty": "464.55"
+      },
+      {
+        "line_number": "003",
+        "description": "",
+        "hts_number": "6301.90.0030",
+        "net_quantity": "600 NO",
+        "entered_value": "6194",
+        "rate": "7.5%",
+        "duty": "464.55"
+      }
+    ],
+    "total_entered_value": "20034",
+    "mpf": "69.40",
+    "hmf": "25.04",
+    "total_duty": "4474.90",
+    "total_other": "94.44",
+    "total": "4569.34"
+  },
+  "explainability_info": [
+    {
+      "entry_number": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.05
+            }
+          }
+        ],
+        "value": "XYZ-0421042-6"
+      },
+      "entry_type": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.06
+            }
+          }
+        ],
+        "value": "01"
+      },
+      "summary_date": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.07
+            }
+          }
+        ],
+        "value": "12/04/2026"
+      },
+      "port_code": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.08
+            }
+          }
+        ],
+        "value": "4601"
+      },
+      "entry_date": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.09
+            }
+          }
+        ],
+        "value": "12/02/2026"
+      },
+      "importing_carrier": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.1
+            }
+          }
+        ],
+        "value": "MERIDIAN HARMONY"
+      },
+      "mode_of_transport": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.11
+            }
+          }
+        ],
+        "value": "11"
+      },
+      "country_of_origin": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.12
+            }
+          }
+        ],
+        "value": "CN"
+      },
+      "import_date": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.13
+            }
+          }
+        ],
+        "value": "12/02/2026"
+      },
+      "bl_number": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.14
+            }
+          }
+        ],
+        "value": "ONEYSZXF07316500"
+      },
+      "exporting_country": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.15
+            }
+          }
+        ],
+        "value": "CN"
+      },
+      "export_date": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.16
+            }
+          }
+        ],
+        "value": "10/28/2026"
+      },
+      "foreign_port_of_lading": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.17
+            }
+          }
+        ],
+        "value": "57078"
+      },
+      "port_of_unlading": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.18
+            }
+          }
+        ],
+        "value": "4601"
+      },
+      "importer_number": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.19
+            }
+          }
+        ],
+        "value": "12-3456789AA"
+      },
+      "reference_number": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.2
+            }
+          }
+        ],
+        "value": "SHP-1042"
+      },
+      "importer_of_record": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.21
+            }
+          }
+        ],
+        "value": "OAKLINE HOME CO."
+      },
+      "tariff_rows": [
+        {
+          "line_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.22
+                }
+              }
+            ],
+            "value": "001"
+          },
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.23
+                }
+              }
+            ],
+            "value": "WOODEN FURNITURE, SIDE TABLES (OAK)"
+          },
+          "hts_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.24
+                }
+              }
+            ],
+            "value": "9903.88.03"
+          },
+          "net_quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.25
+                }
+              }
+            ],
+            "value": ""
+          },
+          "entered_value": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.26
+                }
+              }
+            ],
+            "value": ""
+          },
+          "rate": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.27
+                }
+              }
+            ],
+            "value": "25%"
+          },
+          "duty": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.28
+                }
+              }
+            ],
+            "value": "2910.00"
+          }
+        },
+        {
+          "line_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.24
+                }
+              }
+            ],
+            "value": "001"
+          },
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.25
+                }
+              }
+            ],
+            "value": ""
+          },
+          "hts_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.26
+                }
+              }
+            ],
+            "value": "9403.60.8081"
+          },
+          "net_quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.27
+                }
+              }
+            ],
+            "value": "240 NO"
+          },
+          "entered_value": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.28
+                }
+              }
+            ],
+            "value": "11640"
+          },
+          "rate": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.29
+                }
+              }
+            ],
+            "value": "Free"
+          },
+          "duty": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.3
+                }
+              }
+            ],
+            "value": ""
+          }
+        },
+        {
+          "line_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.26
+                }
+              }
+            ],
+            "value": "002"
+          },
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.27
+                }
+              }
+            ],
+            "value": "CERAMIC TABLE LAMPS, ELECTRIC"
+          },
+          "hts_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.28
+                }
+              }
+            ],
+            "value": "9903.88.03"
+          },
+          "net_quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.29
+                }
+              }
+            ],
+            "value": ""
+          },
+          "entered_value": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.3
+                }
+              }
+            ],
+            "value": ""
+          },
+          "rate": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.31
+                }
+              }
+            ],
+            "value": "25%"
+          },
+          "duty": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.32
+                }
+              }
+            ],
+            "value": "550.00"
+          }
+        },
+        {
+          "line_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.28
+                }
+              }
+            ],
+            "value": "002"
+          },
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.29
+                }
+              }
+            ],
+            "value": ""
+          },
+          "hts_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.3
+                }
+              }
+            ],
+            "value": "9405.21.6000"
+          },
+          "net_quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.31
+                }
+              }
+            ],
+            "value": "100 NO"
+          },
+          "entered_value": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.32
+                }
+              }
+            ],
+            "value": "2200"
+          },
+          "rate": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.33
+                }
+              }
+            ],
+            "value": "3.9%"
+          },
+          "duty": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.34
+                }
+              }
+            ],
+            "value": "85.80"
+          }
+        },
+        {
+          "line_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.3
+                }
+              }
+            ],
+            "value": "003"
+          },
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.31
+                }
+              }
+            ],
+            "value": "LINEN THROWS"
+          },
+          "hts_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.32
+                }
+              }
+            ],
+            "value": "9903.88.15"
+          },
+          "net_quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.33
+                }
+              }
+            ],
+            "value": ""
+          },
+          "entered_value": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.34
+                }
+              }
+            ],
+            "value": ""
+          },
+          "rate": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.35
+                }
+              }
+            ],
+            "value": "7.5%"
+          },
+          "duty": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.36
+                }
+              }
+            ],
+            "value": "464.55"
+          }
+        },
+        {
+          "line_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.32
+                }
+              }
+            ],
+            "value": "003"
+          },
+          "description": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.33
+                }
+              }
+            ],
+            "value": ""
+          },
+          "hts_number": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.34
+                }
+              }
+            ],
+            "value": "6301.90.0030"
+          },
+          "net_quantity": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.35
+                }
+              }
+            ],
+            "value": "600 NO"
+          },
+          "entered_value": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.36
+                }
+              }
+            ],
+            "value": "6194"
+          },
+          "rate": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.37
+                }
+              }
+            ],
+            "value": "7.5%"
+          },
+          "duty": {
+            "success": true,
+            "confidence": 0.95,
+            "geometry": [
+              {
+                "page": 1,
+                "boundingBox": {
+                  "width": 0.15,
+                  "height": 0.014,
+                  "left": 0.1,
+                  "top": 0.38
+                }
+              }
+            ],
+            "value": "464.55"
+          }
+        }
+      ],
+      "total_entered_value": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.23
+            }
+          }
+        ],
+        "value": "20034"
+      },
+      "mpf": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.24
+            }
+          }
+        ],
+        "value": "69.40"
+      },
+      "hmf": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.25
+            }
+          }
+        ],
+        "value": "25.04"
+      },
+      "total_duty": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.26
+            }
+          }
+        ],
+        "value": "4474.90"
+      },
+      "total_other": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.27
+            }
+          }
+        ],
+        "value": "94.44"
+      },
+      "total": {
+        "success": true,
+        "confidence": 0.95,
+        "geometry": [
+          {
+            "page": 1,
+            "boundingBox": {
+              "width": 0.15,
+              "height": 0.014,
+              "left": 0.1,
+              "top": 0.28
+            }
+          }
+        ],
+        "value": "4569.34"
+      }
+    }
+  ]
+}

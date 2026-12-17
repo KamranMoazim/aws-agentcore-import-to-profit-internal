@@ -15,14 +15,14 @@ def test_packing_list_blueprint_is_the_file_in_the_repo():
     app_template().has_resource_properties("AWS::Bedrock::Blueprint", {
         "BlueprintName": "truemargin-packing-list", "Type": "DOCUMENT",
         "Schema": bda.load_blueprint("packing_list")})
-    app_template().resource_count_is("AWS::Bedrock::Blueprint", 2)
+    app_template().resource_count_is("AWS::Bedrock::Blueprint", 3)  # + the entry summary (day 8)
 
 
-def test_one_project_holds_both_blueprints():
+def test_one_project_holds_every_blueprint():
     project = resources(app_template(), "AWS::Bedrock::DataAutomationProject")
     assert len(project) == 1
     arns = [b["BlueprintArn"]["Fn::GetAtt"][0] for b in project[0]["CustomOutputConfiguration"]["Blueprints"]]
-    assert [a.split("Blueprint")[0] for a in arns] == ["DocumentsInvoice", "DocumentsPackingList"]
+    assert [a.split("Blueprint")[0] for a in arns] == ["DocumentsInvoice", "DocumentsPackingList", "DocumentsEntrySummary"]
 
 
 def test_crosscheck_and_shipment_api_can_reach_the_database_and_nothing_else():

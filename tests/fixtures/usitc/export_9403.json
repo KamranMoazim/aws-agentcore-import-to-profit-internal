@@ -1,0 +1,95 @@
+{
+ "_note": "Hand-written in the HTS export shape for tests; not a live capture. Rates illustrative, as configured for the running example in October 2026.",
+ "body": [
+  {
+   "htsno": "9403",
+   "indent": "0",
+   "description": "Other furniture and parts thereof:",
+   "superior": null,
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "9403.60",
+   "indent": "1",
+   "description": "Other wooden furniture:",
+   "superior": null,
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "9403.60.40",
+   "indent": "2",
+   "description": "Designed for motor vehicle use",
+   "superior": null,
+   "units": [
+    "No."
+   ],
+   "general": "Free",
+   "special": "",
+   "other": "40%",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "9403.60.80",
+   "indent": "2",
+   "description": "Other",
+   "superior": null,
+   "units": [],
+   "general": "Free",
+   "special": "",
+   "other": "40%",
+   "footnotes": [
+    {
+     "columns": [
+      "general"
+     ],
+     "value": "See 9903.88.03.",
+     "type": "endnote"
+    }
+   ],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "",
+   "indent": "3",
+   "description": "Other:",
+   "superior": null,
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "9403.60.8081",
+   "indent": "4",
+   "description": "Other",
+   "superior": null,
+   "units": [
+    "No."
+   ],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  }
+ ]
+}

@@ -13,7 +13,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | Module | Days | Topic | Status |
 | --- | --- | --- | --- |
 | 1 | 1-5 | Supplier documents | days 1-4 done |
-| 2 | 6-10 | Inbound logistics and landed cost | days 6-7 done |
+| 2 | 6-10 | Inbound logistics and landed cost | days 6-8 done |
 | 3 | 11-15 | Receiving and inventory | days 11-12 done |
 | 4 | 16-20 | Ledger and true profit | done |
 | 5 | 21-25 | Agents and exceptions | days 21-22 done |
@@ -29,6 +29,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 4 | Supplier codes vs your SKUs: variants, units of measure (sets, cartons, dozens), what a wrong match costs | Titan Text Embeddings V2, pgvector HNSW in Aurora, MatchItems step, item API with confirm once by IAM identity | [Your supplier's SKU is not your SKU](docs/articles/04-your-suppliers-sku-is-not-your-sku.md) |
 | 6 | Master vs house B/L, container milestones, ISO 6346, ISF timing, last free day, demurrage and detention | Step Functions Standard per container with task tokens, HMAC-checked webhook route, EventBridge Scheduler poll, Terminal49 client with recorded fixtures | [One state machine per container](docs/articles/06-one-state-machine-per-container.md) |
 | 7 | Rolled bookings, missed cut-offs, transshipment, ETA slips; which preorders a slip breaks, newly late vs already late | Delay rule in the tracking Lambdas, EventBridge rule, Shopify Admin GraphQL client (read-only, throttling), Strands agent on AgentCore Runtime with checked drafts and IAM review | [The ship is late. Which customers are?](docs/articles/07-the-ship-is-late-which-customers-are.md) |
+| 8 | HTSUS structure, column 1 rates, Section 301 and 122 by date, MPF floor and cap, HMF, the end of de minimis, the 7501 blocks, why duty is per line | USITC HTS REST client with rates carried down the indent, dated rate tables in Aurora, EventBridge rule on ContainerLoaded, weekly Scheduler sync, third BDA blueprint for the 7501, estimate vs entry comparison with exceptions | [Duty is per line, and the date matters](docs/articles/08-duty-is-per-line-and-the-date-matters.md) |
 | 11 | Warehouse receiving: stated, packed, received, damaged; FOB damage is ours to claim; the ASN check | Cin7 Core API client (header auth, 60 calls/min, 429), EventBridge Scheduler, Secrets Manager, receipts stored once by content hash | [What arrived is a fact. What was invoiced is a claim](docs/articles/11-what-arrived-is-a-fact-what-was-invoiced-is-a-claim.md) |
 | 12 | Three-way match: PO x receipt x invoice per line, partial receipts, two-way vs three-way, quantity and price tolerances, FOB damage is not a short | EventBridge "Receipt stored" event and rule with retries and an SQS dead-letter queue, match results versioned in Aurora, exceptions upserted by key, match API | [Three documents, one truth](docs/articles/12-three-documents-one-truth.md) |
 | 16 | Double entry, an importer's chart of accounts, USD books with yuan payables, reversals not edits | Ledger schema on Aurora, deferred constraint triggers, append-only journal, idempotent ledger API | [Port the ledger rules into the database](docs/articles/16-port-the-ledger-rules-into-the-database.md) |
@@ -63,7 +64,7 @@ Day 22's triage agent is tested through its contract (prompt, tool budget, memor
 ```
 truemargin/          domain rules, no AWS imports
 db/                  migrations, runner, Data API and psycopg executors, repositories
-integrations/        clients for outside APIs (Titan embeddings, Terminal49 and Shopify with recorded responses)
+integrations/        clients for outside APIs (Titan embeddings, Terminal49, Shopify and USITC HTS with recorded responses)
 agents/              AgentCore Runtime agents (Strands), one folder and container each
 lambdas/             thin handlers
 truemargin_stack/    CDK stacks

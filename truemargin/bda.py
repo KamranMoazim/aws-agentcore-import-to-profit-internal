@@ -26,10 +26,12 @@ CRITICAL = ("invoice_number", "po_number", "currency", "total_amount", "incoterm
             "quantity", "unit_price", "amount", "bank.",
             # packing lists (day 3): what the container plan, the B/L and the VGM are built from
             "packing_list_number", "cartons", "units_per_carton", "net_weight", "gross_weight", "volume",
-            "total_cartons", "total_gross_weight", "total_volume")
+            "total_cartons", "total_gross_weight", "total_volume",
+            # entry summaries (day 8): what the duty is checked and booked from
+            "entry_number", "hts_number", "entered_value", "rate", "duty", "mpf", "hmf", "total_duty", "total")
 CRITICAL_MIN = 0.80
 OTHER_MIN = 0.60
-MASKED = ("bank.account_number",)
+MASKED = ("bank.account_number", "importer_number")
 
 
 @dataclass(frozen=True)

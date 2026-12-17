@@ -448,6 +448,62 @@ def day7(bare: bool = False) -> Path:
     return d.write()
 
 
+def day8(bare: bool = False) -> Path:
+    d = Diagram("day08-duty-is-per-line-and-the-date-matters", 1500, 900, bare=bare)
+    d.title("TrueMargin day 8: duty is per line, and the date matters",
+            "Rates kept by date, an estimate per HTS line at departure, the broker's 7501 read and checked against it")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 100, 1090, 640, "cloud")
+    d.vertex("Container loaded<br>(day 6 tracking)", EXTERNAL, 10, 160, 160, 70, "loaded")
+    d.vertex("USITC HTS REST API<br>exportList by heading<br>(public, no key)", EXTERNAL, 1300, 160, 180, 80, "usitc")
+    d.vertex("Broker's entry summary<br>CBP Form 7501 PDF<br>(day 2 inbox)", EXTERNAL, 10, 420, 160, 80, "es")
+    d.client("controller", "Controller<br>decides every<br>difference", 60, 620)
+
+    d.icon("bus", "Amazon EventBridge<br>ContainerLoaded rule", "eventbridge", 280, 180)
+    d.icon("est", "Duty-estimate Lambda<br>one per shipment,<br>for the entry date", "lambda", 520, 180)
+    d.icon("sched", "EventBridge Scheduler<br>weekly", "eventbridge", 1000, 180)
+    d.icon("sync", "HTS-sync Lambda<br>rate carried down<br>to 10 digits", "lambda", 1000, 380)
+    d.icon("aurora", "Aurora PostgreSQL<br>hts_rate, tariff_action<br>duty_estimate, entry_summary", "aurora", 760, 380)
+    d.icon("docs", "Document pipeline<br>(day 2) + BDA 7501<br>blueprint", "step_functions", 280, 420)
+    d.icon("norm", "Normalize Lambda<br>7501 arithmetic,<br>compare by HTS no.", "lambda", 520, 420)
+    d.icon("post", "EventBridge<br>Entry Summary Filed<br>(day 17 books it)", "eventbridge", 1000, 620)
+    d.icon("apigw", "API Gateway HTTP API<br>IAM auth", "api_gateway", 520, 620)
+    d.icon("api", "Duty API Lambda<br>classify SKU, price,<br>show estimate vs 7501", "lambda", 760, 620)
+
+    d.edge("loaded", "bus", "", "1")
+    d.edge("bus", "est", "", "2")
+    d.edge("est", "aurora", "lines, rates on the<br>entry date, FX", "3", exit_=(1, 0.5), entry=(0.5, 0),
+           points=[(790, 210)], badge_at=0.3)
+    d.edge("sched", "sync", "", "")
+    d.edge("sync", "usitc", "", "4", exit_=(1, 0.5), entry=(0.5, 1), points=[(1390, 410)])
+    d.edge("sync", "aurora", "close old rate,<br>open new", "5")
+    d.edge("es", "docs", "", "6")
+    d.edge("docs", "norm", "", "")
+    d.edge("norm", "aurora", "differences to<br>ops.exception", "7")
+    d.edge("norm", "post", "when it adds up", "8", exit_=(1, 0.85), entry=(0.5, 0),
+           points=[(660, 471), (660, 560), (1030, 560)], badge_at=0.7)
+    d.edge("controller", "apigw", "", "9")
+    d.edge("apigw", "api", "", "")
+    d.edge("api", "aurora", "", "", exit_=(0.5, 0), entry=(0.5, 1))
+
+    d.note("<b>Per line.</b> Side tables Free + 301 at 25%, lamps 3.9% + 25%,<br>"
+           "throws 7.5% + 7.5%. SHP-1042: $20,027 entered, $4,473.86 duty,<br>"
+           "MPF $69.37, HMF $25.03 (illustrative rates, Dec 2026).",
+           30, 760, 470, 80)
+    d.note("<b>The date.</b> Rates are in force between two days; the one on the<br>"
+           "entry date applies. A change between departure and entry is listed<br>"
+           "on the estimate (Section 122 ended 2026-07-24).",
+           520, 760, 450, 80)
+    d.note("<b>Never alone.</b> The 7501 differs by $1.08: the broker's yuan rate<br>"
+           "and the fees on it. Three exceptions for the controller; the 7501<br>"
+           "is still booked, because it is what is owed.",
+           990, 760, 470, 80)
+    d.note("<b>Steps</b>: 1 container on board 2 rule target 3 estimate stored 4 schedule fetched 5 rates by date "
+           "6 7501 read by BDA 7 checked, compared, exceptions raised 8 announced for the books "
+           "9 a person classifies and reads",
+           30, 845, 1430, 40)
+    return d.write()
+
+
 def day18(bare: bool = False) -> Path:
     d = Diagram("day18-the-invoice-in-yuan-in-dollars", 1500, 900, bare=bare)
     d.title("TrueMargin day 18: the invoice was 44,300 yuan. What did it cost in dollars?",
@@ -816,7 +872,7 @@ def day27(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

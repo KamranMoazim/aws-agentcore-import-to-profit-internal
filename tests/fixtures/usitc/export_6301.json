@@ -1,0 +1,68 @@
+{
+ "_note": "Hand-written in the HTS export shape for tests; not a live capture. Rates illustrative, as configured for the running example in October 2026.",
+ "body": [
+  {
+   "htsno": "6301",
+   "indent": "0",
+   "description": "Blankets and traveling rugs:",
+   "superior": null,
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "6301.90",
+   "indent": "1",
+   "description": "Other blankets and traveling rugs:",
+   "superior": null,
+   "units": [],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "6301.90.00",
+   "indent": "2",
+   "description": "Other blankets and traveling rugs",
+   "superior": null,
+   "units": [],
+   "general": "7.5%",
+   "special": "Free (AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+   "other": "40%",
+   "footnotes": [
+    {
+     "columns": [
+      "general"
+     ],
+     "value": "See 9903.88.15.",
+     "type": "endnote"
+    }
+   ],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  },
+  {
+   "htsno": "6301.90.0030",
+   "indent": "3",
+   "description": "Of flax (linen)",
+   "superior": null,
+   "units": [
+    "No.",
+    "kg"
+   ],
+   "general": "",
+   "special": "",
+   "other": "",
+   "footnotes": [],
+   "quotaQuantity": "",
+   "additionalDuties": ""
+  }
+ ]
+}

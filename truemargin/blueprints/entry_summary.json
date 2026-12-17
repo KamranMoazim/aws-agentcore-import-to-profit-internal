@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "US Customs and Border Protection Entry Summary, CBP Form 7501, prepared by a customs broker for an importer's ocean shipment. Header blocks 1 to 26, then one or more numbered entry lines, each with HTSUS numbers, entered value, rates and duty, then totals in blocks 37 to 40 with fees by class code (499 MPF, 501 HMF).",
+  "class": "Entry summary (CBP Form 7501)",
+  "type": "object",
+  "definitions": {
+    "TariffRow": {
+      "type": "object",
+      "properties": {
+        "line_number": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Block 27 line number this row belongs to, such as 001. Rows under the same line repeat that line's number."
+        },
+        "description": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Block 28 description of the goods for this line, exactly as printed. Empty on rows that only carry an additional HTSUS number."
+        },
+        "hts_number": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Block 29A HTSUS number on this row, exactly as printed, including chapter 99 numbers such as 9903.88.03."
+        },
+        "net_quantity": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Block 31 net quantity and unit on this row, as printed. Empty if none."
+        },
+        "entered_value": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Block 32A entered value in US dollars on this row, digits only with any decimal point. Empty if this row shows none."
+        },
+        "rate": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Block 33A HTSUS rate on this row exactly as printed, such as Free, 25% or 3.9%."
+        },
+        "duty": {
+          "type": "string",
+          "inferenceType": "explicit",
+          "instruction": "Block 34 duty in US dollars on this row, digits only with any decimal point. Empty if none."
+        }
+      }
+    }
+  },
+  "properties": {
+    "entry_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 1: filer code and entry number, such as ABC-1234567-8, exactly as printed."
+    },
+    "entry_type": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 2: entry type code, such as 01 for a consumption entry."
+    },
+    "summary_date": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 3: summary date, exactly as printed (MM/DD/YYYY)."
+    },
+    "port_code": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 6: four-digit US port code."
+    },
+    "entry_date": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 7: entry date, exactly as printed (MM/DD/YYYY)."
+    },
+    "importing_carrier": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 8: importing carrier (vessel name), as printed."
+    },
+    "mode_of_transport": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 9: mode of transport code, such as 11 for vessel."
+    },
+    "country_of_origin": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 10: country of origin code, such as CN."
+    },
+    "import_date": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 11: import date, exactly as printed (MM/DD/YYYY)."
+    },
+    "bl_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 12: bill of lading number, as printed."
+    },
+    "exporting_country": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 14: exporting country code."
+    },
+    "export_date": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 15: export date, exactly as printed (MM/DD/YYYY)."
+    },
+    "foreign_port_of_lading": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 19: foreign port of lading code or name."
+    },
+    "port_of_unlading": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 20: US port of unlading code or name."
+    },
+    "importer_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 23: importer number (IRS or CBP number), as printed."
+    },
+    "reference_number": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 24: reference number, often the importer's shipment or PO reference."
+    },
+    "importer_of_record": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 26: importer of record name."
+    },
+    "tariff_rows": {
+      "type": "array",
+      "instruction": "Every row of the line area in printed order, one per HTSUS number. Do not include the totals blocks or the fee summary.",
+      "items": {
+        "$ref": "#/definitions/TariffRow"
+      }
+    },
+    "total_entered_value": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Total entered value in US dollars (block 35 or the line total), digits only with any decimal point."
+    },
+    "mpf": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Fee class 499, Merchandise Processing Fee, amount in US dollars, digits only with any decimal point."
+    },
+    "hmf": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Fee class 501, Harbor Maintenance Fee, amount in US dollars, digits only with any decimal point. Empty if not shown."
+    },
+    "total_duty": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 37: duty, in US dollars, digits only with any decimal point."
+    },
+    "total_other": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 39: other fees, in US dollars, digits only with any decimal point."
+    },
+    "total": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Block 40: total, in US dollars, digits only with any decimal point."
+    }
+  }
+}

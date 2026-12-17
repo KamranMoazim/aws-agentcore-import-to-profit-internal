@@ -19,6 +19,7 @@ from truemargin_stack.bundle import lambda_code
 from truemargin_stack.data_stack import DB_NAME, DataStack
 from truemargin_stack.delays import Delays
 from truemargin_stack.documents import DocumentPipeline
+from truemargin_stack.duty import Duty
 from truemargin_stack.items import grant_embeddings
 from truemargin_stack.ledger import Books
 from truemargin_stack.receiving import Receiving
@@ -137,6 +138,10 @@ class AppStack(Stack):
         self.triage = Triage(self, "Triage", fn=fn, api=self.exceptions.api, users=self.exceptions.users,
                              client=self.exceptions.client, model_id=self.node.try_get_context("agent_model_id"))
         for f in self.triage.functions:
+            f.node.add_dependency(self.schema)
+        # Day 8: duty estimated at departure, rates from the USITC, the broker's 7501 checked against it.
+        self.duty = Duty(self, "Duty", fn=fn, api=self.api, normalize=self.documents.normalize)
+        for f in self.duty.functions:
             f.node.add_dependency(self.schema)
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:

@@ -157,6 +157,16 @@ TYPES: tuple[ExceptionType, ...] = (
        "The controller checked the HTS line and rate date with the broker; a post-summary correction is "
        "filed if the entry was wrong. Never decided by the system (duty is a compliance matter).",
        ("duty_corrected", "accepted_variance")),
+    # Day 8: the broker's 7501 as read by BDA (truemargin/duty/entry_summary.py, db/duty_repo.py).
+    _T("entry_summary_unreadable", "duty", 8, "The broker's entry summary does not add up or can't be placed",
+       "controller", "high", 16,
+       "A person checked the 7501 against the page and with the broker; the broker files a corrected summary "
+       "if the form was wrong. Nothing is booked from a form that doesn't add up.",
+       ("corrected_value", "supplier_reissued", "duplicate"),
+       ("bad_entry_number", "bad_hts_number", "duty_total_mismatch", "goods_number_count", "hmf_mismatch",
+        "line_duty_mismatch", "no_entered_value", "no_line_number", "not_a_consumption_entry", "not_ad_valorem",
+        "other_total_mismatch", "shipment_not_found", "total_mismatch", "value_total_mismatch",
+        "duplicate_entry_number")),
     _T("freight_vs_accrual", "freight", 9, "The freight bill differs from what was accrued", "ap_clerk", "medium", 16,
        "The accrual is reversed and the bill posted; any charge nobody agreed to is disputed with the forwarder.",
        ("accrual_trued_up", "accepted_variance")),

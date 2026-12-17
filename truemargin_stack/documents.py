@@ -38,6 +38,7 @@ BLUEPRINT_NAME = "truemargin-commercial-invoice"
 BLUEPRINTS = {                       # CloudFormation id -> (blueprint name, file in truemargin/blueprints)
     "InvoiceBlueprint": (BLUEPRINT_NAME, "commercial_invoice"),
     "PackingListBlueprint": ("truemargin-packing-list", "packing_list"),
+    "EntrySummaryBlueprint": ("truemargin-entry-summary", "entry_summary"),
 }
 PROJECT_NAME = "truemargin-documents"
 POLL_SECONDS = 15

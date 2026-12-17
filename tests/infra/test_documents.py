@@ -32,11 +32,16 @@ def test_blueprint_is_the_file_in_the_repo():
         "Schema": bda.load_blueprint("commercial_invoice")})
 
 
+def test_entry_summary_blueprint_is_the_file_in_the_repo():
+    app_template().has_resource_properties("AWS::Bedrock::Blueprint", {
+        "BlueprintName": "truemargin-entry-summary", "Type": "DOCUMENT",
+        "Schema": bda.load_blueprint("entry_summary")})
+
+
 def test_project_uses_the_blueprints_and_keeps_bounding_boxes():
     app_template().has_resource_properties("AWS::Bedrock::DataAutomationProject", {
         "ProjectName": "truemargin-documents",
-        "CustomOutputConfiguration": {"Blueprints": [Match.object_like({"BlueprintStage": "LIVE"}),
-                                                     Match.object_like({"BlueprintStage": "LIVE"})]},
+        "CustomOutputConfiguration": {"Blueprints": [Match.object_like({"BlueprintStage": "LIVE"})] * 3},
         "StandardOutputConfiguration": {"Document": Match.object_like({
             "Extraction": {"Granularity": {"Types": ["PAGE", "ELEMENT"]}, "BoundingBox": {"State": "ENABLED"}}})},
     })

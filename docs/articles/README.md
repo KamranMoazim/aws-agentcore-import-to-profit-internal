@@ -102,6 +102,22 @@ Stock covers the oldest orders; only 3 customers became newly late.
 Day 7 of 30 👇
 ```
 
+## 8. [Duty Is Per Line, and the Date Matters: HTS Rates, Section 301 and the Broker's 7501 on AWS](08-duty-is-per-line-and-the-date-matters.md)
+
+![Cover 8](covers/cover-08.png)
+
+Share post:
+
+```
+One container, three duty rates: 25%, 28.9% and 15%.
+A blended guess was $468 short.
+- rates kept by date, the one on the entry date applies
+- an estimate per HTS line the day the box is loaded
+- the broker's 7501 read by Bedrock Data Automation
+- every difference goes to the controller, even $1.08
+Day 8 of 30 👇
+```
+
 ## 11. [What Arrived Is a Fact. What Was Invoiced Is a Claim - Cin7 Core, EventBridge Scheduler and a Hash](11-what-arrived-is-a-fact-what-was-invoiced-is-a-claim.md)
 
 ![Cover 11](covers/cover-11.png)

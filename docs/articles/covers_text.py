@@ -85,6 +85,20 @@ COVERS = {
                             "A person approves; nothing is sent"]),
         ],
     },
+    8: {
+        "subtitle": "Duty is per line, and the date matters.",
+        "panels": [
+            ("Domain", ["Rate per HTS line, by entry date",
+                        "Section 301 stacks on top",
+                        "MPF min/max, HMF, no de minimis"]),
+            ("AWS", ["USITC HTS API, weekly sync",
+                     "Estimate on ContainerLoaded",
+                     "BDA reads the broker's 7501"]),
+            ("Guardrails", ["Rates kept by date, never edited",
+                            "7501 checked against the estimate",
+                            "Differences go to a person"]),
+        ],
+    },
     16: {
         "subtitle": "Port the ledger rules into the database.",
         "panels": [
