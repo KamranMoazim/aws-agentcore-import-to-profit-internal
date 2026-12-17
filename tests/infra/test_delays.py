@@ -23,7 +23,7 @@ def _policies_of(role_logical_id: str) -> list[dict]:
 
 
 def test_one_agent_runtime_with_a_container_and_the_pinned_model():
-    [rt] = resources(tpl(), "AWS::BedrockAgentCore::Runtime")
+    [rt] = [r for r in resources(tpl(), "AWS::BedrockAgentCore::Runtime") if r["AgentRuntimeName"] == RUNTIME_NAME]  # day 22 adds one
     assert rt["AgentRuntimeName"] == RUNTIME_NAME
     assert "ContainerUri" in rt["AgentRuntimeArtifact"]["ContainerConfiguration"]
     assert rt["NetworkConfiguration"] == {"NetworkMode": "PUBLIC"}
@@ -32,7 +32,7 @@ def test_one_agent_runtime_with_a_container_and_the_pinned_model():
 
 
 def test_the_agent_can_call_one_model_and_nothing_else():
-    [rt] = resources(tpl(), "AWS::BedrockAgentCore::Runtime")
+    [rt] = [r for r in resources(tpl(), "AWS::BedrockAgentCore::Runtime") if r["AgentRuntimeName"] == RUNTIME_NAME]  # day 22 adds one
     role = rt["RoleArn"]["Fn::GetAtt"][0]
     statements = _policies_of(role)
     actions = set()

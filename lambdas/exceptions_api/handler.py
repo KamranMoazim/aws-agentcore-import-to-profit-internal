@@ -17,6 +17,7 @@ import json
 from db import exceptions_repo
 from db.runtime import data_api_from_env
 from truemargin.exceptions import lifecycle, taxonomy
+from truemargin.exceptions.people import actor_from, roles_from_claims  # noqa: F401  (used by tests)
 
 _db = None
 
@@ -31,23 +32,6 @@ def database():
 def _resp(status: int, body) -> dict:
     return {"statusCode": status, "headers": {"content-type": "application/json"},
             "body": json.dumps(body, default=str)}
-
-
-def roles_from_claims(claims: dict) -> tuple[str, ...]:
-    """cognito:groups arrives as a list, or through the HTTP API as the string "[buyer ops]"."""
-    raw = claims.get("cognito:groups") or []
-    if isinstance(raw, str):
-        raw = raw.strip("[]").replace(",", " ").split()
-    return tuple(r for r in raw if r in taxonomy.ROLES)
-
-
-def actor_from(event: dict) -> lifecycle.Actor | None:
-    claims = ((event.get("requestContext") or {}).get("authorizer") or {}).get("jwt", {}).get("claims") or {}
-    sub = claims.get("sub")
-    if not sub:
-        return None
-    who = claims.get("email") or claims.get("username") or claims.get("cognito:username") or sub
-    return lifecycle.Actor(f"user:{who}", "person", roles_from_claims(claims))
 
 
 def type_json(t: taxonomy.ExceptionType) -> dict:

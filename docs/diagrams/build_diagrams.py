@@ -719,7 +719,59 @@ def day21(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 26: day26}
+def day22(bare: bool = False) -> Path:
+    d = Diagram("day22-an-agent-that-proposes", 1500, 900, bare=bare)
+    d.title("TrueMargin day 22: an agent that proposes, with receipts",
+            "The triage agent reads through an AgentCore Gateway, proposes one resolution, and leaves a hash-chained record")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 100, 1270, 630, "cloud")
+    d.client("clerk", "AP clerk<br>(Cognito token)", 60, 330)
+
+    d.icon("api", "API Gateway HTTP API<br>POST triage, GET decisions<br>same JWT authorizer", "api_gateway", 300, 160)
+    d.icon("tapi", "Triage API Lambda<br>owner or controller,<br>202 at once", "lambda", 300, 400)
+    d.icon("worker", "Triage worker Lambda<br>async, calls the Runtime<br>with the same token", "lambda", 560, 400)
+    d.icon("runtime", "AgentCore Runtime<br>Strands agent<br>12 tool calls at most", "bedrock_agentcore", 820, 160)
+    d.icon("model", "Amazon Bedrock<br>one pinned model", "bedrock", 1080, 160)
+    d.icon("memory", "AgentCore Memory<br>supplier working context<br>30 / 90 day expiry", "bedrock_agentcore", 1300, 160)
+    d.icon("gw", "AgentCore Gateway<br>MCP, Cognito JWT<br>two Lambda targets", "bedrock_agentcore", 820, 400)
+    d.icon("read", "triage-read Lambda<br>5 read tools,<br>every record has a ref", "lambda", 1080, 330)
+    d.icon("prop", "triage-propose Lambda<br>propose_resolution<br>only", "lambda", 1080, 560)
+    d.icon("aurora", "Aurora PostgreSQL<br>ops.decision_record<br>(hash chain, append-only)", "aurora", 1300, 450)
+
+    d.edge("clerk", "api", "", "1", exit_=(0.5, 0), entry=(0, 0.5), points=[(90, 190)])
+    d.edge("api", "tapi", "", "2", badge_at=-0.35)
+    d.edge("tapi", "worker", "Event invoke", "3")
+    d.edge("worker", "runtime", "Bearer token", "4", exit_=(0.5, 0), entry=(0, 0.75), points=[(590, 220)])
+    d.edge("runtime", "model", "", "5")
+    d.edge("runtime", "memory", "leads, not evidence", "6", exit_=(1, 0.25), entry=(0, 0.25),
+           points=[(1050, 145), (1280, 145)], badge_at=-0.3)
+    d.edge("runtime", "gw", "same token", "7", badge_at=-0.3)
+    d.edge("gw", "read", "", "8")
+    d.edge("gw", "prop", "", "9")
+    d.edge("read", "aurora", "read", "")
+    d.edge("prop", "aurora", "refs checked,<br>record appended", "10")
+    d.edge("worker", "aurora", "agent's comment", "11", exit_=(0.5, 1), entry=(1, 0.5),
+           points=[(590, 700), (1440, 700), (1440, 478)], badge_at=-0.75)
+
+    d.note("<b>Every claim has a receipt.</b> The lamps: debit note, 11000 USD,<br>"
+           "citing match:2, packing_line:1/2, po_line:PO-1042/2, variance:1.<br>"
+           "Each ref must exist; a memory note is never evidence.",
+           30, 750, 470, 80)
+    d.note("<b>A record nobody can edit.</b> Each row hashes the one before.<br>"
+           "UPDATE, DELETE and TRUNCATE are refused, and<br>"
+           "verify_chain names the first row that doesn't match.",
+           520, 750, 450, 80)
+    d.note("<b>It proposes; a person decides.</b> No database, S3, email<br>"
+           "or Lambda rights on the Runtime role (IAM simulation).<br>"
+           "The debit note's number is left for the approver.",
+           990, 750, 470, 80)
+    d.note("<b>Steps</b>: 1 ask for triage with the token 2 route 3 start the worker 4 call the Runtime "
+           "5 the model 6 recall notes about the supplier 7 call tools through the Gateway 8 read tools "
+           "9 the one write 10 check refs, append the record, move to proposed 11 post the agent's answer",
+           30, 840, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

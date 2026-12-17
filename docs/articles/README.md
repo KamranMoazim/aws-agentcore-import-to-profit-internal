@@ -229,6 +229,22 @@ Nobody owned it, and the balance goes out Monday.
 Day 21 of 30 👇
 ```
 
+## 22. [An Agent That Proposes, With Receipts - a Triage Agent on Amazon Bedrock AgentCore That Can't Resolve Anything](22-an-agent-that-proposes-with-receipts.md)
+
+![Cover 22](covers/cover-22.png)
+
+Share post:
+
+```
+An agent can gather the evidence for a $110 shortfall in a minute.
+It still can't be the one to settle it.
+- 5 read tools and 1 propose, behind an AgentCore Gateway
+- every ref it cites must exist in the database
+- each proposal is a hash-chained record nobody can edit
+- memory keeps working notes, never amounts or bank details
+Day 22 of 30 👇
+```
+
 ## 26. [The Agent Can't Pay Anyone. Here's the Whole Path to Money - Payment Runs, Mercury Approval Requests and Step Functions](26-the-agent-cant-pay-anyone.md)
 
 ![Cover 26](covers/cover-26.png)

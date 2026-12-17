@@ -197,6 +197,20 @@ COVERS = {
                             "Aging hourly, office hours only"]),
         ],
     },
+    22: {
+        "subtitle": "An agent that proposes, with receipts.",
+        "panels": [
+            ("Domain", ["The lamps: 95 of 100, $110 claimed",
+                        "Evidence a reviewer needs, gathered",
+                        "Debit note number left to a person"]),
+            ("AWS", ["Strands agent on AgentCore Runtime",
+                     "Gateway: 5 read tools + 1 propose",
+                     "Memory: 30/90 day expiry, forget"]),
+            ("Guardrails", ["Every ref must exist, notes aren't",
+                            "Decision records in a hash chain",
+                            "No DB, email or Lambda rights"]),
+        ],
+    },
     26: {
         "subtitle": "The agent can't pay anyone. Here's the whole path to money.",
         "panels": [

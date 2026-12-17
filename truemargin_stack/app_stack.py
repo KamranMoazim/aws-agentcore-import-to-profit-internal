@@ -1,6 +1,6 @@
 """App stack: document inbox, schema migrations, the PO API (day 1), the document pipeline (day 2),
 the shipment API with packing list checks (day 3), the item API for SKU mapping (day 4),
-container tracking (day 6) and the exception inbox (day 21)."""
+container tracking (day 6), the exception inbox (day 21) and the triage agent (day 22)."""
 from __future__ import annotations
 
 from aws_cdk import CustomResource, Duration, RemovalPolicy, Stack
@@ -24,6 +24,7 @@ from truemargin_stack.ledger import Books
 from truemargin_stack.receiving import Receiving
 from truemargin_stack.tracking import Tracking
 from truemargin_stack.exceptions import ExceptionInbox
+from truemargin_stack.triage import Triage
 
 
 class AppStack(Stack):
@@ -131,6 +132,11 @@ class AppStack(Stack):
                              tracking_functions=[self.tracking.webhook, self.tracking.poll],
                              model_id=self.node.try_get_context("agent_model_id"))
         for f in self.delays.functions:
+            f.node.add_dependency(self.schema)
+        # Day 22: the triage agent reads the evidence through a Gateway and proposes; a person decides.
+        self.triage = Triage(self, "Triage", fn=fn, api=self.exceptions.api, users=self.exceptions.users,
+                             client=self.exceptions.client, model_id=self.node.try_get_context("agent_model_id"))
+        for f in self.triage.functions:
             f.node.add_dependency(self.schema)
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:

@@ -16,7 +16,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 2 | 6-10 | Inbound logistics and landed cost | days 6-7 done |
 | 3 | 11-15 | Receiving and inventory | days 11-12 done |
 | 4 | 16-20 | Ledger and true profit | done |
-| 5 | 21-25 | Agents and exceptions | day 21 done |
+| 5 | 21-25 | Agents and exceptions | days 21-22 done |
 | 6 | 26-30 | Running it | day 26 done |
 
 ## Days
@@ -37,6 +37,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 19 | Contribution margin per order, weighted average COGS, estimated vs final margin, splitting a landed cost true-up between COGS and stock, refunds | Shopify webhooks on an EventBridge partner event source, sales Lambda behind SQS, versioned append-only margins | [The profit you reported before the freight bill arrived](docs/articles/19-the-profit-you-reported-before-the-freight-bill-arrived.md) |
 | 20 | Syncing a ledger to the accounting system: one summary journal per day, go-live date, closed books, vendors on A/P, a timeout as unknown | QuickBooks Online API and OAuth 2.0 (rotating refresh token), outbox in Aurora, EventBridge Scheduler, Secrets Manager, single-concurrency Lambda | [The call timed out. Did the journal post?](docs/articles/20-the-call-timed-out-did-the-journal-post.md) |
 | 21 | Exceptions as the job: 34 types with one owner each, SLAs in New York business hours, what resolved means, bank changes closed by call-back | Exception queue on Aurora with an append-only history, Cognito groups as roles with MFA, HTTP API with a JWT authorizer, inbox on S3 and CloudFront, hourly aging to CloudWatch and SNS | [When agents take the routine work, the exceptions are the job](docs/articles/21-when-agents-take-the-routine-work-the-exceptions-are-the-job.md) |
+| 22 | What a reviewer needs to decide an exception; the agent proposes with evidence, a person decides; what an agent may remember about a supplier | Strands agent on AgentCore Runtime, AgentCore Gateway with two Lambda targets (5 read tools, 1 propose), AgentCore Memory with expiry and forget rules, Cognito JWT on Runtime and Gateway, hash-chained append-only decision records, async worker | [An agent that proposes, with receipts](docs/articles/22-an-agent-that-proposes-with-receipts.md) |
 | 26 | Payment runs from terms and due dates, the 70% against the B/L copy, dual control, bank detail changes, recovery | Mercury send-money approval requests (sandbox), Step Functions submit and hourly check, own HTTP API, tm_payments DB role, Cedar and IAM tests that no agent can pay | [The agent can't pay anyone](docs/articles/26-the-agent-cant-pay-anyone.md) |
 
 ## Run it locally
@@ -53,6 +54,8 @@ The database tests need Postgres 16 with pgvector at `postgresql://postgres:post
 `docker compose up -d db` gives you one, or set `TRUEMARGIN_PG_DSN` to use another. Without it they are skipped.
 
 Day 21's inbox shows every exception type, but most of days 5 to 20 are not built yet (6, 7, 11, 12 and 17 to 19 are; all but 18 raise their own). Until they are, `scripts/seed_exceptions.py` raises a stand-in for each of their types from `tests/fixtures/example/exceptions_planned.json`, marked with the day that will raise it for real.
+
+Day 22's triage agent is tested through its contract (prompt, tool budget, memory rules) and its tools end to end; the Strands loop and the AgentCore Runtime, Gateway and Memory have not run against AWS. Day 24 adds the approval side of the decision records and a Triage button in the inbox; until then triage is `POST /exceptions/{id}/triage`.
 
 ## Layout
 
