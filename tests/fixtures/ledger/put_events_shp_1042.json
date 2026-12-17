@@ -12,7 +12,7 @@
  {
   "Source": "truemargin",
   "DetailType": "Loaded On Board",
-  "Detail": "{\"event_id\":\"bl:BWFSZX26100817\",\"shipment_ref\":\"SHP-1042\",\"bl_number\":\"BWFSZX26100817\",\"on_board_date\":\"2026-10-28\",\"pos\":[{\"po_number\":\"PO-1042\",\"supplier_code\":\"FSLY\",\"currency\":\"USD\",\"goods_value\":\"13840.00\",\"deposit\":\"4152.00\"},{\"po_number\":\"PO-1043\",\"supplier_code\":\"DGBW\",\"currency\":\"CNY\",\"goods_value\":\"44300.00\",\"deposit\":\"13290.00\",\"rate\":\"7.1600\",\"rate_date\":\"2026-10-24\"}]}"
+  "Detail": "{\"event_id\":\"bl:BWFSZX26100817\",\"shipment_ref\":\"SHP-1042\",\"bl_number\":\"BWFSZX26100817\",\"on_board_date\":\"2026-10-28\",\"pos\":[{\"po_number\":\"PO-1042\",\"supplier_code\":\"FSLY\",\"currency\":\"USD\",\"goods_value\":\"13840.00\",\"deposit\":\"4152.00\"},{\"po_number\":\"PO-1043\",\"supplier_code\":\"DGBW\",\"currency\":\"CNY\",\"goods_value\":\"44300.00\",\"deposit\":\"13290.00\",\"rate_date\":\"2026-10-24\"}]}"
  },
  {
   "Source": "truemargin",

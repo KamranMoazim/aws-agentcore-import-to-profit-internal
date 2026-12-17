@@ -1,0 +1,27 @@
+{
+ "_note": "Built from the Frankfurter v2 OpenAPI schema (GET /v2/rates with providers=ECB&expand=providers), not recorded live: this build's network does not reach api.frankfurter.dev. The rates are illustrative stand-ins for the ECB USD/CNY reference rate. `make live-frankfurter` runs the client against the real API.",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "rates",
+    "query": {
+     "from": "2026-12-10",
+     "to": "2026-12-17",
+     "base": "USD",
+     "quotes": "CNY",
+     "providers": "ECB",
+     "expand": "providers"
+    }
+   },
+   "response": {
+    "status": 429,
+    "headers": {
+     "Content-Type": "text/plain",
+     "Retry-After": "60"
+    },
+    "body": "Too Many Requests"
+   }
+  }
+ ]
+}

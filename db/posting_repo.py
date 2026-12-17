@@ -11,6 +11,8 @@ would wait forever).
 from __future__ import annotations
 
 import json
+from datetime import date
+from decimal import Decimal
 
 from db import ledger_repo
 from db.executor import DatabaseError, Executor
@@ -32,6 +34,11 @@ class LedgerFacts:
         net = sum((1 if ln.side is ledger.Side.DEBIT else -1) * ln.amount.minor
                   for ln in ledger_repo.lines(self.db, account=account, **dims))
         return Money(net if acct.normal_side is ledger.Side.DEBIT else -net, acct.currency)
+
+    def rate(self, currency: str, on: date) -> Decimal | None:
+        from db import fx_repo                       # fx_repo shares this module's lock
+        r = fx_repo.rate_on(self.db, currency, on)
+        return r.rate if r else None
 
     def posted(self, event_type: str, ref: str) -> bool:
         return bool(self.db.execute("""

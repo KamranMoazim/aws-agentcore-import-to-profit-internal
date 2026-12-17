@@ -392,7 +392,48 @@ def day6(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 11: day11, 16: day16, 17: day17}
+def day18(bare: bool = False) -> Path:
+    d = Diagram("day18-the-invoice-in-yuan-in-dollars", 1500, 900, bare=bare)
+    d.title("TrueMargin day 18: the invoice was 44,300 yuan. What did it cost in dollars?",
+            "ECB reference rates, booking at the invoice date, month-end revaluation, realized FX on payment")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 200, 100, 1080, 600, "cloud")
+    d.vertex("Frankfurter API<br>ECB reference rates<br>(no key)", EXTERNAL, 1305, 150, 180, 80, "frankfurter")
+    d.client("controller", "Controller<br>reads the<br>trial balance", 60, 600)
+
+    d.icon("sched", "Amazon EventBridge<br>Scheduler: weekdays,<br>and the 1st", "eventbridge", 300, 290)
+    d.icon("rates", "FX rates Lambda<br>fetch, store once", "lambda", 560, 160)
+    d.icon("reval", "FX revalue Lambda<br>month end, 2010 only", "lambda", 560, 440)
+    d.icon("bus", "Amazon EventBridge<br>Loaded On Board,<br>Balance Paid", "eventbridge", 300, 545)
+    d.icon("posting", "Posting Lambda (day 17)<br>rate on the invoice date", "lambda", 820, 545)
+    d.icon("aurora", "Aurora PostgreSQL<br>master.fx_rate<br>ledger.journal_line", "aurora", 1060, 440, "right")
+
+    d.edge("sched", "rates", "", "1", exit_=(1, 0.3), entry=(0, 0.5), points=[(450, 308), (450, 190)])
+    d.edge("rates", "frankfurter", "GET /v2/rates", "2", dashed=True, exit_=(0.5, 0), entry=(0.5, 0),
+           points=[(590, 125), (1395, 125)])
+    d.edge("rates", "aurora", "insert-only rates", "3", exit_=(1, 0.5), entry=(0.5, 0), points=[(1090, 190)])
+    d.edge("sched", "reval", "", "6", dashed=True, exit_=(1, 0.7), entry=(0, 0.5), points=[(480, 332), (480, 470)])
+    d.edge("reval", "aurora", "CNY 0.00, USD difference", "7", exit_=(1, 0.5), entry=(0, 0.5))
+    d.edge("bus", "posting", "", "4")
+    d.edge("posting", "aurora", "book at ECB,<br>pay at the bank", "5", exit_=(1, 0.5), entry=(0.25, 1),
+           points=[(1075, 575)])
+    d.edge("controller", "aurora", "", "8", dashed=True, exit_=(1, 0.5), entry=(0.75, 1),
+           points=[(160, 630), (160, 680), (1105, 680)])
+
+    d.note("<b>Three rates, one invoice.</b> Booked at 7.1600 (ECB, invoice date): $4,331.01.<br>"
+           "Oct 31 at 7.1220: +$23.10 unrealized. Nov 30 at 7.1490: -$16.44.<br>"
+           "Paid Dec 8 at the bank's 7.1050: $4,364.53, so $26.86 realized.",
+           40, 720, 610, 80)
+    d.note("<b>The yuan don't move, the dollars do.</b> The revaluation line on 2010<br>"
+           "carries CNY 0.00 and the dollar difference, against 7010. The yuan<br>"
+           "deposit (1210) is not revalued: it is settled in goods, not cash.",
+           680, 720, 600, 80)
+    d.note("<b>Steps</b>: 1 on schedule 2 fetch ECB rates 3 store each day once 4 an event arrives "
+           "5 post it at the rate in force 6 on the 1st 7 revalue what is still owed 8 the controller reads the books",
+           40, 820, 1240, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 11: day11, 16: day16, 17: day17, 18: day18}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

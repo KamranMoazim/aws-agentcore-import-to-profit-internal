@@ -132,3 +132,19 @@ The second one waited an hour for goods already on the shelf.
 - event ID + hash: posted once, in any order
 Day 17 of 30 👇
 ```
+
+## 18. [The Invoice Was 44,300 Yuan. What Did It Cost in Dollars? - ECB Rates, Month-End Revaluation and Realized FX on AWS](18-the-invoice-was-44300-yuan-what-did-it-cost-in-dollars.md)
+
+![Cover 18](covers/cover-18.png)
+
+Share post:
+
+```
+The invoice was 44,300 yuan.
+In dollars it was 4 different numbers, all of them right.
+- booked at the ECB rate on the invoice date
+- revalued at each month end, yuan unchanged
+- paid at the bank's rate, the rest is realized FX
+- booked + FX = exactly what left the bank
+Day 18 of 30 👇
+```

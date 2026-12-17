@@ -51,3 +51,44 @@ def test_posting_lambda_reads_the_queue_and_the_data_api_only():
     assert {a for a in acts if not a.startswith(("rds-data:", "secretsmanager:", "kms:"))} == {
         "sqs:ReceiveMessage", "sqs:ChangeMessageVisibility", "sqs:GetQueueUrl", "sqs:DeleteMessage",
         "sqs:GetQueueAttributes"}
+
+
+def _schedules():
+    from tests.infra.test_documents import app_template
+    return {s["Name"]: s for s in resources(app_template(), "AWS::Scheduler::Schedule")}
+
+
+def test_fx_schedules_fetch_rates_on_weekdays_and_revalue_on_the_first():
+    s = _schedules()
+    rates, reval = s["truemargin-fx-rates"], s["truemargin-fx-revalue"]
+    assert rates["ScheduleExpression"] == "cron(0 17 ? * MON-FRI *)"
+    assert rates["ScheduleExpressionTimezone"] == "Etc/UTC"
+    assert reval["ScheduleExpression"] == "cron(0 6 1 * ? *)"
+    assert reval["ScheduleExpressionTimezone"] == "America/New_York"
+    for sch in (rates, reval):
+        assert sch["State"] == "ENABLED"
+        assert sch["Target"]["RetryPolicy"] == {"MaximumEventAgeInSeconds": 7200, "MaximumRetryAttempts": 2}
+
+
+def test_each_fx_schedule_role_invokes_its_own_lambda_only():
+    from tests.infra.test_documents import app_template
+    tpl = app_template().to_json()["Resources"]
+    fns = {r["Properties"].get("FunctionName"): lid for lid, r in tpl.items() if r["Type"] == "AWS::Lambda::Function"}
+    for name, sch in _schedules().items():
+        if not name.startswith("truemargin-fx-"):
+            continue
+        assert sch["Target"]["Arn"] == {"Fn::GetAtt": [fns[name], "Arn"]}
+        role = sch["Target"]["RoleArn"]["Fn::GetAtt"][0]
+        trust = tpl[role]["Properties"]["AssumeRolePolicyDocument"]["Statement"][0]
+        assert trust["Condition"]["StringEquals"]["aws:SourceArn"].endswith(f":schedule/default/{name}")
+        sts = [st for r in tpl.values() if r["Type"] == "AWS::IAM::Policy" and {"Ref": role} in r["Properties"]["Roles"]
+               for st in r["Properties"]["PolicyDocument"]["Statement"]]
+        assert [st["Action"] for st in sts] == ["lambda:InvokeFunction"]
+        assert sts[0]["Resource"][0] == {"Fn::GetAtt": [fns[name], "Arn"]}
+
+
+def test_fx_lambdas_use_the_data_api_only():
+    _, app = templates()
+    for name in ("truemargin-fx-rates", "truemargin-fx-revalue"):
+        acts = _role_actions(app, name)
+        assert acts and all(a.startswith(("rds-data:", "secretsmanager:", "kms:", "logs:")) for a in acts), acts

@@ -28,11 +28,12 @@ from datetime import date
 from decimal import Decimal
 from typing import Callable, Protocol
 
-from truemargin import ledger
+from truemargin import fx, ledger
 from truemargin.ledger import FUNCTIONAL, Entry, Line, Side
 from truemargin.money import Money
 
 SOURCE = "truemargin"
+RATE_MAX_AGE_DAYS = 7            # an ECB rate older than a week is a gap in the data, not a rate
 
 # Accounts named by role, then by currency where the role has one account per currency.
 ROLES: dict[str, dict[str, str]] = {
@@ -44,6 +45,7 @@ ROLES: dict[str, dict[str, str]] = {
     "claims": {"USD": "1320"},
     "accrued_freight": {"USD": "2100"},
     "accrued_duty": {"USD": "2110"},
+    "fx_realized": {"USD": "7000"},
 }
 
 
@@ -87,13 +89,15 @@ class Facts(Protocol):
     def balance(self, account: str, **dims) -> Money: ...
     def foreign(self, account: str, **dims) -> Money: ...
     def posted(self, event_type: str, ref: str) -> bool: ...
+    def rate(self, currency: str, on: date) -> Decimal | None: ...
 
 
 class LinesFacts:
     """Facts from a list of lines already posted (tests, and a dry run of a whole journal)."""
 
-    def __init__(self, entries: list[Entry] | None = None):
+    def __init__(self, entries: list[Entry] | None = None, rates: dict[str, dict[date, Decimal]] | None = None):
         self.entries: list[Entry] = list(entries or [])
+        self.rates = rates or {}
 
     def _lines(self, account: str, dims: dict) -> list[Line]:
         return [ln for e in self.entries for ln in e.lines if ln.account == account
@@ -111,6 +115,11 @@ class LinesFacts:
 
     def posted(self, event_type: str, ref: str) -> bool:
         return any(e.source == event_type and e.source_ref == ref for e in self.entries)
+
+    def rate(self, currency: str, on: date) -> Decimal | None:
+        """The last rate published on or before `on`, within a week (as the database lookup)."""
+        known = [d for d in self.rates.get(currency, {}) if d <= on and (on - d).days <= RATE_MAX_AGE_DAYS]
+        return self.rates[currency][max(known)] if known else None
 
 
 @dataclass(frozen=True)
@@ -156,10 +165,18 @@ def _deposit_paid(d: dict, facts: Facts) -> dict:
     return {"deposit": _usd_line(amount, usd), "cash": _usd_line(usd, usd)}
 
 
-def _rate(d: dict) -> Decimal:
-    if "rate" not in d:
-        raise ledger.Invalid(f"{d.get('po_number')}: a {d.get('currency')} balance needs the rate (CNY per USD)")
-    return Decimal(str(d["rate"]))
+def _rate(d: dict, facts: Facts) -> Decimal:
+    """The rate on the invoice date. A rate on the event (a contracted rate) wins; otherwise the
+    ECB reference rate in force on rate_date, from the rates the FX job stores."""
+    if d.get("rate"):
+        return Decimal(str(d["rate"]))
+    if not d.get("rate_date"):
+        raise ledger.Invalid(f"{d.get('po_number')}: a {d.get('currency')} balance needs rate_date (the invoice date)")
+    on = date.fromisoformat(d["rate_date"])
+    rate = facts.rate(d["currency"], on)
+    if rate is None:
+        raise NotReady(f"{d.get('po_number')}: no USD/{d['currency']} rate on or before {on} yet")
+    return rate
 
 
 def _loaded(d: dict, facts: Facts) -> dict:
@@ -182,7 +199,7 @@ def _loaded(d: dict, facts: Facts) -> dict:
         balance = goods - dep_foreign
         if balance.minor < 0:
             raise ledger.Invalid(f"{p['po_number']}: deposits on the books ({dep_foreign}) exceed the goods ({goods})")
-        bal_usd = balance if cur == FUNCTIONAL else ledger.to_functional(balance, _rate(p))
+        bal_usd = balance if cur == FUNCTIONAL else ledger.to_functional(balance, _rate(p, facts))
         pos.append({**p, "transit": _usd_line(dep_usd + bal_usd, dep_usd + bal_usd),
                     "deposit": _usd_line(dep_foreign, dep_usd), "payable": _usd_line(balance, bal_usd)})
     return {"pos": pos}
@@ -236,14 +253,21 @@ def _received(d: dict, facts: Facts) -> dict:
 
 
 def _balance_paid(d: dict, facts: Facts) -> dict:
+    """Pay what's owed. A yuan balance comes off the payable at what the books carry it at
+    (booked, then revalued each month end); the dollars that left the bank minus that is the
+    realized FX gain or loss."""
     cur = d["currency"]
-    if cur != FUNCTIONAL:
-        raise Unsupported("a yuan balance is paid with an FX gain or loss: see truemargin.fx (day 18)")
     amount = _money(d, "amount", cur)
-    owed = facts.balance("2000", po_number=d["po_number"])
+    payable = ROLES["payables"][cur]
+    owed = facts.foreign(payable, po_number=d["po_number"])
     if owed.minor < amount.minor:
         raise NotReady(f"{d['po_number']}: {owed} owed on the books, {amount} paid; the goods aren't on board yet")
-    return {"payable": _usd_line(amount, amount), "cash": _usd_line(amount, amount)}
+    if cur == FUNCTIONAL:
+        return {"payable": _usd_line(amount, amount), "cash": _usd_line(amount, amount)}
+    paid = _money(d, "usd_paid", FUNCTIONAL)          # what the bank charged, at its rate that day
+    carried = fx.carrying_share(facts.balance(payable, po_number=d["po_number"]), owed, amount)
+    return {"payable": _usd_line(amount, carried), "cash": _usd_line(paid, paid),
+            "fx": _usd_line(paid - carried, paid - carried)}
 
 
 L = LineTemplate
@@ -275,7 +299,8 @@ RULES: dict[str, Rule] = {r.type: r for r in (
         L("transit", "credit", "transit", memo="Out of transit"))),
     Rule("Balance Paid", "Balance to {supplier_code} for {po_number}", "paid_on", _balance_paid, (
         L("payables", "debit", "payable", currency="currency"),
-        L("cash", "credit", "cash", memo="T/T from the bank"))),
+        L("cash", "credit", "cash", memo="T/T from the bank"),
+        L("fx_realized", "variance", "fx", memo="Realized FX: dollars paid minus dollars carried"))),
 )}
 
 
@@ -344,6 +369,7 @@ class _Blank(dict):
 class Journal:
     """Run a list of events through the rules in order, with facts from what was posted so far."""
     entries: list[Entry] = field(default_factory=list)
+    rates: dict[str, dict[date, Decimal]] = field(default_factory=dict)
 
     def post(self, event: Event) -> Entry:
         for x in self.entries:                       # answered from the key, before the rule runs again
@@ -351,6 +377,6 @@ class Journal:
                 if x.meta.get("event_hash") != event.content_hash():
                     raise EventReused(f"event {event.id} was posted with other content")
                 return x
-        e = entry_for(event, LinesFacts(self.entries))
+        e = entry_for(event, LinesFacts(self.entries, self.rates))
         self.entries.append(e)
         return e

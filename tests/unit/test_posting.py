@@ -7,12 +7,15 @@ from hypothesis import given
 from hypothesis import strategies as st
 
 from tests.conftest import load_json
+from tests.support.fx import rates_by_currency
 from truemargin import ledger, posting
 from truemargin.ledger import Side
 from truemargin.money import Money
 from truemargin.posting import Event, Journal, LinesFacts
 
 D, C = Side.DEBIT, Side.CREDIT
+
+RATES = rates_by_currency()
 
 
 def usd(s):
@@ -23,8 +26,12 @@ def events():
     return [Event.from_eventbridge(e) for e in load_json("ledger/shp_1042_events.json")["events"]]
 
 
+def facts(entries=None):
+    return LinesFacts(entries, RATES)
+
+
 def journal(n=None):
-    j = Journal()
+    j = Journal(rates=RATES)
     for e in events()[:n]:
         j.post(e)
     return j
@@ -35,7 +42,7 @@ def lines_of(entry):
 
 
 def bal(j, account, **dims):
-    return LinesFacts(j.entries).balance(account, **dims)
+    return facts(j.entries).balance(account, **dims)
 
 
 def test_deposits_are_prepayments():
@@ -91,7 +98,7 @@ def test_the_full_journal_ties():
     debit = sum(v for k, v in tb.items() if ledger.ACCOUNTS[k].normal_side is D)
     credit = sum(v for k, v in tb.items() if ledger.ACCOUNTS[k].normal_side is C)
     assert debit == credit
-    assert LinesFacts(j.entries).foreign("2010") == Money.of("31010.00", "CNY")
+    assert facts(j.entries).foreign("2010") == Money.of("31010.00", "CNY")
 
 
 def test_events_are_idempotent_by_business_id():
@@ -112,16 +119,16 @@ def test_eventbridge_id_is_the_fallback_key():
 def test_receipt_before_loading_or_the_estimate_waits():
     receipt = events()[6]
     with pytest.raises(posting.NotReady):
-        posting.entry_for(receipt, LinesFacts())
+        posting.entry_for(receipt, facts())
     with pytest.raises(posting.NotReady, match="Costs Accrued"):
-        posting.entry_for(receipt, LinesFacts(journal(3).entries))
+        posting.entry_for(receipt, facts(journal(3).entries))
 
 
 def test_freight_bill_in_transit_goes_to_transit_and_a_cheaper_bill_credits_it():
     j = journal(4)
     bill = events()[7]
     cheaper = Event(bill.id, bill.type, {**bill.detail, "amount": "3950.00"})
-    e = posting.entry_for(cheaper, LinesFacts(j.entries))
+    e = posting.entry_for(cheaper, facts(j.entries))
     assert lines_of(e) == [("2100", D, usd("4200.00")), ("1300", C, usd("250.00")), ("2000", C, usd("3950.00"))]
 
 
@@ -138,13 +145,13 @@ def test_a_bill_before_the_departure_estimate_waits():
     j = journal(3)
     for bill in (events()[7], events()[5]):
         with pytest.raises(posting.NotReady, match="estimate"):
-            posting.entry_for(bill, LinesFacts(j.entries))
+            posting.entry_for(bill, facts(j.entries))
 
 
 def test_loading_before_the_deposits_waits():
     j = journal(1)
     with pytest.raises(posting.NotReady, match="PO-1043"):
-        posting.entry_for(events()[2], LinesFacts(j.entries))
+        posting.entry_for(events()[2], facts(j.entries))
 
 
 def test_loading_with_more_deposit_than_the_po_asks_is_refused():
@@ -153,34 +160,101 @@ def test_loading_with_more_deposit_than_the_po_asks_is_refused():
     detail = copy.deepcopy(ev.detail)
     detail["pos"][0]["deposit"] = "4000.00"
     with pytest.raises(ledger.Invalid, match="asks for"):
-        posting.entry_for(Event(ev.id, ev.type, detail), LinesFacts(j.entries))
+        posting.entry_for(Event(ev.id, ev.type, detail), facts(j.entries))
 
 
-def test_cny_balance_payment_is_day_18():
-    ev = Event("pay:x", "Balance Paid", {"po_number": "PO-1043", "supplier_code": "DGBW", "paid_on": "2026-11-02",
-                                         "currency": "CNY", "amount": "31010.00"})
-    with pytest.raises(posting.Unsupported, match="day 18"):
-        posting.entry_for(ev, LinesFacts(journal(3).entries))
+def brightway_payment():
+    return Event.from_eventbridge(load_json("ledger/brightway_payment.json")["events"][0])
+
+
+def test_cny_balance_payment_books_realized_fx():
+    j = journal(3)
+    e = posting.entry_for(brightway_payment(), facts(j.entries))
+    got = {ln.account: (ln.side, ln.amount, ln.usd) for ln in e.lines}
+    assert got["2010"] == (D, Money.of("31010.00", "CNY"), usd("4331.01"))
+    assert got["1000"] == (C, usd("4364.53"), usd("4364.53"))
+    assert got["7000"] == (D, usd("33.52"), usd("33.52"))
+    j.entries.append(e)
+    assert facts(j.entries).foreign("2010") == Money.of("0.00", "CNY")
+    assert bal(j, "2010") == usd("0.00")
+
+
+def test_a_payment_at_a_better_rate_is_a_gain():
+    j = journal(3)
+    ev = brightway_payment()
+    e = posting.entry_for(Event(ev.id, ev.type, {**ev.detail, "usd_paid": "4300.00"}), facts(j.entries))
+    got = {ln.account: (ln.side, ln.usd) for ln in e.lines}
+    assert got["7000"] == (C, usd("31.01"))
+
+
+def test_a_part_payment_carries_its_share_of_the_booked_dollars():
+    j = journal(3)
+    ev = brightway_payment()
+    half = posting.entry_for(Event("p1", ev.type, {**ev.detail, "amount": "15505.00", "usd_paid": "2180.00"}),
+                             facts(j.entries))
+    got = {ln.account: ln.usd for ln in half.lines}
+    assert got["2010"] == usd("2165.50")
+    j.entries.append(half)
+    rest = posting.entry_for(Event("p2", ev.type, {**ev.detail, "amount": "15505.00", "usd_paid": "2184.53"}),
+                             facts(j.entries))
+    j.entries.append(rest)
+    assert bal(j, "2010") == usd("0.00")
+    assert facts(j.entries).balance("7000") == usd("33.52")
+
+
+def test_paying_more_yuan_than_is_owed_waits():
+    j = journal(3)
+    ev = brightway_payment()
+    with pytest.raises(posting.NotReady):
+        posting.entry_for(Event(ev.id, ev.type, {**ev.detail, "amount": "40000.00"}), facts(j.entries))
+
+
+def test_a_cny_payment_needs_the_dollars_the_bank_charged():
+    j = journal(3)
+    ev = brightway_payment()
+    with pytest.raises(ledger.Invalid, match="usd_paid"):
+        posting.entry_for(Event(ev.id, ev.type, {k: v for k, v in ev.detail.items() if k != "usd_paid"}),
+                          facts(j.entries))
+
+
+def test_the_balance_is_booked_at_the_rate_in_force_on_the_invoice_date():
+    j = journal(2)
+    ev = events()[2]
+    assert ev.detail["pos"][1]["rate_date"] == "2026-10-24"
+    e = posting.entry_for(ev, facts(j.entries))
+    (ln,) = [x for x in e.lines if x.account == "2010"]
+    assert ln.usd == usd("4331.01")
+    detail = copy.deepcopy(ev.detail)
+    detail["pos"][1]["rate"] = "7.1000"
+    e = posting.entry_for(Event(ev.id, ev.type, detail), facts(j.entries))
+    (ln,) = [x for x in e.lines if x.account == "2010"]
+    assert ln.usd == usd("4367.61")
+
+
+def test_loading_waits_for_the_rate():
+    j = journal(2)
+    with pytest.raises(posting.NotReady, match="rate"):
+        posting.entry_for(events()[2], LinesFacts(j.entries))
 
 
 def test_balance_paid_before_title_passes_waits():
     with pytest.raises(posting.NotReady):
-        posting.entry_for(events()[4], LinesFacts(journal(2).entries))
+        posting.entry_for(events()[4], facts(journal(2).entries))
 
 
 def test_unknown_event_and_missing_fields():
     with pytest.raises(posting.Unsupported):
-        posting.entry_for(Event("x", "Container Painted", {}), LinesFacts())
+        posting.entry_for(Event("x", "Container Painted", {}), facts())
     bad = events()[0]
     with pytest.raises(ledger.Invalid, match="amount"):
         posting.entry_for(Event(bad.id, bad.type, {k: v for k, v in bad.detail.items() if k != "amount"}),
-                          LinesFacts())
+                          facts())
     with pytest.raises(ledger.Invalid, match="rate"):
         j = journal(2)
         ev = events()[2]
         detail = copy.deepcopy(ev.detail)
-        del detail["pos"][1]["rate"]
-        posting.entry_for(Event(ev.id, ev.type, detail), LinesFacts(j.entries))
+        del detail["pos"][1]["rate_date"]
+        posting.entry_for(Event(ev.id, ev.type, detail), facts(j.entries))
 
 
 def test_deposits_larger_than_the_goods_are_refused():
@@ -190,7 +264,7 @@ def test_deposits_larger_than_the_goods_are_refused():
     detail["pos"][0]["goods_value"] = "4000.00"
     del detail["pos"][0]["deposit"]
     with pytest.raises(ledger.Invalid, match="exceed"):
-        posting.entry_for(Event(ev.id, ev.type, detail), LinesFacts(j.entries))
+        posting.entry_for(Event(ev.id, ev.type, detail), facts(j.entries))
 
 
 def test_every_rule_names_accounts_in_the_chart():
@@ -208,7 +282,7 @@ def test_any_bill_against_any_accrual_balances_and_clears(accrued, actual):
         source="Costs Accrued", source_ref="SHP-1042"))
     bill = events()[7]
     ev = Event("b", bill.type, {**bill.detail, "amount": str(Money(actual, "USD").as_decimal())})
-    e = posting.entry_for(ev, LinesFacts(j.entries))
+    e = posting.entry_for(ev, facts(j.entries))
     j.entries.append(e)
     assert bal(j, "2100", shipment_ref="SHP-1042") == usd("0.00")
 

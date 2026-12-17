@@ -20,3 +20,6 @@ live-titan:
 
 live-cin7:
 	python3 scripts/live_cin7.py --days 7
+
+live-frankfurter:
+	python3 scripts/live_frankfurter.py --from 2026-10-17 --to 2026-10-24

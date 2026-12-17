@@ -1,0 +1,20 @@
+{
+ "_note": "PO-1043's yuan balance paid to Dongguan Brightway on Dec 8. usd_paid is what the bank charged at its own rate that day (7.1050, against an ECB reference of 7.1180). Illustrative figures.",
+ "events": [
+  {
+   "id": "eb-0009",
+   "source": "truemargin",
+   "detail-type": "Balance Paid",
+   "detail": {
+    "event_id": "pay:MCY-261208-01",
+    "po_number": "PO-1043",
+    "supplier_code": "DGBW",
+    "paid_on": "2026-12-08",
+    "currency": "CNY",
+    "amount": "31010.00",
+    "usd_paid": "4364.53",
+    "bank_rate": "7.1050"
+   }
+  }
+ ]
+}

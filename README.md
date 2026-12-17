@@ -15,7 +15,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 1 | 1-5 | Supplier documents | days 1-4 done |
 | 2 | 6-10 | Inbound logistics and landed cost | day 6 done |
 | 3 | 11-15 | Receiving and inventory | day 11 done |
-| 4 | 16-20 | Ledger and true profit | days 16-17 done |
+| 4 | 16-20 | Ledger and true profit | days 16-18 done |
 | 5 | 21-25 | Agents and exceptions | planned |
 | 6 | 26-30 | Running it | planned |
 
@@ -31,6 +31,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 11 | Warehouse receiving: stated, packed, received, damaged; FOB damage is ours to claim; the ASN check | Cin7 Core API client (header auth, 60 calls/min, 429), EventBridge Scheduler, Secrets Manager, receipts stored once by content hash | [What arrived is a fact. What was invoiced is a claim](docs/articles/11-what-arrived-is-a-fact-what-was-invoiced-is-a-claim.md) |
 | 16 | Double entry, an importer's chart of accounts, USD books with yuan payables, reversals not edits | Ledger schema on Aurora, deferred constraint triggers, append-only journal, idempotent ledger API | [Port the ledger rules into the database](docs/articles/16-port-the-ledger-rules-into-the-database.md) |
 | 17 | Goods in transit, accruing freight and duty at departure, clearing estimates with bills, variances to the goods | EventBridge rule to SQS, posting Lambda with partial batch failures, posting rules as data, advisory lock | [Every event in the container's life is a journal entry](docs/articles/17-every-event-in-the-containers-life-is-a-journal-entry.md) |
+| 18 | Functional vs foreign currency, booking at the invoice date, month-end revaluation, realized and unrealized FX, the bank's spread | Frankfurter (ECB) client, EventBridge Scheduler, insert-only rates table, FX Lambdas | [The invoice was 44,300 yuan. What did it cost in dollars?](docs/articles/18-the-invoice-was-44300-yuan-what-did-it-cost-in-dollars.md) |
 
 ## Run it locally
 

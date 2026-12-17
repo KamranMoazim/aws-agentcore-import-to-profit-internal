@@ -204,7 +204,9 @@ def validate(entry: Entry, accounts: dict[str, Account] = ACCOUNTS) -> None:
                           f"not {ln.amount.currency}")
         if ln.amount.currency != FUNCTIONAL and ln.functional is None:
             raise Invalid(f"line {i}: a {ln.amount.currency} line needs its USD amount")
-        if ln.amount.minor <= 0 or ln.usd.minor <= 0:
+        if ln.amount.minor == 0 and acct.revalue and ln.usd.minor > 0:
+            pass                                   # a revaluation: dollars move, the yuan owed don't (day 18)
+        elif ln.amount.minor <= 0 or ln.usd.minor <= 0:
             raise Invalid(f"line {i}: amounts are positive; the side says which way it goes")
         if ln.usd.currency != FUNCTIONAL:
             raise Invalid(f"line {i}: the functional amount is in {FUNCTIONAL}")

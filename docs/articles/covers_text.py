@@ -113,4 +113,18 @@ COVERS = {
                             "Event ID + hash: posts once"]),
         ],
     },
+    18: {
+        "subtitle": "The invoice was 44,300 yuan. What did it cost in dollars?",
+        "panels": [
+            ("Domain", ["Booked at the invoice date",
+                        "Revalued at each month end",
+                        "Realized at the bank's rate"]),
+            ("AWS", ["ECB rates from Frankfurter",
+                     "Two EventBridge schedules",
+                     "Rates and FX lines in Aurora"]),
+            ("Guardrails", ["Published rates never change",
+                            "FX on the P&L, not inventory",
+                            "Booked + FX = what was paid"]),
+        ],
+    },
 }

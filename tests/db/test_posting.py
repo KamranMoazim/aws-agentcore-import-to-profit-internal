@@ -3,8 +3,9 @@ import json
 
 import pytest
 
-from db import ledger_repo, posting_repo
+from db import fx_repo, ledger_repo, posting_repo
 from tests.conftest import load_json
+from tests.support.fx import example_rates, rates_by_currency
 from truemargin import posting
 from truemargin.money import Money
 
@@ -13,6 +14,11 @@ pytest.importorskip("psycopg")
 
 def envelopes():
     return load_json("ledger/shp_1042_events.json")["events"]
+
+
+@pytest.fixture(autouse=True)
+def _rates(db):
+    fx_repo.store(db, example_rates())
 
 
 @pytest.fixture()
@@ -43,7 +49,7 @@ def test_the_whole_journal_posts_and_ties(db, lam):
 
 
 def test_db_and_pure_journal_agree(db):
-    j = posting.Journal()
+    j = posting.Journal(rates=rates_by_currency())
     for env in envelopes():
         ev = posting.Event.from_eventbridge(env)
         pure = j.post(ev)

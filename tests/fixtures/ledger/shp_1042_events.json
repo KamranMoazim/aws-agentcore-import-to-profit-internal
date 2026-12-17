@@ -1,5 +1,5 @@
 {
-  "_note": "The running example's events from PO to receipt, as EventBridge delivers them. The freight and duty estimates and actuals, and the CNY figures, are illustrative stand-ins until days 8-10 (duty, freight, landed cost) and day 18 (ECB rates) produce them.",
+  "_note": "The running example's events from PO to receipt, as EventBridge delivers them. The freight and duty estimates and actuals, are illustrative stand-ins until days 8-10 (duty, freight, landed cost) produce them. PO-1043's yuan balance is booked at the ECB rate in force on its invoice date (rate_date), from master.fx_rate (day 18).",
   "events": [
     {"id": "eb-0001", "source": "truemargin", "detail-type": "Deposit Paid",
      "detail": {"event_id": "pay:MCY-260905-01", "po_number": "PO-1042", "supplier_code": "FSLY",
@@ -14,7 +14,7 @@
                   {"po_number": "PO-1042", "supplier_code": "FSLY", "currency": "USD", "goods_value": "13840.00",
                    "deposit": "4152.00"},
                   {"po_number": "PO-1043", "supplier_code": "DGBW", "currency": "CNY", "goods_value": "44300.00", "deposit": "13290.00",
-                   "rate": "7.1600", "rate_date": "2026-10-24"}]}},
+                   "rate_date": "2026-10-24"}]}},
     {"id": "eb-0004", "source": "truemargin", "detail-type": "Costs Accrued",
      "detail": {"event_id": "accrual:SHP-1042:departure", "shipment_ref": "SHP-1042", "accrued_on": "2026-10-28",
                 "freight": "4200.00", "duty": "5600.00", "mpf": "69.40", "hmf": "25.05"}},

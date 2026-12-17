@@ -1,0 +1,183 @@
+{
+ "_note": "Built from the Frankfurter v2 OpenAPI schema (GET /v2/rates with providers=ECB&expand=providers), not recorded live: this build's network does not reach api.frankfurter.dev. The rates are illustrative stand-ins for the ECB USD/CNY reference rate. `make live-frankfurter` runs the client against the real API.",
+ "exchanges": [
+  {
+   "request": {
+    "method": "GET",
+    "path": "rates",
+    "query": {
+     "from": "2026-10-17",
+     "to": "2026-10-24",
+     "base": "USD",
+     "quotes": "CNY",
+     "providers": "ECB",
+     "expand": "providers"
+    }
+   },
+   "response": {
+    "status": 200,
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "body": [
+     {
+      "date": "2026-10-19",
+      "base": "USD",
+      "quote": "USD",
+      "rate": 1.0,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-19",
+        "rate": 1.0
+       }
+      ]
+     },
+     {
+      "date": "2026-10-19",
+      "base": "USD",
+      "quote": "CNY",
+      "rate": 7.1385,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-19",
+        "rate": 7.1385
+       }
+      ]
+     },
+     {
+      "date": "2026-10-20",
+      "base": "USD",
+      "quote": "USD",
+      "rate": 1.0,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-20",
+        "rate": 1.0
+       }
+      ]
+     },
+     {
+      "date": "2026-10-20",
+      "base": "USD",
+      "quote": "CNY",
+      "rate": 7.1442,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-20",
+        "rate": 7.1442
+       }
+      ]
+     },
+     {
+      "date": "2026-10-21",
+      "base": "USD",
+      "quote": "USD",
+      "rate": 1.0,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-21",
+        "rate": 1.0
+       }
+      ]
+     },
+     {
+      "date": "2026-10-21",
+      "base": "USD",
+      "quote": "CNY",
+      "rate": 7.151,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-21",
+        "rate": 7.151
+       }
+      ]
+     },
+     {
+      "date": "2026-10-22",
+      "base": "USD",
+      "quote": "USD",
+      "rate": 1.0,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-22",
+        "rate": 1.0
+       }
+      ]
+     },
+     {
+      "date": "2026-10-22",
+      "base": "USD",
+      "quote": "CNY",
+      "rate": 7.1574,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-22",
+        "rate": 7.1574
+       }
+      ]
+     },
+     {
+      "date": "2026-10-23",
+      "base": "USD",
+      "quote": "USD",
+      "rate": 1.0,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-23",
+        "rate": 1.0
+       }
+      ]
+     },
+     {
+      "date": "2026-10-23",
+      "base": "USD",
+      "quote": "CNY",
+      "rate": 7.16,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-23",
+        "rate": 7.16
+       }
+      ]
+     },
+     {
+      "date": "2026-10-24",
+      "base": "USD",
+      "quote": "USD",
+      "rate": 1.0,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-23",
+        "rate": 1.0
+       }
+      ]
+     },
+     {
+      "date": "2026-10-24",
+      "base": "USD",
+      "quote": "CNY",
+      "rate": 7.16,
+      "providers": [
+       {
+        "key": "ECB",
+        "date": "2026-10-23",
+        "rate": 7.16
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

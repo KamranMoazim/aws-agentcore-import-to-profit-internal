@@ -1,0 +1,7 @@
+[
+ {
+  "Source": "truemargin",
+  "DetailType": "Balance Paid",
+  "Detail": "{\"event_id\":\"pay:MCY-261208-01\",\"po_number\":\"PO-1043\",\"supplier_code\":\"DGBW\",\"paid_on\":\"2026-12-08\",\"currency\":\"CNY\",\"amount\":\"31010.00\",\"usd_paid\":\"4364.53\",\"bank_rate\":\"7.1050\"}"
+ }
+]
