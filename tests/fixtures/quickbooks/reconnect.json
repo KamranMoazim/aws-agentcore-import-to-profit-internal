@@ -1,0 +1,18 @@
+{
+ "_note": "Built from the documented QuickBooks Online Accounting API v3 and OAuth 2.0 token response shapes (no sandbox company yet); ids, tokens and times are made up. {{request_id}} and {{doc_number}} are filled in by tests/support/qbo.py.",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "url": "token"
+   },
+   "response": {
+    "status": 400,
+    "body": {
+     "error": "invalid_grant",
+     "error_description": "Token has been expired or revoked."
+    }
+   }
+  }
+ ]
+}

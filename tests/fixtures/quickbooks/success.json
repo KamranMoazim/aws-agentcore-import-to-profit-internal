@@ -1,0 +1,154 @@
+{
+ "_note": "Built from the documented QuickBooks Online Accounting API v3 and OAuth 2.0 token response shapes (no sandbox company yet); ids, tokens and times are made up. {{request_id}} and {{doc_number}} are filled in by tests/support/qbo.py.",
+ "exchanges": [
+  {
+   "request": {
+    "method": "POST",
+    "url": "token"
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "token_type": "bearer",
+     "expires_in": 3600,
+     "x_refresh_token_expires_in": 8726400,
+     "refresh_token": "RT1-sandbox-0001",
+     "access_token": "eyJ.sandbox-access-0001"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "GET",
+    "url": "preferences",
+    "query": {
+     "minorversion": "75"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "Preferences": {
+      "AccountingInfoPrefs": {
+       "TrackDepartments": false,
+       "ClassTrackingPerTxn": false,
+       "CustomerTerminology": "Customers",
+       "BookCloseDate": "2026-11-30"
+      },
+      "CurrencyPrefs": {
+       "MultiCurrencyEnabled": false,
+       "HomeCurrency": {
+        "value": "USD"
+       }
+      },
+      "domain": "QBO",
+      "sparse": false,
+      "Id": "1",
+      "SyncToken": "6",
+      "MetaData": {
+       "CreateTime": "2026-09-01T09:12:44-07:00",
+       "LastUpdatedTime": "2026-12-10T16:02:11-08:00"
+      }
+     },
+     "time": "2026-12-28T22:00:01.118-08:00"
+    }
+   }
+  },
+  {
+   "request": {
+    "method": "POST",
+    "url": "journalentry",
+    "query": {
+     "requestid": "{{request_id}}",
+     "minorversion": "75"
+    }
+   },
+   "response": {
+    "status": 200,
+    "body": {
+     "JournalEntry": {
+      "Adjustment": false,
+      "TotalAmt": 4485.0,
+      "domain": "QBO",
+      "sparse": false,
+      "Id": "1482",
+      "SyncToken": "0",
+      "MetaData": {
+       "CreateTime": "2026-12-28T22:00:03-08:00",
+       "LastUpdatedTime": "2026-12-28T22:00:03-08:00"
+      },
+      "DocNumber": "{{doc_number}}",
+      "TxnDate": "2026-12-28",
+      "PrivateNote": "TrueMargin daily summary {{doc_number}}; request {{request_id}}; entries 13, 14",
+      "CurrencyRef": {
+       "value": "USD",
+       "name": "United States Dollar"
+      },
+      "Line": [
+       {
+        "Id": "0",
+        "Description": "TrueMargin 2000",
+        "Amount": 4485.0,
+        "DetailType": "JournalEntryLineDetail",
+        "JournalEntryLineDetail": {
+         "PostingType": "Credit",
+         "Entity": {
+          "Type": "Vendor",
+          "EntityRef": {
+           "value": "58",
+           "name": "Bluewater Freight"
+          }
+         },
+         "AccountRef": {
+          "value": "33",
+          "name": "Accounts Payable (A/P)"
+         }
+        }
+       },
+       {
+        "Id": "1",
+        "Description": "TrueMargin 1310",
+        "Amount": 280.98,
+        "DetailType": "JournalEntryLineDetail",
+        "JournalEntryLineDetail": {
+         "PostingType": "Debit",
+         "AccountRef": {
+          "value": "39",
+          "name": "Inventory Asset"
+         }
+        }
+       },
+       {
+        "Id": "2",
+        "Description": "TrueMargin 2100",
+        "Amount": 4200.0,
+        "DetailType": "JournalEntryLineDetail",
+        "JournalEntryLineDetail": {
+         "PostingType": "Debit",
+         "AccountRef": {
+          "value": "41",
+          "name": "Accrued Freight"
+         }
+        }
+       },
+       {
+        "Id": "3",
+        "Description": "TrueMargin 5010",
+        "Amount": 4.02,
+        "DetailType": "JournalEntryLineDetail",
+        "JournalEntryLineDetail": {
+         "PostingType": "Debit",
+         "AccountRef": {
+          "value": "88",
+          "name": "Landed Cost Variance"
+         }
+        }
+       }
+      ]
+     },
+     "time": "2026-12-28T22:00:03.512-08:00"
+    }
+   }
+  }
+ ]
+}

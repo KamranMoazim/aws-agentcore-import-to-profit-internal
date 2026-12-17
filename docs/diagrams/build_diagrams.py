@@ -631,6 +631,44 @@ def day26(bare: bool = False) -> Path:
     return d.write()
 
 
+def day20(bare: bool = False) -> Path:
+    d = Diagram("day20-quickbooks-call-timed-out", 1500, 900, bare=bare)
+    d.title("TrueMargin day 20: the call timed out. Did the journal post?",
+            "One QuickBooks journal per day from an outbox; a timeout is looked up before anything is resent")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 200, 100, 1000, 600, "cloud")
+    d.vertex("QuickBooks Online<br>sandbox company<br>JournalEntry, query,<br>Preferences", EXTERNAL, 1260, 300, 200, 100,
+             "qbo")
+    d.client("controller", "Controller<br>sets go-live,<br>releases held", 60, 590)
+
+    d.icon("sched", "EventBridge Scheduler<br>truemargin-qbo-sync<br>every hour", "eventbridge", 300, 170)
+    d.icon("sync", "QBO sync Lambda<br>concurrency 1<br>build, then send", "lambda", 620, 300)
+    d.icon("aurora", "Aurora PostgreSQL<br>ledger.journal_line<br>integration.outbox<br>sync_attempt", "aurora",
+           620, 560)
+    d.icon("secret", "Secrets Manager<br>truemargin/quickbooks<br>rotating refresh token", "secrets_manager", 980, 170)
+
+    d.edge("sched", "sync", "", "1", exit_=(1, 0.5), entry=(0.5, 0), points=[(650, 200)])
+    d.edge("sync", "aurora", "one journal per day,<br>requestid fixed", "2", badge_at=0.6)
+    d.edge("sync", "secret", "", "3", exit_=(1, 0.15), entry=(0.5, 1), points=[(1010, 309)])
+    d.edge("sync", "qbo", "unknown? look up<br>by DocNumber first", "4", exit_=(1, 0.6), entry=(0, 0.35),
+           badge_at=-0.8)
+    d.edge("sync", "qbo", "POST journalentry, same requestid", "5", exit_=(1, 0.95), entry=(0.5, 1),
+           points=[(760, 359), (760, 470), (1360, 470)], badge_at=-0.85)
+    d.edge("controller", "aurora", "", "6", dashed=True, exit_=(1, 0.5), entry=(0, 0.5))
+
+    d.note("<b>Dec 28, $4,485.00.</b> The bill and its true-up net to one journal:<br>"
+           "Cr A/P (Bluewater) 4,485.00, Dr Accrued Freight 4,200.00,<br>"
+           "Dr Inventory 280.98, Dr Landed Cost Variance 4.02.",
+           40, 720, 610, 80)
+    d.note("<b>A timeout is unknown, not failed.</b> The next run looks for<br>"
+           "TM-20261228-01 with our requestid in the note. Found: done.<br>"
+           "Not there: send again with the same requestid. Never twice.",
+           680, 720, 600, 80)
+    d.note("<b>Steps</b>: 1 every hour 2 summarize yesterday into the outbox 3 refresh the token "
+           "4 look up an unknown journal 5 create it once 6 a person sets go-live and releases held journals",
+           40, 820, 1240, 40)
+    return d.write()
+
+
 def day21(bare: bool = False) -> Path:
     d = Diagram("day21-the-exception-queue", 1500, 900, bare=bare)
     d.title("TrueMargin day 21: the exception queue is the product",
@@ -681,7 +719,7 @@ def day21(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 21: day21, 26: day26}
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 26: day26}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

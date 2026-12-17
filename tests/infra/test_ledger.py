@@ -169,3 +169,49 @@ def test_sales_lambda_reads_its_queue_and_the_data_api_only():
     queues = {q["QueueName"]: q for q in resources(app, "AWS::SQS::Queue")}
     assert queues["truemargin-sales"]["RedrivePolicy"]["maxReceiveCount"] == 20
     assert queues["truemargin-sales"]["VisibilityTimeout"] >= 180
+
+
+# ---- Day 20: QuickBooks sync -------------------------------------------------------------
+
+def _fn(app, name):
+    return next(r for r in resources(app, "AWS::Lambda::Function") if r.get("FunctionName") == name)
+
+
+def test_qbo_sync_runs_hourly_one_at_a_time():
+    _, app = templates()
+    sch = _schedules()["truemargin-qbo-sync"]
+    assert sch["ScheduleExpression"] == "rate(1 hour)"
+    assert sch["Target"]["RetryPolicy"] == {"MaximumEventAgeInSeconds": 7200, "MaximumRetryAttempts": 2}
+    f = _fn(app, "truemargin-qbo-sync")
+    assert f["ReservedConcurrentExecutions"] == 1       # one refresh of the rotating token at a time
+    assert f["Timeout"] == 120
+    assert "QBO_SECRET_ARN" in f["Environment"]["Variables"]
+
+
+def test_qbo_secret_starts_unconfigured_and_names_every_field():
+    import json
+    _, app = templates()
+    sec = next(s for s in resources(app, "AWS::SecretsManager::Secret") if s.get("Name") == "truemargin/quickbooks")
+    raw = sec["SecretString"]
+    text = raw if isinstance(raw, str) else "".join(p if isinstance(p, str) else "" for p in raw["Fn::Join"][1])
+    d = json.loads(text)
+    assert set(d) == {"client_id", "client_secret", "realm_id", "refresh_token", "environment"}
+    assert d["environment"] == "sandbox" and d["refresh_token"] == "REPLACE_ME"
+
+
+def test_qbo_sync_can_read_and_rotate_its_own_secret_and_nothing_more():
+    _, app = templates()
+    allowed = _role_actions(app, "truemargin-qbo-sync")
+    assert {a for a in allowed if not a.startswith(("rds-data:", "kms:"))} == {
+        "secretsmanager:GetSecretValue", "secretsmanager:DescribeSecret", "secretsmanager:PutSecretValue"}
+    tpl = app.to_json()["Resources"]
+    secret_id = next(lid for lid, r in tpl.items() if r["Type"] == "AWS::SecretsManager::Secret"
+                     and r["Properties"].get("Name") == "truemargin/quickbooks")
+    role = _fn(app, "truemargin-qbo-sync")["Role"]["Fn::GetAtt"][0]
+    for r in tpl.values():
+        if r["Type"] == "AWS::IAM::Policy" and {"Ref": role} in r["Properties"]["Roles"]:
+            for st in r["Properties"]["PolicyDocument"]["Statement"]:
+                acts = st["Action"] if isinstance(st["Action"], list) else [st["Action"]]
+                if "secretsmanager:PutSecretValue" in acts:
+                    assert st["Resource"] == {"Ref": secret_id}
+    assert not any(a.startswith(("sqs:", "events:", "s3:", "ses:", "lambda:")) for a in allowed)

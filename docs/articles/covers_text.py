@@ -169,6 +169,20 @@ COVERS = {
                             "Final only with no accruals"]),
         ],
     },
+    20: {
+        "subtitle": "The call timed out. Did the journal post?",
+        "panels": [
+            ("Domain", ["One QuickBooks journal per day",
+                        "A/P lines carry the vendor",
+                        "Closed books stay closed"]),
+            ("AWS", ["Hourly EventBridge Scheduler",
+                     "Lambda with concurrency one",
+                     "Rotating token in Secrets"]),
+            ("Guardrails", ["A timeout is unknown",
+                            "Look up before any resend",
+                            "Same requestid every time"]),
+        ],
+    },
     21: {
         "subtitle": "When agents do the routine work, exceptions are the job.",
         "panels": [

@@ -27,7 +27,7 @@
  {
   "Source": "truemargin",
   "DetailType": "Entry Summary Filed",
-  "Detail": "{\"event_id\":\"7501:KCB-2611274\",\"shipment_ref\":\"SHP-1042\",\"entry_number\":\"KCB-2611274\",\"filed_on\":\"2026-11-27\",\"duty\":\"5627.73\",\"mpf\":\"69.40\",\"hmf\":\"25.05\"}"
+  "Detail": "{\"event_id\":\"7501:KCB-2611274\",\"shipment_ref\":\"SHP-1042\",\"supplier_code\":\"KCB\",\"entry_number\":\"KCB-2611274\",\"filed_on\":\"2026-11-27\",\"duty\":\"5627.73\",\"mpf\":\"69.40\",\"hmf\":\"25.05\"}"
  },
  {
   "Source": "truemargin",
@@ -37,6 +37,6 @@
  {
   "Source": "truemargin",
   "DetailType": "Freight Billed",
-  "Detail": "{\"event_id\":\"bill:BWF-INV-26-4471\",\"shipment_ref\":\"SHP-1042\",\"vendor\":\"Bluewater Freight\",\"bill_ref\":\"BWF-INV-26-4471\",\"billed_on\":\"2026-12-28\",\"amount\":\"4485.00\",\"final\":true}"
+  "Detail": "{\"event_id\":\"bill:BWF-INV-26-4471\",\"shipment_ref\":\"SHP-1042\",\"supplier_code\":\"BWF\",\"vendor\":\"Bluewater Freight\",\"bill_ref\":\"BWF-INV-26-4471\",\"billed_on\":\"2026-12-28\",\"amount\":\"4485.00\",\"final\":true}"
  }
 ]

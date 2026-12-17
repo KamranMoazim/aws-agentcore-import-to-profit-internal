@@ -197,6 +197,22 @@ The margin you reported still stands. The real one sits next to it.
 Day 19 of 30 👇
 ```
 
+## 20. [The Call Timed Out. Did the Journal Post? - Sending Books to QuickBooks Online Exactly Once on AWS](20-the-call-timed-out-did-the-journal-post.md)
+
+![Cover 20](covers/cover-20.png)
+
+Share post:
+
+```
+The call to QuickBooks timed out. Did the $4,485 journal post?
+Retry and you might book the bill twice. Move on and you might lose it.
+- one journal per day, from an outbox
+- a timeout is "unknown", looked up before anything is resent
+- the same requestid on every try
+- closed books and look-alike journals go to a person
+Day 20 of 30 👇
+```
+
 ## 21. [When Agents Take the Routine Work, the Exceptions Are the Job - an Exception Queue With Owners and SLAs on AWS](21-when-agents-take-the-routine-work-the-exceptions-are-the-job.md)
 
 ![Cover 21](covers/cover-21.png)

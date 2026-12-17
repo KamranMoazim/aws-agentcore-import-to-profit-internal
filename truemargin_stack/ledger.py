@@ -18,12 +18,17 @@ the stack creates the event bus for it (the bus takes the partner source's name)
 the cdk context value `shopify_event_source` is set, because the source exists only after the
 Shopify app is pointed at this AWS account. A rule on that bus, and one on the default bus for
 receipts and bills, feed the sales queue: orders, refunds, cost layers and the true-up.
+
+Day 20 sends a daily summary journal to QuickBooks Online. One Lambda on an hourly schedule,
+concurrency one, writes an outbox in Aurora and calls QuickBooks from outside the VPC. Its
+secret holds the OAuth2 app keys and the refresh token, which the Lambda writes back when
+Intuit rotates it. It can create journal entries and read; it pays no one.
 """
 from __future__ import annotations
 
 from typing import Callable
 
-from aws_cdk import CustomResource, Duration, Stack, TimeZone
+from aws_cdk import CustomResource, Duration, RemovalPolicy, SecretValue, Stack, TimeZone
 from aws_cdk import aws_apigatewayv2 as apigw
 from aws_cdk import aws_apigatewayv2_integrations as integ
 from aws_cdk import aws_events as events
@@ -33,6 +38,7 @@ from aws_cdk import aws_iam as iam
 from aws_cdk import aws_lambda_event_sources as sources
 from aws_cdk import aws_scheduler as scheduler
 from aws_cdk import aws_scheduler_targets as sched_targets
+from aws_cdk import aws_secretsmanager as sm
 from aws_cdk import aws_sqs as sqs
 from constructs import Construct
 
@@ -46,6 +52,9 @@ FX_RATES_CRON = {"minute": "0", "hour": "17", "week_day": "MON-FRI"}     # after
 FX_REVALUE_CRON = {"minute": "0", "hour": "6", "day": "1"}               # the month that just ended
 SALES_TIMEOUT_S = 30
 SALES_FROM_TRUEMARGIN = sorted({"Goods Received", *sales_repo.TRUE_UP_TYPES})
+QBO_SECRET_NAME = "truemargin/quickbooks"
+QBO_SYNC_TIMEOUT_S = 120
+QBO_SYNC_EVERY = Duration.hours(1)
 
 
 class Books(Construct):
@@ -130,6 +139,28 @@ class Books(Construct):
                 resources=[self.sales_queue.queue_arn],
                 conditions={"ArnEquals": {"aws:SourceArn": Stack.of(self).format_arn(
                     service="events", resource="rule", resource_name=f"{source_name}/truemargin-shopify-sales")}}))
+
+        # Day 20: the daily journal to QuickBooks Online, through an outbox.
+        # One secret: {"client_id", "client_secret", "realm_id", "refresh_token", "environment"}. The sync
+        # writes it back each time Intuit rotates the refresh token, so it can read and put, nothing else.
+        self.qbo_secret = sm.Secret(
+            self, "QuickBooksSecret", secret_name=QBO_SECRET_NAME,
+            description="QuickBooks Online OAuth2 app keys, company (realm) id and the rotating refresh token",
+            secret_object_value={k: SecretValue.unsafe_plain_text(v) for k, v in {
+                "client_id": "REPLACE_ME", "client_secret": "REPLACE_ME", "realm_id": "REPLACE_ME",
+                "refresh_token": "REPLACE_ME", "environment": "sandbox"}.items()},
+            removal_policy=RemovalPolicy.DESTROY)
+        self.qbo_sync_fn = fn("QboSync", "qbo_sync", timeout_s=QBO_SYNC_TIMEOUT_S,
+                              env={"QBO_SECRET_ARN": self.qbo_secret.secret_arn})
+        self.qbo_sync_fn.node.add_dependency(schema)
+        # one run at a time: two runs refreshing the same rotating token would lock each other out
+        self.qbo_sync_fn.node.default_child.add_property_override("ReservedConcurrentExecutions", 1)
+        self.qbo_secret.grant_read(self.qbo_sync_fn)
+        self.qbo_sync_fn.add_to_role_policy(iam.PolicyStatement(
+            actions=["secretsmanager:PutSecretValue"], resources=[self.qbo_secret.secret_arn]))
+        self.qbo_sync_schedule = self._schedule(
+            "QboSync", "truemargin-qbo-sync", "Summarize the books per day and send the journals to QuickBooks",
+            scheduler.ScheduleExpression.rate(QBO_SYNC_EVERY), self.qbo_sync_fn)
 
     def _schedule(self, cid: str, name: str, description: str, expression: scheduler.ScheduleExpression,
                   target: lambda_.Function) -> scheduler.Schedule:
