@@ -1,0 +1,4 @@
+{"recipientId": "4b9e1c22-8f0d-4a6b-b1e3-5c7d9e0f1a2b", "amount": 510.00, "paymentMethod": "ach",
+ "idempotencyKey": "truemargin:PR-2026-11-02:BILL/KEYSTONE/KCB264471",
+ "note": "ISF filing and continuous bond, SHP-1042 [tm:truemargin:PR-2026-11-02:BILL/KEYSTONE/KCB264471]",
+ "externalMemo": "Oakline Home Co. ISF filing and continuous bond, SHP-1042"}

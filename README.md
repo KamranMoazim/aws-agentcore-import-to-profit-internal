@@ -17,7 +17,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 3 | 11-15 | Receiving and inventory | days 11-12 done |
 | 4 | 16-20 | Ledger and true profit | days 16-19 done |
 | 5 | 21-25 | Agents and exceptions | day 21 done |
-| 6 | 26-30 | Running it | planned |
+| 6 | 26-30 | Running it | day 26 done |
 
 ## Days
 
@@ -36,6 +36,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 18 | Functional vs foreign currency, booking at the invoice date, month-end revaluation, realized and unrealized FX, the bank's spread | Frankfurter (ECB) client, EventBridge Scheduler, insert-only rates table, FX Lambdas | [The invoice was 44,300 yuan. What did it cost in dollars?](docs/articles/18-the-invoice-was-44300-yuan-what-did-it-cost-in-dollars.md) |
 | 19 | Contribution margin per order, weighted average COGS, estimated vs final margin, splitting a landed cost true-up between COGS and stock, refunds | Shopify webhooks on an EventBridge partner event source, sales Lambda behind SQS, versioned append-only margins | [The profit you reported before the freight bill arrived](docs/articles/19-the-profit-you-reported-before-the-freight-bill-arrived.md) |
 | 21 | Exceptions as the job: 34 types with one owner each, SLAs in New York business hours, what resolved means, bank changes closed by call-back | Exception queue on Aurora with an append-only history, Cognito groups as roles with MFA, HTTP API with a JWT authorizer, inbox on S3 and CloudFront, hourly aging to CloudWatch and SNS | [When agents take the routine work, the exceptions are the job](docs/articles/21-when-agents-take-the-routine-work-the-exceptions-are-the-job.md) |
+| 26 | Payment runs from terms and due dates, the 70% against the B/L copy, dual control, bank detail changes, recovery | Mercury send-money approval requests (sandbox), Step Functions submit and hourly check, own HTTP API, tm_payments DB role, Cedar and IAM tests that no agent can pay | [The agent can't pay anyone](docs/articles/26-the-agent-cant-pay-anyone.md) |
 
 ## Run it locally
 

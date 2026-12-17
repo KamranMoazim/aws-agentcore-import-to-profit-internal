@@ -26,3 +26,6 @@ live-frankfurter:
 
 replay-shopify:
 	python3 scripts/replay_shopify.py
+
+live-mercury:
+	python3 scripts/live_mercury.py

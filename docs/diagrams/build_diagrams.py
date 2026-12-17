@@ -582,6 +582,53 @@ def day19(bare: bool = False) -> Path:
     return d.write()
 
 
+def day26(bare: bool = False) -> Path:
+    d = Diagram("day26-supplier-payments-prepare-never-pay", 1500, 900, bare=bare)
+    d.title("TrueMargin day 26: supplier payments, prepared by TrueMargin, released by a person in the bank",
+            "No agent on the path: one person prepares, a second approves, a third releases in Mercury")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 200, 100, 1060, 600, "cloud")
+    d.client("clerk", "AP clerk<br>prepares the run", 60, 140)
+    d.client("lead", "AP lead<br>approves<br>(not the preparer)", 60, 330)
+    d.vertex("Mercury (sandbox)<br>send-money approval<br>requests", EXTERNAL, 1300, 170, 180, 80, "mercury")
+    d.client("controller", "Controller<br>releases in Mercury,<br>keys factory wires", 1360, 400)
+    d.vertex("Day 17 posting<br>Deposit Paid,<br>Balance Paid", EXTERNAL, 1300, 575, 180, 70, "ledger")
+
+    d.icon("api", "API Gateway HTTP API<br>truemargin-payments-api<br>IAM auth on 8 routes", "api_gateway", 290, 230)
+    d.icon("apifn", "Payment API Lambda<br>build run, approve,<br>cancel, wire-sent", "lambda", 520, 230)
+    d.icon("sfn", "Step Functions<br>truemargin-payments<br>submit, check hourly", "step_functions", 760, 230)
+    d.icon("bankfn", "Payment bank Lambda<br>only reader of the<br>Mercury token", "lambda", 1000, 230)
+    d.icon("aurora", "Aurora PostgreSQL<br>ops.payment_run, _request<br>ops.payee_account<br>writer: tm_payments",
+           "aurora", 520, 480)
+    d.icon("secrets", "Secrets Manager<br>Mercury token<br>tm_payments login", "secrets_manager", 1160, 420)
+    d.icon("bus", "EventBridge<br>default bus", "eventbridge", 760, 580)
+
+    d.edge("clerk", "api", "", "1", exit_=(1, 0.5), entry=(0, 0.25), points=[(260, 170), (260, 245)])
+    d.edge("lead", "api", "", "2", exit_=(1, 0.5), entry=(0, 0.75), points=[(260, 360), (260, 275)])
+    d.edge("api", "apifn", "", "")
+    d.edge("apifn", "aurora", "run, holds,<br>approver != preparer", "3", badge_at=0.45)
+    d.edge("apifn", "sfn", "", "4")
+    d.edge("sfn", "bankfn", "", "5")
+    d.edge("bankfn", "mercury", "idempotencyKey", "6")
+    d.edge("bankfn", "secrets", "", "", dashed=True, exit_=(1, 0.6), entry=(0.5, 0), points=[(1190, 266)])
+    d.edge("controller", "mercury", "release", "7", exit_=(0.5, 0), entry=(0.5, 1))
+    d.edge("bankfn", "aurora", "status, reconcile", "8", dashed=True, exit_=(1, 0.85), entry=(1, 0.5),
+           points=[(1110, 281), (1110, 510)], badge_at=-0.45)
+    d.edge("sfn", "bus", "released", "9", badge_at=0.8)
+    d.edge("bus", "ledger", "", "", exit_=(1, 0.5), entry=(0, 0.5))
+
+    d.note("<b>Agents never pay.</b> policies/payments.cedar forbids every agent principal<br>"
+           "every payment and bank-detail action; an IAM test over the synthesized<br>"
+           "template finds no agent or runtime role that can reach this path.",
+           40, 720, 610, 80)
+    d.note("<b>Once, whatever happens.</b> idempotencyKey per item, a note marker to find<br>"
+           "a request after a timeout, one live request per thing owed (unique index),<br>"
+           "and an execution named after the run. Factory wires are prepared instructions.",
+           680, 720, 600, 80)
+    d.note("<b>Steps</b>: 1 prepare from terms and due dates 2 a second person approves 3 stored with its holds "
+           "4 approval starts the workflow 5 submit 6 one approval request in Mercury 7 the controller releases "
+           "8 hourly check 9 released payments go to the ledger",
+           40, 820, 1240, 40)
+    return d.write()
 
 
 def day21(bare: bool = False) -> Path:
@@ -634,7 +681,7 @@ def day21(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 21: day21}
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 21: day21, 26: day26}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

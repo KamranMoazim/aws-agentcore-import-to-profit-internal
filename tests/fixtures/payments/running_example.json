@@ -1,0 +1,58 @@
+{
+  "_note": "Synthetic payment data for the running example (day 26). Payees, bank details and bills are made up. Forwarder and broker bills stand in until days 9 and 16 build freight bills and AP; amounts are illustrative.",
+  "people": {
+    "ap_clerk": "arn:aws:sts::111122223333:assumed-role/oakline-ap-clerk/ap-clerk-session",
+    "ap_clerk_2": "arn:aws:sts::111122223333:assumed-role/oakline-ap-lead/ap-lead-session",
+    "controller": "arn:aws:sts::111122223333:assumed-role/oakline-controller/controller-session",
+    "triage_agent": "arn:aws:sts::111122223333:assumed-role/truemargin-triage-agent-runtime/agent-session"
+  },
+  "payees": [
+    {"code": "FSLY", "name": "Foshan Lianyi Furniture Co., Ltd.", "kind": "factory", "country": "CN", "supplier_code": "FSLY"},
+    {"code": "DGBW", "name": "Dongguan Brightway Textiles Co., Ltd.", "kind": "factory", "country": "CN", "supplier_code": "DGBW"},
+    {"code": "BLUEWATER", "name": "Bluewater Freight", "kind": "forwarder", "country": "US"},
+    {"code": "KEYSTONE", "name": "Keystone Customs Brokerage", "kind": "broker", "country": "US"}
+  ],
+  "accounts": [
+    {"payee": "FSLY", "version": 1, "rail": "wire_instruction", "currency": "USD", "bank_name": "Pearl River Commercial Bank, Foshan Shunde Branch",
+     "swift": "PRDBCNSZXXX", "account_last4": "4587", "source": "supplier_file",
+     "entered_by": "ap_clerk", "entered_at": "2026-08-20T09:00:00Z", "verified_by": "controller", "verified_at": "2026-08-21T15:10:00Z",
+     "callback_note": "Called the factory's finance office on the number in the signed supplier agreement; account ending 4587 confirmed"},
+    {"payee": "DGBW", "version": 1, "rail": "wire_instruction", "currency": "CNY", "bank_name": "Songshan Lake Rural Commercial Bank",
+     "swift": "SLKBCNDGXXX", "account_last4": "2093", "source": "supplier_file",
+     "entered_by": "ap_clerk", "entered_at": "2026-08-22T09:00:00Z", "verified_by": "controller", "verified_at": "2026-08-24T08:30:00Z",
+     "callback_note": "Called the number on the supplier agreement; CNY account ending 2093 confirmed"},
+    {"payee": "BLUEWATER", "version": 1, "rail": "ach", "currency": "USD", "bank_name": "Harbor National Bank",
+     "account_last4": "7720", "routing_last4": "0017", "mercury_recipient_id": "9a1d7e55-3c2b-4f8e-a6d0-1b2c3d4e5f60", "source": "supplier_file",
+     "entered_by": "ap_clerk", "entered_at": "2026-07-01T14:00:00Z", "verified_by": "controller", "verified_at": "2026-07-02T10:00:00Z",
+     "callback_note": "Called Bluewater accounts on the number from the signed forwarding agreement"},
+    {"payee": "BLUEWATER", "version": 2, "rail": "ach", "currency": "USD", "bank_name": "Coastline Digital Bank",
+     "account_last4": "3318", "routing_last4": "0042", "source": "email",
+     "entered_by": "ap_clerk", "entered_at": "2026-10-30T16:45:00Z",
+     "callback_note": "Email from billing@bluewater-freight.co (one letter off the usual domain) said the account moved"},
+    {"payee": "KEYSTONE", "version": 1, "rail": "ach", "currency": "USD", "bank_name": "Garden State Trust",
+     "account_last4": "6614", "routing_last4": "0017", "mercury_recipient_id": "4b9e1c22-8f0d-4a6b-b1e3-5c7d9e0f1a2b", "source": "supplier_file",
+     "entered_by": "ap_clerk", "entered_at": "2026-06-15T13:00:00Z", "verified_by": "controller", "verified_at": "2026-06-16T09:20:00Z",
+     "callback_note": "Called Keystone on the number in the customs power of attorney"}
+  ],
+  "evidence": {
+    "PO-1042": {"bl_copy_received": "2026-10-30", "invoice_number": "LY-CI-260918"},
+    "PO-1043": {"bl_copy_received": null, "invoice_number": "BW2026-1107"}
+  },
+  "discrepancies": {
+    "PO-1042": [["invoiced_vs_packed", "LY-LP-2210: 100 invoiced, 95 packed (19 x 5). The packing list's quantity column agrees with the invoice; its cartons don't."]]
+  },
+  "bills": [
+    {"payee": "BLUEWATER", "invoice_number": "BWF-INV-26-3390", "invoice_date": "2026-10-29", "due_date": "2026-11-05",
+     "amount": "4860.00", "currency": "USD", "memo": "Ocean freight 40HC Yantian-Newark and origin CFS, SHP-1042"},
+    {"payee": "KEYSTONE", "invoice_number": "KCB-26-4471", "invoice_date": "2026-10-27", "due_date": "2026-11-03",
+     "amount": "510.00", "currency": "USD", "memo": "ISF filing and continuous bond, SHP-1042"},
+    {"payee": "KEYSTONE", "invoice_number": "KCB 26 4471", "invoice_date": "2026-10-27", "due_date": "2026-11-03",
+     "amount": "510.00", "currency": "USD", "memo": "ISF filing and continuous bond, SHP-1042 (uploaded from the broker portal)"},
+    {"payee": "KEYSTONE", "invoice_number": "KCB-26-4520", "invoice_date": "2026-11-20", "due_date": "2026-12-04",
+     "amount": "395.00", "currency": "USD", "memo": "Customs entry and clearance fees, SHP-1042"}
+  ],
+  "runs": {
+    "deposits": {"run_ref": "PR-2026-09-04", "run_date": "2026-09-04"},
+    "balances": {"run_ref": "PR-2026-11-02", "run_date": "2026-11-02", "include": ["PO-1043/balance"]}
+  }
+}

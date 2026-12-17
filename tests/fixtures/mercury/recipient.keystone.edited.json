@@ -1,0 +1,7 @@
+{"id": "4b9e1c22-8f0d-4a6b-b1e3-5c7d9e0f1a2b", "status": "active", "name": "Keystone Customs Brokerage", "nickname": null,
+ "emails": ["ap@keystone-customs.example"], "contactEmail": null, "isBusiness": true, "inviteId": null,
+ "dateLastPaid": "2026-09-30T14:12:00Z", "defaultPaymentMethod": "ach", "attachments": [],
+ "address": null, "defaultAddress": null, "checkInfo": null, "domesticWireRoutingInfo": null,
+ "electronicRoutingInfo": {"accountNumber": "000771209051", "routingNumber": "999000042",
+   "electronicAccountType": "businessChecking", "bankName": "Coastline Digital Bank", "address": null},
+ "realTimePaymentRoutingInfo": null, "internationalWireRoutingInfo": null}

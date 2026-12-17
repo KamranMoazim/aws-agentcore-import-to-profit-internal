@@ -1,0 +1,36 @@
+{
+  "TrueMargin": {
+    "entityTypes": {
+      "Agent": {"shape": {"type": "Record", "attributes": {"name": {"type": "String"}}}},
+      "Person": {"shape": {"type": "Record", "attributes": {"role": {"type": "String"}}}},
+      "PaymentRun": {"shape": {"type": "Record", "attributes": {
+        "preparedBy": {"type": "Entity", "name": "Person"}}}},
+      "PayeeAccount": {"shape": {"type": "Record", "attributes": {
+        "enteredBy": {"type": "Entity", "name": "Person"}}}}
+    },
+    "actions": {
+      "PaymentActions": {},
+      "BankDetailActions": {},
+      "ReadPaymentRun": {"memberOf": [{"id": "PaymentActions"}],
+        "appliesTo": {"principalTypes": ["Agent", "Person"], "resourceTypes": ["PaymentRun"]}},
+      "PreparePaymentRun": {"memberOf": [{"id": "PaymentActions"}],
+        "appliesTo": {"principalTypes": ["Agent", "Person"], "resourceTypes": ["PaymentRun"]}},
+      "ApprovePaymentRun": {"memberOf": [{"id": "PaymentActions"}],
+        "appliesTo": {"principalTypes": ["Agent", "Person"], "resourceTypes": ["PaymentRun"]}},
+      "CancelPaymentRun": {"memberOf": [{"id": "PaymentActions"}],
+        "appliesTo": {"principalTypes": ["Agent", "Person"], "resourceTypes": ["PaymentRun"]}},
+      "MarkWireSent": {"memberOf": [{"id": "PaymentActions"}],
+        "appliesTo": {"principalTypes": ["Agent", "Person"], "resourceTypes": ["PaymentRun"]}},
+      "ReleasePayment": {"memberOf": [{"id": "PaymentActions"}],
+        "appliesTo": {"principalTypes": ["Agent", "Person"], "resourceTypes": ["PaymentRun"]}},
+      "ReadBankDetails": {"memberOf": [{"id": "BankDetailActions"}],
+        "appliesTo": {"principalTypes": ["Agent", "Person"], "resourceTypes": ["PayeeAccount"]}},
+      "EnterBankDetails": {"memberOf": [{"id": "BankDetailActions"}],
+        "appliesTo": {"principalTypes": ["Agent", "Person"], "resourceTypes": ["PayeeAccount"]}},
+      "VerifyBankDetails": {"memberOf": [{"id": "BankDetailActions"}],
+        "appliesTo": {"principalTypes": ["Agent", "Person"], "resourceTypes": ["PayeeAccount"]}},
+      "RejectBankDetails": {"memberOf": [{"id": "BankDetailActions"}],
+        "appliesTo": {"principalTypes": ["Agent", "Person"], "resourceTypes": ["PayeeAccount"]}}
+    }
+  }
+}

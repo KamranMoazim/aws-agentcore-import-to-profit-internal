@@ -212,3 +212,19 @@ Nobody owned it, and the balance goes out Monday.
 - agents may propose, never resolve
 Day 21 of 30 👇
 ```
+
+## 26. [The Agent Can't Pay Anyone. Here's the Whole Path to Money - Payment Runs, Mercury Approval Requests and Step Functions](26-the-agent-cant-pay-anyone.md)
+
+![Cover 26](covers/cover-26.png)
+
+Share post:
+
+```
+Which of your agents can pay a supplier?
+Mine can't, and a test fails the build if one ever could.
+- one person prepares, another approves
+- the bank releases, a third person
+- new bank details held until a call-back
+- same run twice: one bank request
+Day 26 of 30 👇
+```

@@ -183,4 +183,18 @@ COVERS = {
                             "Aging hourly, office hours only"]),
         ],
     },
+    26: {
+        "subtitle": "The agent can't pay anyone. Here's the whole path to money.",
+        "panels": [
+            ("Domain", ["Payment runs from terms, due dates",
+                        "70% balance against the B/L copy",
+                        "Bank detail changes held"]),
+            ("AWS", ["Step Functions to Mercury sandbox",
+                     "One Lambda reads the bank token",
+                     "Released payments on EventBridge"]),
+            ("Guardrails", ["Cedar forbids agents, IAM tested",
+                            "Preparer can't approve (DB check)",
+                            "Same run twice: one request"]),
+        ],
+    },
 }
