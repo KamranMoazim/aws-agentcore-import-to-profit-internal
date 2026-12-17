@@ -8,6 +8,11 @@ packing lists. A read-only route, GET /receiving/{shipmentRef}, shows the result
 The secret is created with a placeholder; put the real values in with
 `aws secretsmanager put-secret-value` (see docs/adr/0011). Until then each poll returns
 "not_configured" and calls nothing.
+
+Day 12: the poll puts one "Receipt stored" event per PO it touched on the default
+EventBridge bus. A rule sends it to the match Lambda (2 retries within an hour, then an
+encrypted dead-letter queue). GET and POST /matches/{poNumber} read or run the match on
+demand. See docs/adr/0012.
 """
 from __future__ import annotations
 
@@ -16,15 +21,20 @@ from typing import Callable
 from aws_cdk import Duration, RemovalPolicy, Stack
 from aws_cdk import aws_apigatewayv2 as apigw
 from aws_cdk import aws_apigatewayv2_integrations as integ
+from aws_cdk import aws_events as events
+from aws_cdk import aws_events_targets as event_targets
 from aws_cdk import aws_iam as iam
 from aws_cdk import aws_lambda as lambda_
 from aws_cdk import aws_scheduler as scheduler
 from aws_cdk import aws_scheduler_targets as targets
 from aws_cdk import aws_secretsmanager as sm
+from aws_cdk import aws_sqs as sqs
 from constructs import Construct
 
 POLL_MINUTES = 30
 SECRET_NAME = "truemargin/cin7-core"
+RECEIPT_SOURCE = "truemargin.receiving"
+RECEIPT_DETAIL_TYPE = "Receipt stored"
 
 
 class Receiving(Construct):
@@ -65,6 +75,31 @@ class Receiving(Construct):
         self.api_fn = fn("ReceivingApi", "receiving_api", timeout_s=30)
         api.add_routes(path="/receiving/{shipmentRef}", methods=[apigw.HttpMethod.GET],
                        integration=integ.HttpLambdaIntegration("ReceivingIntegration", self.api_fn))
+        # Day 12: a stored receipt starts the three-way match for its PO.
+        self.poll.add_environment("EVENT_BUS_NAME", "default")
+        bus_arn = f"arn:aws:events:{stack.region}:{stack.account}:event-bus/default"
+        self.poll.add_to_role_policy(iam.PolicyStatement(
+            actions=["events:PutEvents"], resources=[bus_arn],
+            conditions={"StringEquals": {"events:source": RECEIPT_SOURCE}}))
+        self.match_fn = fn("MatchOnReceipt", "match", timeout_s=60, handler="handler.on_receipt",
+                           name="match-on-receipt")
+        self.match_dlq = sqs.Queue(
+            self, "MatchDeadLetters", queue_name="truemargin-match-dlq",
+            encryption=sqs.QueueEncryption.SQS_MANAGED, enforce_ssl=True,
+            retention_period=Duration.days(14), removal_policy=RemovalPolicy.DESTROY)
+        self.receipt_rule = events.Rule(
+            self, "ReceiptStoredRule", rule_name="truemargin-receipt-stored",
+            description="A receipt was stored: run the three-way match for its PO",
+            event_pattern=events.EventPattern(source=[RECEIPT_SOURCE], detail_type=[RECEIPT_DETAIL_TYPE]),
+            targets=[event_targets.LambdaFunction(
+                self.match_fn, retry_attempts=2, max_event_age=Duration.hours(1),
+                dead_letter_queue=self.match_dlq)])
+
+        self.match_api = fn("MatchApi", "match", timeout_s=30, handler="handler.api", name="match-api")
+        match_int = integ.HttpLambdaIntegration("MatchIntegration", self.match_api)
+        api.add_routes(path="/matches/{poNumber}", methods=[apigw.HttpMethod.GET, apigw.HttpMethod.POST],
+                       integration=match_int)
+
         if depends_on is not None:
-            for f in (self.poll, self.api_fn):
+            for f in (self.poll, self.api_fn, self.match_fn, self.match_api):
                 f.node.add_dependency(depends_on)

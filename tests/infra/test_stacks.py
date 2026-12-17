@@ -57,7 +57,8 @@ def test_lambdas_are_arm64_python313_and_outside_the_vpc():
         "truemargin-ledger-api", "truemargin-cin7-poll", "truemargin-receiving-api",
         "truemargin-posting",
         "truemargin-container-flow", "truemargin-t49-webhook", "truemargin-t49-poll", "truemargin-tracking-api",
-        "truemargin-fx-rates", "truemargin-fx-revalue"}
+        "truemargin-fx-rates", "truemargin-fx-revalue",
+        "truemargin-match-on-receipt", "truemargin-match-api"}
     for f in fns:
         assert f["Runtime"] == "python3.13"
         assert f["Architectures"] == ["arm64"]
@@ -109,7 +110,8 @@ def test_every_route_needs_iam_auth():
         "GET /trial-balance",
         "GET /receiving/{shipmentRef}",
         "POST /webhooks/terminal49", "PUT /shipments/{shipmentRef}/bills", "POST /shipments/{shipmentRef}/containers",
-        "GET /shipments/{shipmentRef}/tracking"])
+        "GET /shipments/{shipmentRef}/tracking",
+        "GET /matches/{poNumber}", "POST /matches/{poNumber}"])
     assert all(r["AuthorizationType"] == "AWS_IAM" for r in routes if r["RouteKey"] not in SIGNED_BY_SENDER)
     assert all(r.get("AuthorizationType", "NONE") == "NONE" for r in routes if r["RouteKey"] in SIGNED_BY_SENDER)
 

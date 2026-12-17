@@ -101,6 +101,22 @@ The invoice says 100 lamps. The warehouse counted 95.
 Day 11 of 30 👇
 ```
 
+## 12. [Three Documents, One Truth - a Three-Way Match on Aurora, EventBridge and Tolerances as Data](12-three-documents-one-truth.md)
+
+![Cover 12](covers/cover-12.png)
+
+Share post:
+
+```
+Invoice: 100 lamps. Warehouse: 95. The balance is already paid.
+Under 2% and under $200, or a person decides.
+- PO x receipt x invoice, per line
+- 5% short: an exception for AP
+- 3 extra throws: kept at no supplier cost
+- same inputs twice: nothing written
+Day 12 of 30 👇
+```
+
 ## 16. [Port the Ledger Rules Into the Database - a Double-Entry Ledger for an Importer on Aurora PostgreSQL](16-port-the-ledger-rules-into-the-database.md)
 
 ![Cover 16](covers/cover-16.png)

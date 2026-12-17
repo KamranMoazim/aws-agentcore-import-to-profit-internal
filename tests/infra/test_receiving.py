@@ -31,7 +31,8 @@ def test_one_secret_with_a_placeholder_and_no_value_in_the_template():
 
 
 def test_poll_reads_only_its_secret_and_the_database():
-    assert _role_actions(app_template(), "truemargin-cin7-poll") == DATA_API
+    # plus one PutEvents, for day 12's "Receipt stored" event (tests/infra/test_matching.py)
+    assert _role_actions(app_template(), "truemargin-cin7-poll") == DATA_API | {"events:PutEvents"}
     fn = _tpl()["Resources"][_fn_id("truemargin-cin7-poll")]
     role = fn["Properties"]["Role"]["Fn::GetAtt"][0]
     secret_id = _logical_id("AWS::SecretsManager::Secret", lambda p: p.get("Name") == SECRET_NAME)
@@ -43,7 +44,7 @@ def test_poll_reads_only_its_secret_and_the_database():
 
 def test_the_key_is_not_in_the_lambda_environment():
     env = _tpl()["Resources"][_fn_id("truemargin-cin7-poll")]["Properties"]["Environment"]["Variables"]
-    assert set(env) == {"CLUSTER_ARN", "SECRET_ARN", "DB_NAME", "CIN7_SECRET_ARN"}
+    assert set(env) == {"CLUSTER_ARN", "SECRET_ARN", "DB_NAME", "CIN7_SECRET_ARN", "EVENT_BUS_NAME"}
     secret_id = _logical_id("AWS::SecretsManager::Secret", lambda p: p.get("Name") == SECRET_NAME)
     assert env["CIN7_SECRET_ARN"] == {"Ref": secret_id}
 

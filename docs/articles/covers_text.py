@@ -127,4 +127,18 @@ COVERS = {
                             "Booked + FX = what was paid"]),
         ],
     },
+    12: {
+        "subtitle": "Three documents, one truth.",
+        "panels": [
+            ("Domain", ["PO x receipt x invoice, per line",
+                        "Under 2% and $200, or a person",
+                        "FOB damage is not a short"]),
+            ("AWS", ["\"Receipt stored\" on EventBridge",
+                     "Rule, 2 retries, SQS dead letters",
+                     "Match API on the HTTP API"]),
+            ("Guardrails", ["Exactly 2% goes to a person",
+                            "Same inputs: nothing written",
+                            "Exceptions keyed, never doubled"]),
+        ],
+    },
 }

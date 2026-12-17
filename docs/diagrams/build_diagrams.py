@@ -433,7 +433,55 @@ def day18(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 11: day11, 16: day16, 17: day17, 18: day18}
+def day12(bare: bool = False) -> Path:
+    d = Diagram("day12-three-way-match", 1500, 900, bare=bare)
+    d.title("TrueMargin day 12: three-way match",
+            "A stored receipt starts the match: PO x receipt x invoice per line, tolerances as data, exceptions for the rest")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 250, 100, 1210, 610, "cloud")
+    d.client("clerk", "AP clerk,<br>SigV4", 60, 580)
+
+    d.icon("poll", "Cin7 poll Lambda<br>(day 11) stores<br>the receipt", "lambda", 330, 170)
+    d.icon("bus", "Amazon EventBridge<br>default bus", "eventbridge", 620, 170)
+    d.icon("dlq", "Amazon SQS<br>dead-letter queue,<br>encrypted", "sqs", 780, 400, "right")
+    d.icon("match", "Match on receipt<br>Lambda: lock the PO,<br>judge each line", "lambda", 920, 170)
+    d.icon("aurora", "Aurora PostgreSQL<br>purchasing, inventory,<br>docs, matching.*,<br>ops.exception", "aurora",
+           1230, 330, "right")
+    d.icon("api", "API Gateway HTTP API<br>IAM auth<br>/matches/{poNumber}", "api_gateway", 330, 580)
+    d.icon("mapi", "Match API Lambda<br>GET reads,<br>POST runs", "lambda", 920, 580)
+
+    d.edge("poll", "bus", "Receipt stored<br>PutEvents", "1", badge_at=-0.75)
+    d.edge("bus", "match", "rule: source +<br>detail-type", "2", exit_=(1, 0.5), entry=(0, 0.5), badge_at=-0.75)
+    d.edge("bus", "dlq", "after 2 retries<br>within 1 hour", dashed=True, exit_=(1, 0.9), entry=(0, 0.5),
+           points=[(745, 224), (745, 430)])
+    d.edge("match", "aurora", "read PO lines, current<br>receipts, invoice lines", "3", exit_=(1, 0.25),
+           entry=(0.5, 0), points=[(1260, 185)], badge_at=-0.8)
+    d.edge("match", "aurora", "results, variances;<br>exceptions outside<br>tolerance", "4", exit_=(1, 0.75),
+           entry=(0, 0.33), points=[(1130, 215), (1130, 350)], badge_at=-0.85)
+    d.edge("clerk", "api", "", "5")
+    d.edge("api", "mapi", "", "6")
+    d.edge("mapi", "aurora", "the same match;<br>nothing new if nothing changed", "7", exit_=(1, 0.5),
+           entry=(0.5, 1), points=[(1260, 610)], badge_at=-0.85)
+
+    d.note("<b>Three documents, one truth.</b> Oak 240 / 240 / 240: matched<br>"
+           "(3 damaged are an insurance claim). Lamps 95 counted,<br>"
+           "100 billed: short 5, 110.00 USD, 5%. Throws 203 vs 200: accepted.",
+           30, 730, 460, 80)
+    d.note("<b>Tolerances are data.</b> Quantity under 2% and under<br>"
+           "$200, fewer than 3 in 90 days. Price under 1% and<br>"
+           "under $50 a line. Exactly 2% goes to a person.",
+           510, 730, 460, 80)
+    d.note("<b>Same inputs, no new rows.</b> Each line is fingerprinted:<br>"
+           "receipt versions, invoice lines, tolerances, rate. Events<br>"
+           "arrive at least once; a recount is a new result version.",
+           990, 730, 470, 80)
+    d.note("<b>Steps</b>: 1 a receipt is stored 2 the rule starts the match 3 the three documents, per PO line "
+           "4 judged against the tolerances, stored, exceptions raised 5 a person asks 6 the API "
+           "7 reads the result or runs the same match",
+           30, 830, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

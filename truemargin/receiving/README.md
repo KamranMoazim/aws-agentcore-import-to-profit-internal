@@ -20,4 +20,4 @@ Stubs waiting for other days:
 | Supplier item to SKU | day 4 | `sku_map.STUB` |
 | `ops.exception` | day 5 | created by `V007__receiving.sql` with `CREATE TABLE IF NOT EXISTS`, columns as agreed |
 | Container and arrival milestones | day 6 | the receipt links to the shipment through `logistics.shipment_po` |
-| Invoice and tolerance decision | day 12 | findings are recorded; only damage and unannounced SKUs raise exceptions |
+| Invoice and tolerance decision | day 12 (in) | findings are recorded here; `truemargin/matching` holds them against the invoice and raises `match.*` exceptions |
