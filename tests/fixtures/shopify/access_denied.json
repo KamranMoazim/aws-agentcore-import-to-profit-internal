@@ -1,0 +1,14 @@
+{
+  "_note": "Built to Shopify's documented Admin GraphQL response shape (2026-10); not captured from a live store.",
+  "errors": [
+    {
+      "message": "Access denied for orders field. Required access: `read_orders` access scope.",
+      "extensions": {
+        "code": "ACCESS_DENIED"
+      },
+      "path": [
+        "orders"
+      ]
+    }
+  ]
+}

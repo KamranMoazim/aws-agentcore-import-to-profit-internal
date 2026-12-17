@@ -71,6 +71,20 @@ COVERS = {
                             "Each token sent back exactly once"]),
         ],
     },
+    7: {
+        "subtitle": "The ship is late. Which customers are?",
+        "panels": [
+            ("Domain", ["Rolled, missed cut-off, transshipped",
+                        "Stock goes to the oldest orders",
+                        "Newly late vs already late"]),
+            ("AWS", ["Rule in Lambda, event on EventBridge",
+                     "Shopify Admin GraphQL, read-only",
+                     "Strands agent on AgentCore Runtime"]),
+            ("Guardrails", ["The rule decides, the agent explains",
+                            "Drafts checked against the facts",
+                            "A person approves; nothing is sent"]),
+        ],
+    },
     16: {
         "subtitle": "Port the ledger rules into the database.",
         "panels": [

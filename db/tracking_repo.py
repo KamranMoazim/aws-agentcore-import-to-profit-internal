@@ -129,11 +129,13 @@ def record_eta(db: Executor, shipment_ref: str, eta: datetime, *, observed_at: d
     """Keep every ETA the carrier publishes. Returns the change, or None for a repeat."""
     s = shipment(db, shipment_ref)
     rows = db.execute("""
-        INSERT INTO logistics.eta_change (shipment_id, eta, previous_eta, observed_at, source, source_event_id)
-        VALUES (:s, :eta, :prev, :obs, :src, :sid)
+        INSERT INTO logistics.eta_change (shipment_id, eta, previous_eta, observed_at, source, source_event_id,
+                                          utc_offset_min)
+        VALUES (:s, :eta, :prev, :obs, :src, :sid, :off)
         ON CONFLICT (source, source_event_id) DO NOTHING RETURNING id""",
                       {"s": s["id"], "eta": utc(eta), "prev": utc(parse_ts(s["eta_current"])),
-                       "obs": utc(observed_at), "src": source, "sid": source_event_id})
+                       "obs": utc(observed_at), "src": source, "sid": source_event_id,
+                       "off": offset_minutes(eta) if eta.tzinfo else None})
     if not rows:
         return None
     db.execute("""UPDATE logistics.shipment SET eta_current = :eta, eta_original = COALESCE(eta_original, :prev, :eta)

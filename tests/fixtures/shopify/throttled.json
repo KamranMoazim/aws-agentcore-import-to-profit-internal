@@ -1,0 +1,23 @@
+{
+  "_note": "Built to Shopify's documented Admin GraphQL response shape (2026-10); not captured from a live store.",
+  "errors": [
+    {
+      "message": "Throttled",
+      "extensions": {
+        "code": "THROTTLED",
+        "documentation": "https://shopify.dev/api/usage/rate-limits"
+      }
+    }
+  ],
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 752,
+      "actualQueryCost": null,
+      "throttleStatus": {
+        "maximumAvailable": 2000.0,
+        "currentlyAvailable": 12.0,
+        "restoreRate": 100.0
+      }
+    }
+  }
+}

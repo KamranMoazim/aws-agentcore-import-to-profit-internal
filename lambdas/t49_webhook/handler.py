@@ -10,7 +10,7 @@ import json
 import logging
 import os
 
-from db import tracking_service
+from db import delay_service, tracking_service
 from db.runtime import data_api_from_env
 from db.tracking_aws import send_tokens, start_execution, terminal49_secret
 from integrations.terminal49 import webhooks
@@ -34,7 +34,7 @@ def _resp(status: int, body: dict) -> dict:
     return {"statusCode": status, "headers": {"content-type": "application/json"}, "body": json.dumps(body)}
 
 
-def handler(event, _context=None, *, db=None, sfn=None, secret=None, client=None):
+def handler(event, _context=None, *, db=None, sfn=None, secret=None, client=None, events=None):
     secret = secret if secret is not None else terminal49_secret()
     body = webhooks.raw_body(event)
     try:
@@ -47,15 +47,18 @@ def handler(event, _context=None, *, db=None, sfn=None, secret=None, client=None
     except (ValueError, KeyError) as e:
         return _resp(400, {"error": f"not a Terminal49 notification: {e}"})
     if db is None:
+        import boto3
         db, sfn = clients()
+        events = events or boto3.client("events")
     if client is None and secret.get("api_key"):
         client = Terminal49(secret["api_key"])
     arn = os.environ.get("STATE_MACHINE_ARN", "")
     out = tracking_service.apply_notification(
         db, n, client=client, start=(lambda c: start_execution(sfn, arn, c)) if arn else None)
     send_tokens(sfn, [(t, tracking_service.reached_output(db, c.id, _m(m))) for m, t, c in out.tokens])
-    log.info("notification %s %s: %s", n.id, n.event, out.summary())
-    return _resp(200, {"id": n.id, **out.summary()})
+    delayed = delay_service.after_tracking(db, out, events)
+    log.info("notification %s %s: %s; new delays %s", n.id, n.event, out.summary(), len(delayed))
+    return _resp(200, {"id": n.id, **out.summary(), "delays": [d["delayKey"] for d in delayed]})
 
 
 def _m(value: str):

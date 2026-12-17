@@ -1,0 +1,94 @@
+{
+  "_note": "Built to Shopify's documented Admin GraphQL response shape (2026-10); not captured from a live store.",
+  "data": {
+    "orders": {
+      "pageInfo": {
+        "hasNextPage": true,
+        "endCursor": "eyJsYXN0X2lkIjo1ODAwMDAwMDAxMTA3fQ=="
+      },
+      "nodes": [
+        {
+          "id": "gid://shopify/Order/5800000001101",
+          "name": "#1101",
+          "createdAt": "2026-11-02T15:04:11Z",
+          "displayFulfillmentStatus": "UNFULFILLED",
+          "tags": [],
+          "customAttributes": [],
+          "lineItems": {
+            "nodes": [
+              {
+                "sku": "OAK-SIDE-NAT",
+                "quantity": 2,
+                "unfulfilledQuantity": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "gid://shopify/Order/5800000001104",
+          "name": "#1104",
+          "createdAt": "2026-11-10T09:12:40Z",
+          "displayFulfillmentStatus": "UNFULFILLED",
+          "tags": [
+            "preorder"
+          ],
+          "customAttributes": [
+            {
+              "key": "Estimated ship date",
+              "value": "2026-12-05"
+            }
+          ],
+          "lineItems": {
+            "nodes": [
+              {
+                "sku": "OAK-SIDE-NAT",
+                "quantity": 2,
+                "unfulfilledQuantity": 2
+              },
+              {
+                "sku": "LAMP-CER-SAGE",
+                "quantity": 1,
+                "unfulfilledQuantity": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "gid://shopify/Order/5800000001107",
+          "name": "#1107",
+          "createdAt": "2026-11-14T20:31:02Z",
+          "displayFulfillmentStatus": "UNFULFILLED",
+          "tags": [
+            "preorder"
+          ],
+          "customAttributes": [
+            {
+              "key": "Estimated ship date",
+              "value": "2026-12-10"
+            }
+          ],
+          "lineItems": {
+            "nodes": [
+              {
+                "sku": "LAMP-CER-SAGE",
+                "quantity": 2,
+                "unfulfilledQuantity": 2
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 156,
+      "actualQueryCost": 156,
+      "throttleStatus": {
+        "maximumAvailable": 2000.0,
+        "currentlyAvailable": 1980.0,
+        "restoreRate": 100.0
+      }
+    }
+  }
+}

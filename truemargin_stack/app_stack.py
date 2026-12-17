@@ -17,6 +17,7 @@ from constructs import Construct
 from db import migrate
 from truemargin_stack.bundle import lambda_code
 from truemargin_stack.data_stack import DB_NAME, DataStack
+from truemargin_stack.delays import Delays
 from truemargin_stack.documents import DocumentPipeline
 from truemargin_stack.items import grant_embeddings
 from truemargin_stack.ledger import Books
@@ -118,6 +119,12 @@ class AppStack(Stack):
         # Day 6: containers, bills of lading and milestones, one workflow per container.
         self.tracking = Tracking(self, "Tracking", fn=fn, api=self.api)
         for f in self.tracking.functions:
+            f.node.add_dependency(self.schema)
+        # Day 7: the rules decide a shipment is late; one agent explains whose orders it hurts.
+        self.delays = Delays(self, "Delays", fn=fn, api=self.api,
+                             tracking_functions=[self.tracking.webhook, self.tracking.poll],
+                             model_id=self.node.try_get_context("agent_model_id"))
+        for f in self.delays.functions:
             f.node.add_dependency(self.schema)
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:

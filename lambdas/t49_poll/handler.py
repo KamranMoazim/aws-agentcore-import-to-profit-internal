@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import os
 
-from db import tracking_service
+from db import delay_service, tracking_service
 from db.tracking_aws import send_tokens, start_execution, terminal49_secret
 from integrations.terminal49.client import Terminal49
 from truemargin.logistics.milestones import Milestone
@@ -14,7 +14,7 @@ log = logging.getLogger()
 log.setLevel(logging.INFO)
 
 
-def handler(_event, _context=None, *, db=None, sfn=None, client=None):
+def handler(_event, _context=None, *, db=None, sfn=None, client=None, events=None):
     if client is None:
         key = terminal49_secret().get("api_key")
         if not key:
@@ -26,9 +26,10 @@ def handler(_event, _context=None, *, db=None, sfn=None, client=None):
 
         from db.runtime import data_api_from_env
         db, sfn = data_api_from_env(), boto3.client("stepfunctions")
+        events = events or boto3.client("events")
     arn = os.environ.get("STATE_MACHINE_ARN", "")
     out = tracking_service.poll(db, client, start=(lambda c: start_execution(sfn, arn, c)) if arn else None)
     send_tokens(sfn, [(t, tracking_service.reached_output(db, c.id, Milestone(m))) for m, t, c in out.tokens])
-    summary = out.summary()
+    summary = {**out.summary(), "delays": [d["delayKey"] for d in delay_service.after_tracking(db, out, events)]}
     log.info("poll: %s", summary)
     return summary

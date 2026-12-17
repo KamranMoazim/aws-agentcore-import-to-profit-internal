@@ -1,0 +1,40 @@
+{
+  "_note": "Built to Shopify's documented Admin GraphQL response shape (2026-10); not captured from a live store.",
+  "data": {
+    "productVariants": {
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "eyJsYXN0X2lkIjo0NDAwMDAwMDAwMDA0fQ=="
+      },
+      "nodes": [
+        {
+          "sku": "OAK-SIDE-NAT",
+          "inventoryQuantity": 3
+        },
+        {
+          "sku": "LAMP-CER-SAGE",
+          "inventoryQuantity": -1
+        },
+        {
+          "sku": "THROW-LIN-130",
+          "inventoryQuantity": 2
+        },
+        {
+          "sku": "THROW-LIN-130-GIFT",
+          "inventoryQuantity": 5
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "cost": {
+      "requestedQueryCost": 8,
+      "actualQueryCost": 8,
+      "throttleStatus": {
+        "maximumAvailable": 2000.0,
+        "currentlyAvailable": 1980.0,
+        "restoreRate": 100.0
+      }
+    }
+  }
+}

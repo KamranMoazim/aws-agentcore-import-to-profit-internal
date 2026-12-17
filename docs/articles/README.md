@@ -86,6 +86,22 @@ Both were true. A status column would go backwards.
 Day 6 of 30 👇
 ```
 
+## 7. [The Ship Is Late. Which Customers Are? Delay Rules, Shopify Orders and One Agent on AWS](07-the-ship-is-late-which-customers-are.md)
+
+![Cover 7](covers/cover-07.png)
+
+Share post:
+
+```
+The ETA moved 5 days. That's not "late for everyone".
+Stock covers the oldest orders; only 3 customers became newly late.
+- a rule decides the delay, once per change
+- plain code finds the late orders in Shopify
+- one agent on AgentCore writes the words
+- its draft is checked against the facts, then a person reads it
+Day 7 of 30 👇
+```
+
 ## 11. [What Arrived Is a Fact. What Was Invoiced Is a Claim - Cin7 Core, EventBridge Scheduler and a Hash](11-what-arrived-is-a-fact-what-was-invoiced-is-a-claim.md)
 
 ![Cover 11](covers/cover-11.png)

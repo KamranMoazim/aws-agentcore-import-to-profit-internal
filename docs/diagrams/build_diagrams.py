@@ -392,6 +392,62 @@ def day6(bare: bool = False) -> Path:
     return d.write()
 
 
+def day7(bare: bool = False) -> Path:
+    d = Diagram("day07-the-ship-is-late-which-customers-are", 1500, 900, bare=bare)
+    d.title("TrueMargin day 7: the ship is late. Which customers are?",
+            "A rule decides the shipment is late, code finds the orders, one agent explains, a person reviews")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 100, 1090, 640, "cloud")
+    d.vertex("Terminal49<br>ETA updates<br>(day 6)", EXTERNAL, 10, 160, 160, 70, "t49")
+    d.vertex("Shopify Admin API<br>open orders, stock<br>(read-only scopes)", EXTERNAL, 1300, 160, 180, 70, "shop")
+    d.client("ops", "Ops person<br>reads, approves<br>or rejects", 60, 620)
+
+    d.icon("hook", "Tracking Lambdas<br>webhook and poll<br>+ the delay rule", "lambda", 280, 180)
+    d.icon("bus", "Amazon EventBridge<br>Shipment Delayed<br>(once per change)", "eventbridge", 520, 180)
+    d.icon("impact", "Delay-impact Lambda<br>which SKUs, stock,<br>which orders are late", "lambda", 760, 180)
+    d.icon("runtime", "AgentCore Runtime<br>Strands agent,<br>no tools", "bedrock_agentcore", 1000, 180)
+    d.icon("model", "Amazon Bedrock<br>one pinned model", "bedrock", 1000, 400)
+    d.icon("ecr", "Amazon ECR<br>agent image (arm64)<br>own folder + contract", "ecr", 1170, 560)
+    d.icon("aurora", "Aurora PostgreSQL<br>logistics.delay<br>logistics.delay_impact", "aurora", 520, 420)
+    d.icon("secret", "Secrets Manager<br>Shopify token", "secrets_manager", 760, 420)
+    d.icon("apigw", "API Gateway HTTP API<br>IAM auth", "api_gateway", 280, 620)
+    d.icon("dapi", "Delay API Lambda<br>GET delays,<br>POST review", "lambda", 520, 620)
+
+    d.edge("t49", "hook", "", "1")
+    d.edge("hook", "aurora", "slip, rolled, cut-off,<br>transshipment", "2", exit_=(0.5, 1), entry=(0, 0.5),
+           points=[(310, 450)], badge_at=0.3)
+    d.edge("hook", "bus", "", "3")
+    d.edge("bus", "impact", "", "4")
+    d.edge("impact", "shop", "", "5", exit_=(0.5, 0), entry=(0.5, 0), points=[(790, 130), (1390, 130)], badge_at=0.5)
+    d.edge("impact", "secret", "", "", exit_=(0.5, 1), entry=(0.5, 0))
+    d.edge("impact", "runtime", "facts only", "6")
+    d.edge("runtime", "model", "", "7", exit_=(0.5, 1), entry=(0.5, 0), badge_at=0.8)
+    d.edge("ecr", "runtime", "", "", exit_=(0.5, 0), entry=(1, 0.5), points=[(1200, 210)])
+    d.edge("impact", "aurora", "facts, then the<br>checked draft", "8", exit_=(0, 1), entry=(1, 0),
+           points=[(760, 340), (580, 340)], badge_at=-0.5)
+    d.edge("ops", "apigw", "", "9")
+    d.edge("apigw", "dapi", "", "")
+    d.edge("dapi", "aurora", "approve / reject<br>as the signer's ARN", "10", exit_=(1, 0.5), entry=(1, 0.75),
+           points=[(680, 650), (680, 465)], badge_at=0.5)
+
+    d.note("<b>The rule decides.</b> ETA Nov 28 at booking, Dec 3 now: 5 days.<br>"
+           "Sailed Nov 4 against a booked Oct 28 (rolled), gated in Oct 29<br>"
+           "(missed cut-off), transshipped at Busan. Severity: late.",
+           30, 760, 470, 80)
+    d.note("<b>Code finds the orders.</b> Stock goes to the oldest orders; the rest<br>"
+           "wait for ETA + 6 days. 4 orders late, 3 of them newly late.<br>"
+           "No customer names or notes leave Shopify.",
+           520, 760, 450, 80)
+    d.note("<b>The agent only explains.</b> Its draft is refused if it changes a<br>"
+           "number or date, names another order, or offers a refund.<br>"
+           "A person approves it; nothing is sent by the system.",
+           990, 760, 470, 80)
+    d.note("<b>Steps</b>: 1 ETA update 2 rule assesses, delay stored once 3 event 4 rule target "
+           "5 orders and stock 6 facts to the agent 7 one model call 8 facts and checked draft stored "
+           "9 person reviews 10 decision with the signed caller",
+           30, 845, 1430, 40)
+    return d.write()
+
+
 def day18(bare: bool = False) -> Path:
     d = Diagram("day18-the-invoice-in-yuan-in-dollars", 1500, 900, bare=bare)
     d.title("TrueMargin day 18: the invoice was 44,300 yuan. What did it cost in dollars?",
@@ -481,7 +537,7 @@ def day12(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18}
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)
