@@ -1,0 +1,10 @@
+{
+  "entry_date": "2026-09-05",
+  "description": "30% T/T deposit to Foshan Lianyi for PO-1042",
+  "lines": [
+    {"account": "1200", "side": "debit", "amount": "4152.00", "po_number": "PO-1042", "supplier_code": "FSLY",
+     "memo": "Prepayment: the tables are not ours until loaded on board"},
+    {"account": "1000", "side": "credit", "amount": "4152.00", "po_number": "PO-1042",
+     "memo": "Wire from Mercury"}
+  ]
+}

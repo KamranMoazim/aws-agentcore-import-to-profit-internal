@@ -156,7 +156,44 @@ def day3(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3}
+def day16(bare: bool = False) -> Path:
+    d = Diagram("day16-a-double-entry-ledger-in-postgres", 1500, 900, bare=bare)
+    d.title("TrueMargin day 16: a double-entry ledger in Postgres",
+            "Append-only journal, balance checked at commit, one idempotency key per business event")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 200, 100, 1080, 600, "cloud")
+
+    d.client("controller", "Controller<br>manual entries,<br>trial balance", 60, 370)
+    d.icon("deploy", "AWS CloudFormation<br>custom resource", "cloudformation", 300, 160)
+    d.icon("migrator", "Migrator<br>Lambda", "lambda", 560, 160, "right")
+    d.icon("api", "API Gateway HTTP API<br>IAM auth<br>/journal-entries", "api_gateway", 300, 370)
+    d.icon("ledger", "Ledger API Lambda<br>validate, hash the request,<br>post or replay", "lambda", 560, 370)
+    d.icon("aurora", "Aurora PostgreSQL<br>ledger.account<br>ledger.journal_entry<br>ledger.journal_line",
+           "aurora", 1010, 400)
+    d.icon("bus", "Amazon EventBridge<br>business events<br>(posting rules, day 17)", "eventbridge", 560, 590, "right")
+
+    d.edge("deploy", "migrator", "on deploy", "1", badge_at=-0.7)
+    d.edge("migrator", "aurora", "V005: tables, triggers,<br>24-account chart", "2", exit_=(1, 0.5), entry=(0.5, 0),
+           points=[(1040, 190)])
+    d.edge("controller", "api", "", "3")
+    d.edge("api", "ledger", "", "4")
+    d.edge("ledger", "aurora", "INSERT ... ON CONFLICT<br>DO NOTHING, one transaction", "5")
+    d.edge("bus", "ledger", "", "6", dashed=True)
+
+    d.note("<b>The database is the last check.</b> Deferred constraint triggers refuse, at commit,<br>"
+           "any entry without a debit and a credit, or whose USD debits and credits differ.<br>"
+           "UPDATE, DELETE and TRUNCATE on the journal raise. A mistake is fixed by a reversal.",
+           40, 720, 620, 80)
+    d.note("<b>Retries book once.</b> The same key with the same content returns the<br>"
+           "first entry (200, Idempotent-Replayed). The same key with different<br>"
+           "content is refused (409): that is a bug, never a retry.",
+           690, 720, 590, 80)
+    d.note("<b>Steps</b>: 1 deploy runs the migrator 2 ledger schema and chart 3 signed request with a key "
+           "4 Lambda validates and hashes 5 posted in one transaction, checked at commit 6 events post the same way",
+           40, 820, 1240, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 16: day16}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

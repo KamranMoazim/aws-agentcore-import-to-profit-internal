@@ -53,3 +53,19 @@ Its cartons say 19 x 5 = 95.
 - booking vs container, CBM and kg
 Day 3 of 30 👇
 ```
+
+## 16. [Port the Ledger Rules Into the Database - a Double-Entry Ledger for an Importer on Aurora PostgreSQL](16-port-the-ledger-rules-into-the-database.md)
+
+![Cover 16](covers/cover-16.png)
+
+Share post:
+
+```
+A Lambda timed out after the commit. The caller retried.
+The $4,152 deposit is now on the books twice.
+- debits = credits, checked by Postgres at commit
+- the journal can't be edited, only reversed
+- same key + same content books once
+- yuan payables keep both amounts
+Day 16 of 30 👇
+```

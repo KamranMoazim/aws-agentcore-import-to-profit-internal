@@ -1,0 +1,11 @@
+{
+  "key": "manual:deposit:PO-1043",
+  "entry_date": "2026-09-08",
+  "description": "30% T/T deposit to Dongguan Brightway for PO-1043",
+  "lines": [
+    {"account": "1210", "side": "debit", "currency": "CNY", "amount": "13290.00", "rate": "7.1250",
+     "po_number": "PO-1043", "supplier_code": "DGBW", "memo": "Deposit, settled in goods at loading"},
+    {"account": "1000", "side": "credit", "amount": "1865.26", "po_number": "PO-1043",
+     "memo": "Wire from Mercury, bank rate 7.1250 CNY per USD (illustrative)"}
+  ]
+}

@@ -17,6 +17,7 @@ from db import migrate
 from truemargin_stack.bundle import lambda_code
 from truemargin_stack.data_stack import DB_NAME, DataStack
 from truemargin_stack.documents import DocumentPipeline
+from truemargin_stack.ledger import Books
 
 
 class AppStack(Stack):
@@ -95,6 +96,9 @@ class AppStack(Stack):
         ship_int = integ.HttpLambdaIntegration("ShipmentIntegration", ship_fn)
         self.api.add_routes(path="/shipments", methods=[apigw.HttpMethod.POST], integration=ship_int)
         self.api.add_routes(path="/shipments/{shipmentRef}", methods=[apigw.HttpMethod.GET], integration=ship_int)
+
+        # Module 4 (days 16-20): the ledger, posting rules, FX, order margin, QuickBooks sync.
+        self.books = Books(self, "Books", fn=fn, api=self.api, schema=self.schema)
 
 
 def grant_data_api(fn: lambda_.Function, data: DataStack) -> None:

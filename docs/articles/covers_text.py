@@ -43,4 +43,18 @@ COVERS = {
                             "Any order, same verdict"]),
         ],
     },
+    16: {
+        "subtitle": "Port the ledger rules into the database.",
+        "panels": [
+            ("Domain", ["Debits equal credits, in USD",
+                        "24-account importer chart",
+                        "Mistakes fixed by reversal"]),
+            ("AWS", ["Ledger schema on Aurora",
+                     "Checks as deferred triggers",
+                     "Ledger API on the HTTP API"]),
+            ("Guardrails", ["Append-only: no UPDATE, DELETE",
+                            "Key + SHA-256: retries book once",
+                            "One reversal per entry"]),
+        ],
+    },
 }
