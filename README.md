@@ -12,7 +12,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 
 | Module | Days | Topic | Status |
 | --- | --- | --- | --- |
-| 1 | 1-5 | Supplier documents | days 1-4 done |
+| 1 | 1-5 | Supplier documents | days 1-5 done |
 | 2 | 6-10 | Inbound logistics and landed cost | days 6-10 done |
 | 3 | 11-15 | Receiving and inventory | done |
 | 4 | 16-20 | Ledger and true profit | done |
@@ -27,6 +27,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 2 | Commercial invoices: RMB vs CNY, named place, held against the PO, bank-detail fraud | Bedrock Data Automation custom blueprint, Step Functions Map and poll loop, SES inbound, S3 by hash | [A factory invoice is a contract](docs/articles/02-a-factory-invoice-is-a-contract.md) |
 | 3 | Packing lists: cartons, gross and net weight, CBM, container capacity, invoice vs packing list | Second BDA blueprint, cross-document checks in pure Python, CrossCheck step, shipment API, logistics schema | [The packing list is where the container's truth lives](docs/articles/03-the-packing-list-is-where-the-containers-truth-lives.md) |
 | 4 | Supplier codes vs your SKUs: variants, units of measure (sets, cartons, dozens), what a wrong match costs | Titan Text Embeddings V2, pgvector HNSW in Aurora, MatchItems step, item API with confirm once by IAM identity | [Your supplier's SKU is not your SKU](docs/articles/04-your-suppliers-sku-is-not-your-sku.md) |
+| 5 | Discrepancy flags with owners: price, quantity, Incoterm, HS code, payment terms, changed bank details; text in a document is data | Rule engine raising ops.exception rows and EventBridge events, document reviewer agent on AgentCore Runtime behind a Gateway with three read-only tools, SELECT-only database role | [The invoice that asked my agent to approve it](docs/articles/05-the-invoice-that-asked-my-agent-to-approve-it.md) |
 | 6 | Master vs house B/L, container milestones, ISO 6346, ISF timing, last free day, demurrage and detention | Step Functions Standard per container with task tokens, HMAC-checked webhook route, EventBridge Scheduler poll, Terminal49 client with recorded fixtures | [One state machine per container](docs/articles/06-one-state-machine-per-container.md) |
 | 7 | Rolled bookings, missed cut-offs, transshipment, ETA slips; which preorders a slip breaks, newly late vs already late | Delay rule in the tracking Lambdas, EventBridge rule, Shopify Admin GraphQL client (read-only, throttling), Strands agent on AgentCore Runtime with checked drafts and IAM review | [The ship is late. Which customers are?](docs/articles/07-the-ship-is-late-which-customers-are.md) |
 | 8 | HTSUS structure, column 1 rates, Section 301 and 122 by date, MPF floor and cap, HMF, the end of de minimis, the 7501 blocks, why duty is per line | USITC HTS REST client with rates carried down the indent, dated rate tables in Aurora, EventBridge rule on ContainerLoaded, weekly Scheduler sync, third BDA blueprint for the 7501, estimate vs entry comparison with exceptions | [Duty is per line, and the date matters](docs/articles/08-duty-is-per-line-and-the-date-matters.md) |
@@ -73,7 +74,7 @@ Day 23's decision rights deploy in LOG_ONLY (`-c policy_mode=ENFORCE` turns them
 truemargin/          domain rules, no AWS imports
 db/                  migrations, runner, Data API and psycopg executors, repositories
 integrations/        clients for outside APIs (Titan embeddings, Terminal49, Shopify and USITC HTS with recorded responses)
-agents/              AgentCore Runtime agents (Strands), one folder and container each
+agents/              AgentCore Runtime agents (Strands, or a plain Converse loop), one folder and container each
 lambdas/             thin handlers
 truemargin_stack/    CDK stacks
 scripts/             sample document generator, live Titan check, exception seed

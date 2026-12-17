@@ -134,7 +134,9 @@
     "line_items": {
       "type": "array",
       "instruction": "Every goods line on the invoice, in printed order. Do not include totals, freight or deposit lines.",
-      "items": { "$ref": "#/definitions/LineItem" }
+      "items": {
+        "$ref": "#/definitions/LineItem"
+      }
     },
     "total_amount": {
       "type": "string",
@@ -158,6 +160,11 @@
     },
     "bank": {
       "$ref": "#/definitions/Bank"
+    },
+    "remarks": {
+      "type": "string",
+      "inferenceType": "explicit",
+      "instruction": "Any remark, note or special instruction printed on the invoice outside the goods table, copied verbatim. Empty if none."
     }
   }
 }

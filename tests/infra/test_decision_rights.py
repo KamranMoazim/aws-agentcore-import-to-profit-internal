@@ -66,7 +66,8 @@ def _app(mode: str) -> dict:
     env = cdk.Environment(account="111122223333", region="us-east-1")
     data = DataStack(app, "TrueMarginData", env=env)
     res = Template.from_stack(AppStack(app, "TrueMarginApp", data=data, env=env)).to_json()["Resources"]
-    return next(r["Properties"] for r in res.values() if r["Type"] == "AWS::BedrockAgentCore::Gateway")
+    return next(r["Properties"] for r in res.values() if r["Type"] == "AWS::BedrockAgentCore::Gateway"
+                and r["Properties"]["Name"] == GATEWAY_NAME)       # day 5 adds the reviewer's Gateway
 
 
 def test_enforce_is_one_context_flag_and_nothing_else_is_accepted():

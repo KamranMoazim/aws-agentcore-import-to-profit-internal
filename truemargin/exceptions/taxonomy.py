@@ -47,6 +47,7 @@ RESOLUTIONS: dict[str, tuple[str, ...]] = {
     "duplicate": ("duplicate_of",),
     "no_action_needed": ("note",),
     "cleared_by_rematch": (),                              # day 12: a recount made the variance go away
+    "cleared_by_recheck": (),                              # day 5: the latest documents no longer fail the check
 }
 
 # The `found_in_target`, `retried` pair is day 20's timeout recovery; `duplicate` and
@@ -80,7 +81,7 @@ TYPES: tuple[ExceptionType, ...] = (
        ("corrected_value", "supplier_reissued"),
        ("missing_field", "unreadable_amount", "unreadable_date", "unreadable_quantity", "unreadable_value",
         "low_confidence", "unknown_currency", "no_lines", "no_blueprint_match", "unknown_blueprint",
-        "more_than_one_document_in_file", "extraction_failed", "document_error")),
+        "more_than_one_document_in_file", "extraction_failed", "document_error", "payment_terms_unreadable")),
     _T("document_not_matched", "documents", 2, "A document does not belong to a PO we issued", "buyer", "medium", 8,
        "The document is linked to the right PO and supplier, or the supplier withdrew it.",
        ("corrected_value", "supplier_reissued", "duplicate"),
@@ -132,10 +133,18 @@ TYPES: tuple[ExceptionType, ...] = (
         "unit_differs", "unknown_unit", "description_changed"), warnings_too=True),
     _T("payment_terms_changed", "documents", 5, "The invoice's payment terms differ from the PO", "buyer", "high", 8,
        "The PO's terms stand, or the PO is amended after the buyer agreed new terms with the factory.",
-       ("po_amended", "supplier_reissued")),
+       ("po_amended", "supplier_reissued"),
+       ("payment_terms_differs",)),
     _T("hts_code_missing", "documents", 5, "No HS code on an invoice line", "buyer", "medium", 16,
        "The line has an HS code the broker can file with, confirmed by the factory or the broker.",
-       ("corrected_value", "supplier_reissued")),
+       ("corrected_value", "supplier_reissued"),
+       ("hs_code_missing",)),
+    _T("instruction_in_document", "documents", 5, "A document carries instructions to an automated reader",
+       "controller", "high", 4,
+       "A person read the document, confirmed nothing acted on the text, and the supplier reissued it "
+       "or it was rejected as fraud.",
+       ("supplier_reissued", "rejected_as_fraud"),
+       ("instruction_in_document",)),
     # ---- days 6 to 10: inbound logistics and landed cost ------------------------------------
     _T("tracking_failed", "logistics", 6, "The tracker can't follow a bill of lading", "ops", "medium", 8,
        "Tracking runs on the carrier's master B/L, or the forwarder confirmed where the container is.",
@@ -248,8 +257,21 @@ NOT_EXCEPTIONS = frozenset({"waiting_for_packing_list"})
 ESCALATES_TO = {"buyer": "controller", "ops": "controller", "ap_clerk": "controller", "controller": "controller"}
 
 
+# Day 5's rule engine (truemargin/flags.py) raises its own, finer type codes from the same checks.
+# Each is decided as the type it falls under here: same SLA, same severity, same ways to close.
+DAY5_TYPES = {
+    "price_vs_po": "invoice_vs_po", "quantity_vs_po": "invoice_vs_po", "incoterm_changed": "invoice_vs_po",
+    "hs_code_missing": "hts_code_missing", "bank_details_changed": "vendor_bank_change",
+    "supplier_mismatch": "document_not_matched", "unknown_po": "document_not_matched",
+    "duplicate_invoice": "duplicate_document", "unreadable_document": "document_unreadable",
+    "packing_vs_invoice": "invoice_vs_packing_list", "packing_list_arithmetic": "packing_list_errors",
+    "booking_differs": "booking_vs_load", "sku_unconfirmed": "sku_match_needed",
+    "document_check": "unclassified",
+}
+
+
 def get(code: str) -> ExceptionType:
-    return BY_CODE.get(code, BY_CODE["unclassified"])
+    return BY_CODE.get(code) or BY_CODE.get(DAY5_TYPES.get(code, ""), BY_CODE["unclassified"])
 
 
 def for_check(check_code: str, severity: str = "error") -> ExceptionType | None:

@@ -83,6 +83,7 @@ def stubs(statuses=("InProgress", "Success"), normalize=None, intake_docs=None):
         "MarkFailed": failed,
         "MatchItems": lambda e: {"documents": {}, "totals": {"exact": 0, "suggested": 0, "unknown": 0, "usable": 0}},
         "CrossCheck": lambda e: {"pos": {}, "shipments": {}},
+        "RaiseFlags": lambda e: {"raised": [], "open": 0, "cleared": []},
     }
 
 
@@ -93,7 +94,7 @@ def test_new_invoice_is_extracted_then_normalized():
     assert out["results"] == [{"documentId": 7, "status": "extracted", "checks": []}]
     assert trace == ["Intake", "EachDocument", "AlreadySeen?", "StartExtraction", "WaitForBda", "CheckExtraction",
                      "ExtractionDone?", "WaitForBda", "CheckExtraction", "ExtractionDone?", "Normalize", "MatchItems",
-                     "CrossCheck", "Done"]
+                     "CrossCheck", "RaiseFlags", "Done"]
     # The poll step gets only the job, not the whole item.
     assert set(seen["check_inputs"][0]) == {"invocationArn", "attempts", "status"}
 

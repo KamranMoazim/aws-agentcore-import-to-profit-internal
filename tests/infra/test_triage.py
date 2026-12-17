@@ -29,7 +29,8 @@ def runtime():
 
 
 def gateway():
-    [(gid, gw)] = list(by_type("AWS::BedrockAgentCore::Gateway").items())
+    [(gid, gw)] = [(k, g) for k, g in by_type("AWS::BedrockAgentCore::Gateway").items()
+                   if g["Name"] == GATEWAY_NAME]    # day 5 adds the document reviewer's Gateway
     return gid, gw
 
 
@@ -130,7 +131,8 @@ def _fn_id(name):
 
 def test_gateway_targets_one_reads_one_proposes_and_day_23s_settles():
     gid, _ = gateway()
-    targets = {t["Name"]: t for t in by_type("AWS::BedrockAgentCore::GatewayTarget").values()}
+    targets = {t["Name"]: t for t in by_type("AWS::BedrockAgentCore::GatewayTarget").values()
+               if t["GatewayIdentifier"] == {"Fn::GetAtt": [gid, "GatewayIdentifier"]}}
     assert set(targets) == {tools.READ_TARGET, tools.PROPOSE_TARGET, tools.RESOLVE_TARGET}
     for name, fn in ((tools.READ_TARGET, "truemargin-triage-read"), (tools.PROPOSE_TARGET, "truemargin-triage-propose"),
                      (tools.RESOLVE_TARGET, "truemargin-triage-resolve")):

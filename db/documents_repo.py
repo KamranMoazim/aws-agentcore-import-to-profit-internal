@@ -138,13 +138,22 @@ def save_invoice_extraction(db: Executor, document_id: int, ex: Extraction) -> d
     except DatabaseError as e:
         if e.kind != "unique":
             raise
-        # Same supplier, same invoice number, different file: a resend or a re-export.
-        mark(db, document_id, "needs_review", error=f"invoice {inv.invoice_number} is already on file")
-        db.execute("""
-            INSERT INTO docs.document_check (document_id, code, severity, message, path)
-            VALUES (:d, 'duplicate_invoice_number', 'error', :msg, 'invoice_number')""",
-            {"d": document_id, "msg": f"{inv.invoice_number} from this supplier is already on file under another file"})
-        return {"documentId": document_id, "status": "needs_review", "checks": ["duplicate_invoice_number"]}
+        # Same supplier, same invoice number, different file: a resend, a re-export, or a copy of
+        # the real invoice with one thing changed. Day 2 stored only the duplicate check here, which
+        # threw away the bank and terms checks of exactly the document that needed them most (day 5).
+        # Now the fields and every check are kept; only the invoice row is not, as it already exists.
+        checks.append(invoices.Check("duplicate_invoice_number", "error",
+                                     f"{inv.invoice_number} from this supplier is already on file under another file",
+                                     "invoice_number"))
+        with db.transaction() as tx:
+            tx.execute("DELETE FROM docs.extracted_field WHERE document_id = :d", {"d": document_id})
+            tx.execute("DELETE FROM docs.document_check WHERE document_id = :d", {"d": document_id})
+            store_fields(tx, document_id, ex)
+            store_checks(tx, document_id, checks)
+            finish(tx, document_id, "needs_review", ex)
+            tx.execute("UPDATE docs.document SET error = :e WHERE id = :d",
+                       {"e": f"invoice {inv.invoice_number} is already on file", "d": document_id})
+        return {"documentId": document_id, "status": "needs_review", "checks": [c.code for c in checks]}
     return {"documentId": document_id, "status": status, "checks": [c.code for c in checks]}
 
 

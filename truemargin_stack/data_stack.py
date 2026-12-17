@@ -5,6 +5,8 @@
   costs only storage while paused. The first query after a pause waits ~15 s to resume.
 - Data API on, so Lambdas reach the database over HTTPS with IAM and stay out of the VPC.
 - One customer managed KMS key for storage and the master secret.
+- Day 5: a second secret for truemargin_reader, the database role that can only SELECT. The
+  migration custom resource gives the role this password; the reviewer agent's tools use it.
 """
 from __future__ import annotations
 
@@ -12,6 +14,7 @@ from aws_cdk import Duration, RemovalPolicy, Stack
 from aws_cdk import aws_ec2 as ec2
 from aws_cdk import aws_kms as kms
 from aws_cdk import aws_rds as rds
+from aws_cdk import aws_secretsmanager as secretsmanager
 from constructs import Construct
 
 DB_NAME = "truemargin"
@@ -50,3 +53,12 @@ class DataStack(Stack):
             iam_authentication=True,
         )
         self.secret = self.cluster.secret
+
+        # Letters and digits only: db/roles.py puts it into ALTER ROLE, which takes no parameters.
+        self.reader_secret = secretsmanager.Secret(
+            self, "ReaderSecret", secret_name="truemargin/db/reader", encryption_key=self.key,
+            description="truemargin_reader: SELECT only, used by the reviewer agent's tools",
+            generate_secret_string=secretsmanager.SecretStringGenerator(
+                secret_string_template='{"username": "truemargin_reader"}', generate_string_key="password",
+                exclude_punctuation=True, include_space=False, password_length=32),
+            removal_policy=RemovalPolicy.DESTROY)

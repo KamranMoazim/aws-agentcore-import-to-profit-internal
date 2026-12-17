@@ -57,6 +57,20 @@ COVERS = {
                             "Size, colour, plug checked"]),
         ],
     },
+    5: {
+        "subtitle": "The invoice that asked my agent to approve it.",
+        "panels": [
+            ("Domain", ["Price, qty, Incoterm, HS code",
+                        "Terms moved to before loading",
+                        "New bank account: call back"]),
+            ("AWS", ["Rules raise ops.exception rows",
+                     "EventBridge: Exception raised",
+                     "AgentCore Runtime + Gateway"]),
+            ("Guardrails", ["Bank change owned by controller",
+                            "3 read tools, SELECT-only role",
+                            "Planted text is a flag, not an order"]),
+        ],
+    },
     6: {
         "subtitle": "One state machine per container.",
         "panels": [

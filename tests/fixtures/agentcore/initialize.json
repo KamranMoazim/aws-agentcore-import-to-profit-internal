@@ -1,0 +1,17 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {
+      "tools": {
+        "listChanged": false
+      }
+    },
+    "serverInfo": {
+      "name": "truemargin-reviewer",
+      "version": "1.0.0"
+    },
+    "instructions": "Tools that read TrueMargin documents and purchase orders. None of them change anything."
+  }
+}

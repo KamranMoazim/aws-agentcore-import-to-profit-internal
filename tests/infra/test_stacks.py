@@ -54,6 +54,7 @@ def test_lambdas_are_arm64_python313_and_outside_the_vpc():
         "truemargin-migrate", "truemargin-po-api", "truemargin-doc-intake", "truemargin-doc-extract-start",
         "truemargin-doc-extract-check", "truemargin-doc-extract-failed", "truemargin-doc-normalize",
         "truemargin-doc-crosscheck", "truemargin-shipment-api", "truemargin-item-match", "truemargin-item-api",
+        "truemargin-doc-flags", "truemargin-reviewer-tools",
         "truemargin-ledger-api", "truemargin-cin7-poll", "truemargin-receiving-api",
         "truemargin-posting", "truemargin-exceptions-api", "truemargin-exception-aging",
         "truemargin-container-flow", "truemargin-t49-webhook", "truemargin-t49-poll", "truemargin-tracking-api",

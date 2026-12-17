@@ -203,6 +203,27 @@ def _billed_not_packed(db: Executor, invoice_document_id: int, packing_list_docu
     return int(rows[0]["amt"])
 
 
+def _covered_by_rules(db: Executor, groups: dict[str, dict]) -> set[str]:
+    """Keys of the check groups whose document, PO or shipment day 5's rules already raised."""
+    docs, scopes = set(), set()
+    for r in db.execute("SELECT DISTINCT document_id, exception_key FROM ops.exception WHERE raised_by = 'rules'"):
+        if r["document_id"] is not None:
+            docs.add(r["document_id"])
+        if r["exception_key"].startswith(("po:", "shipment:")):
+            scopes.add(r["exception_key"].rsplit(":", 1)[0])
+    out = set()
+    for key, g in groups.items():
+        if "document_id" in g:
+            hit = g["document_id"] in docs
+        elif "item" in g:
+            hit = g["item"]["document_id"] in docs
+        else:
+            hit = f"{g['scope']}:{g['ref']}" in scopes
+        if hit:
+            out.add(key)
+    return out
+
+
 def sync_from_checks(db: Executor, now: datetime | None = None) -> dict:
     """Raise an exception for every check that needs a decision. Safe to run any number of times."""
     now = now or _now()
@@ -256,8 +277,15 @@ def sync_from_checks(db: Executor, now: datetime | None = None) -> dict:
             if c not in g["checks"]:
                 g["checks"].append(c)
 
+    # Day 5's rule engine (db/flags_repo.py) raises the checks of every document the pipeline runs
+    # through it, as its own finer types. Raising them again here would put each decision in the inbox
+    # twice, so this sync only covers what day 5 has not seen (documents from before it ran).
+    skipped = _covered_by_rules(db, groups)
+
     created, existing = [], []
     for key, g in groups.items():
+        if key in skipped:
+            continue
         t: taxonomy.ExceptionType = g["type"]
         checks = g["checks"]
         fields: dict = {}

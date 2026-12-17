@@ -9,6 +9,9 @@ and box, checked against the PO.
 Day 4 adds MatchItems before CrossCheck: every stored invoice and packing list line is matched to
 our SKUs (exact confirmed mapping, or ranked suggestions for a person), with Titan embeddings.
 
+Day 5 adds RaiseFlags after CrossCheck: every failed check becomes an ops.exception row a named
+role owns (truemargin/flags.py), and each new one goes on EventBridge as "Exception raised".
+
 Day 3 adds the packing list blueprint to the same project (BDA picks the blueprint that
 matches each document) and a last step, CrossCheck, that holds each invoice against its
 packing list and every packing list of a shipment against the container booked.
@@ -89,6 +92,12 @@ class DocumentPipeline(Construct):
         self.normalize = fn("DocNormalize", "doc_normalize", timeout_s=60, memory=512)
         self.crosscheck = fn("DocCrossCheck", "doc_crosscheck", timeout_s=60, memory=256)
         self.match_items = fn("ItemMatch", "item_match", timeout_s=120, memory=256)
+        self.flags = fn("DocFlags", "doc_flags", timeout_s=60, memory=256)
+        # Only its own events, only on the default bus.
+        self.flags.add_to_role_policy(iam.PolicyStatement(
+            actions=["events:PutEvents"],
+            resources=[f"arn:aws:events:{stack.region}:{stack.account}:event-bus/default"],
+            conditions={"StringEquals": {"events:source": "truemargin.exceptions"}}))
         grant_embeddings(self.match_items)
 
         # BDA reads the input and writes the output with the caller's permissions.
@@ -137,7 +146,14 @@ class DocumentPipeline(Construct):
         cross = invoke("CrossCheck", self.crosscheck,
                        payload=sfn.TaskInput.from_object({"documents": sfn.JsonPath.object_at("$.results")}),
                        result_path="$.crossCheck")
-        cross.add_catch(sfn.Pass(self, "CrossCheckFailed").next(done_ok), errors=["States.ALL"],
+        # Day 5: checks become exceptions with owners, and new ones go on EventBridge. Runs even when
+        # the cross check failed: a bank change on one invoice must not wait for a packing list.
+        raise_flags = invoke("RaiseFlags", self.flags,
+                             payload=sfn.TaskInput.from_object({"documents": sfn.JsonPath.object_at("$.results")}),
+                             result_path="$.flags")
+        raise_flags.add_catch(sfn.Pass(self, "RaiseFlagsFailed").next(done_ok), errors=["States.ALL"],
+                              result_path="$.flagsError")
+        cross.add_catch(sfn.Pass(self, "CrossCheckFailed").next(raise_flags), errors=["States.ALL"],
                         result_path="$.crossCheckError")
         # Day 4: lines to SKUs. Suggestions wait for a person; a failure here loses nothing stored.
         match_items = invoke("MatchItems", self.match_items,
@@ -145,7 +161,7 @@ class DocumentPipeline(Construct):
                              result_path="$.itemMatch")
         match_items.add_catch(sfn.Pass(self, "MatchItemsFailed").next(cross), errors=["States.ALL"],
                               result_path="$.itemMatchError")
-        definition = intake.next(each).next(match_items).next(cross).next(done_ok)
+        definition = intake.next(each).next(match_items).next(cross).next(raise_flags).next(done_ok)
 
         self.state_machine = sfn.StateMachine(
             self, "Workflow", state_machine_name="truemargin-documents",

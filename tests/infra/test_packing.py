@@ -50,7 +50,7 @@ def test_shipment_routes_need_iam_auth():
 def test_crosscheck_state_is_valid_and_gets_only_the_results():
     st = definition()["States"]["CrossCheck"]
     assert st["Parameters"] == {"documents.$": "$.results"}
-    assert st["ResultPath"] == "$.crossCheck" and st["Next"] == "Done"
+    assert st["ResultPath"] == "$.crossCheck" and st["Next"] == "RaiseFlags"     # day 5
     assert st["Catch"] == [{"ErrorEquals": ["States.ALL"], "ResultPath": "$.crossCheckError",
                             "Next": "CrossCheckFailed"}]
     assert asl.validate(definition()) == []
@@ -82,7 +82,7 @@ def test_a_failed_crosscheck_leaves_the_documents_stored_and_the_run_green():
     tasks["CrossCheck"] = boom
     trace = []
     out = asl.run(definition(), event(), tasks, trace=trace)
-    assert trace[-3:] == ["CrossCheck", "CrossCheckFailed", "Done"]
+    assert trace[-4:] == ["CrossCheck", "CrossCheckFailed", "RaiseFlags", "Done"]
     assert out["crossCheckError"]["Error"] == "DatabaseResumingException"
     assert out["results"][0]["status"] == "extracted"
 

@@ -1,6 +1,7 @@
 """App stack: document inbox, schema migrations, the PO API (day 1), the document pipeline (day 2),
-the shipment API with packing list checks (day 3), the item API for SKU mapping (day 4),
-container tracking (day 6), the exception inbox (day 21) and the triage agent (day 22)."""
+the shipment API with packing list checks (day 3), the item API for SKU mapping (day 4), the
+document reviewer agent on AgentCore with read-only tools (day 5), container tracking (day 6),
+the exception inbox (day 21) and the triage agent (day 22)."""
 from __future__ import annotations
 
 from aws_cdk import CustomResource, Duration, RemovalPolicy, Stack
@@ -25,6 +26,7 @@ from truemargin_stack.items import grant_embeddings
 from truemargin_stack.landed_cost import LandedCost
 from truemargin_stack.ledger import Books
 from truemargin_stack.receiving import Receiving
+from truemargin_stack.reviewer import DocumentReviewer
 from truemargin_stack.tracking import Tracking
 from truemargin_stack.exceptions import ExceptionInbox
 from truemargin_stack.triage import Triage
@@ -74,7 +76,10 @@ class AppStack(Stack):
             return f
 
         # Schema migrations, applied at deploy through the Data API.
-        migrator = fn("Migrator", "migrate", timeout_s=600)
+        migrator = fn("Migrator", "migrate", timeout_s=600, env={"READER_SECRET_ARN": data.reader_secret.secret_arn})
+        # Day 5: the migrator gives truemargin_reader (SELECT only) its password from its own secret.
+        migrator.add_to_role_policy(iam.PolicyStatement(
+            actions=["secretsmanager:GetSecretValue"], resources=[data.reader_secret.secret_arn]))
         provider = cr.Provider(self, "MigrationProvider", on_event_handler=migrator,
                                log_group=logs.LogGroup(self, "MigrationProviderLogs",
                                                        retention=logs.RetentionDays.ONE_WEEK,
@@ -97,7 +102,7 @@ class AppStack(Stack):
             inbox_domain=self.node.try_get_context("inbox_domain"),
             bda_profile=self.node.try_get_context("bda_profile") or "us.data-automation-v1")
         for f in (self.documents.intake, self.documents.start, self.documents.fail, self.documents.normalize,
-                  self.documents.crosscheck, self.documents.match_items):
+                  self.documents.crosscheck, self.documents.match_items, self.documents.flags):
             f.node.add_dependency(self.schema)
 
         # Day 3: the forwarder's booking, and the load check of every packing list against it.
@@ -116,6 +121,9 @@ class AppStack(Stack):
                             integration=item_int)
         for path in ("/sku-mappings", "/sku-mappings/rejections", "/sku-mappings/retire"):
             self.api.add_routes(path=path, methods=[apigw.HttpMethod.POST], integration=item_int)
+        # Day 5: the first agent. It explains flagged documents and has no way to change anything.
+        self.reviewer = DocumentReviewer(self, "Reviewer", data=data, fn=fn)
+        self.reviewer.tools.node.add_dependency(self.schema)
         # Module 4 (days 16-20): the ledger, posting rules, FX, order margin, QuickBooks sync.
         self.books = Books(self, "Books", fn=fn, api=self.api, schema=self.schema)
         # Days 11-12: receipts from the 3PL's Cin7 Core, checked against the packing lists, then the three-way match.

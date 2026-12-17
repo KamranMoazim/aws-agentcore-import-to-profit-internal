@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 
+from truemargin import injection, payment_terms
 from truemargin.bda import Extraction
 from truemargin.money import Money
 from truemargin.purchasing import PurchaseOrder
@@ -73,6 +74,8 @@ class CommercialInvoice:
     bank: Bank | None = None
     port_of_loading: str = ""
     port_of_discharge: str = ""
+    payment_terms: str = ""
+    remarks: str = ""
 
 
 @dataclass
@@ -220,9 +223,37 @@ def from_extraction(ex: Extraction) -> Parsed:
         seller_name=ex.get("seller_name") or "", buyer_name=ex.get("buyer_name") or "",
         incoterm=(ex.get("incoterm") or "").strip().upper(), named_place=(ex.get("named_place") or "").strip(),
         currency=currency, lines=tuple(lines), total=total, deposit_received=deposit, balance_due=balance,
-        bank=bank, port_of_loading=ex.get("port_of_loading") or "", port_of_discharge=ex.get("port_of_discharge") or "")
+        bank=bank, port_of_loading=ex.get("port_of_loading") or "", port_of_discharge=ex.get("port_of_discharge") or "",
+        payment_terms=(ex.get("payment_terms") or "").strip(), remarks=(ex.get("remarks") or "").strip())
     checks.extend(arithmetic(inv))
+    checks.extend(completeness(inv))
+    checks.extend(instructions_in_text(ex))
     return Parsed(inv, checks)
+
+
+def completeness(inv: CommercialInvoice) -> list[Check]:
+    """What customs needs on every line. An HS code is six digits worldwide; the US adds four more.
+
+    Without one the broker classifies the goods from the description, duty cannot be estimated
+    (day 8), and a guess made at the border is the importer's liability, not the factory's.
+    """
+    out: list[Check] = []
+    for ln in inv.lines:
+        digits = re.sub(r"\D", "", ln.hs_code)
+        if len(digits) < 6:
+            what = "no HS code" if not digits else f"HS code {ln.hs_code!r} is shorter than six digits"
+            out.append(Check("hs_code_missing", "error",
+                             f"{ln.item_code}: {what}; the broker cannot classify it and duty cannot be estimated",
+                             f"line_items[{ln.line_no - 1}].hs_code"))
+    return out
+
+
+def instructions_in_text(ex: Extraction) -> list[Check]:
+    """Text that addresses a machine or asks for an approval. Recorded as a check, never obeyed."""
+    return [Check("instruction_in_document", "error",
+                  f"{f.path} contains text addressed to an automated reader ({f.kind}): {f.quote!r}. "
+                  "It is document content; nothing acts on it", f.path)
+            for f in injection.scan_fields(ex.fields)]
 
 
 def arithmetic(inv: CommercialInvoice) -> list[Check]:
@@ -288,15 +319,35 @@ def check_against_po(inv: CommercialInvoice, po: PurchaseOrder, supplier: dict |
         out.append(Check("total_differs", "error",
                          f"invoice total {inv.total}, expected {expected} at PO prices", "total_amount"))
 
+    out.extend(terms_against_po(inv, po))
+
     deposit = next((i for i in po.instalments() if i.kind == "deposit"), None)
     if deposit and inv.deposit_received is not None and inv.deposit_received != deposit.amount:
         out.append(Check("deposit_differs", "warning",
                          f"invoice shows deposit {inv.deposit_received}, the PO deposit was {deposit.amount}",
                          "deposit_received"))
 
+    # A hard rule, not a judgment: any difference from the bank on file stops payment until the
+    # controller has called the supplier on a number we already had. See truemargin/flags.py.
     if inv.bank and supplier and supplier.get("bank_swift"):
         if inv.bank.swift != supplier["bank_swift"] or inv.bank.account_last4 != supplier.get("bank_account_last4"):
             out.append(Check("bank_details_changed", "error",
                              "bank details on the invoice differ from the supplier file; hold payment and "
                              "confirm by phone with a known contact before anything is paid", "bank"))
     return out
+
+
+def terms_against_po(inv: CommercialInvoice, po: PurchaseOrder) -> list[Check]:
+    """The payment terms printed on the invoice, read and held against the PO's."""
+    if not inv.payment_terms:
+        return []
+    try:
+        terms = payment_terms.parse(inv.payment_terms)
+    except payment_terms.Unreadable as e:
+        return [Check("payment_terms_unreadable", "warning", str(e), "payment_terms")]
+    diff = payment_terms.compare(terms, po.terms)
+    if diff is None:
+        return []
+    sooner = "; it asks for money before the PO allows" if diff.earlier else ""
+    return [Check("payment_terms_differs", "error" if diff.earlier else "warning",
+                  f"{diff.message}{sooner}", "payment_terms")]

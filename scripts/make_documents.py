@@ -2,7 +2,10 @@
 """Generate the running example's paperwork as PDFs, the way a small importer receives it.
 
 Day 1 makes the two purchase orders, day 2 the two commercial invoices, day 3 the two packing lists,
-day 4 Foshan's quotation for the reorder, with item codes the item master has never seen.
+day 4 Foshan's quotation for the reorder, with item codes the item master has never seen,
+day 5 two more Foshan invoices for PO-1042: a sloppy revision (EXW, a new lamp price, ten extra
+tables, a lamp line with no HS code) and a copy of the real invoice with new bank details, new
+payment terms and a line addressed to "automated invoice processing systems".
 Later days add the bill of lading, freight invoice, arrival notice and entry summary to the same registry.
 
     python3 scripts/make_documents.py docs/examples/shipment-1042
@@ -147,6 +150,9 @@ def commercial_invoice(ci_file: str, out: Path) -> Path:
     story.append(Paragraph(
         f"<b>Bank information</b><br/>Beneficiary: {b['beneficiary']}<br/>Bank: {b['bank_name']}<br/>"
         f"SWIFT: {b['swift_code']}<br/>A/C No.: {b['account_number']}", SMALL))
+    if ci.get("remarks"):
+        story.append(Spacer(1, 3 * mm))
+        story.append(Paragraph(f"<b>Remarks:</b> {ci['remarks']}", SMALL))
     story.append(Spacer(1, 3 * mm))
     story.append(Paragraph(f"<b>Shipping marks:</b> {ci['marks']}", SMALL))
     story.append(Spacer(1, 2 * mm))
@@ -249,6 +255,8 @@ DOCUMENTS = [
     ("Foshan packing list", lambda out: packing_list("pl_fsly_260918.json", out)),
     ("Dongguan packing list", lambda out: packing_list("pl_dgbw_bw261107.json", out)),
     ("Foshan quotation for the reorder", lambda out: quotation("quote_fsly_q261120.json", out)),
+    ("Foshan revised invoice (EXW, new price, extra tables)", lambda out: commercial_invoice("ci_fsly_260918_r1.json", out)),
+    ("Foshan invoice copy with new bank details", lambda out: commercial_invoice("ci_fsly_260918_b.json", out)),
 ]
 
 

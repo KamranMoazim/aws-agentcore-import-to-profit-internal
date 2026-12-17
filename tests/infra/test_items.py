@@ -100,6 +100,6 @@ def test_a_failed_match_still_cross_checks_and_ends_green():
     tasks["MatchItems"] = boom
     trace = []
     out = asl.run(definition(), event(), tasks, trace=trace)
-    assert trace[-4:] == ["MatchItems", "MatchItemsFailed", "CrossCheck", "Done"]
+    assert trace[-5:] == ["MatchItems", "MatchItemsFailed", "CrossCheck", "RaiseFlags", "Done"]
     assert out["itemMatchError"]["Error"] == "ThrottlingException"
     assert out["results"][0]["status"] == "extracted" and "crossCheck" in out

@@ -1,0 +1,50 @@
+{
+  "file": "ci-fsly-260918-r1.pdf",
+  "invoice_number": "LY-CI-260918-R1",
+  "invoice_date": "Oct. 27, 2026",
+  "po_number": "PO-1042",
+  "seller_name": "Foshan Lianyi Furniture Co., Ltd.",
+  "seller_address": "No. 18 Lecong Avenue, Shunde District, Foshan, Guangdong, China",
+  "buyer_name": "Oakline Home Co.",
+  "consignee_name": "Oakline Home Co.",
+  "buyer_address": "410 Harbor Way, Newark, NJ 07114, USA",
+  "incoterm": "EXW",
+  "named_place": "Foshan factory",
+  "currency": "USD",
+  "port_of_loading": "Yantian, China",
+  "port_of_discharge": "New York / Newark, USA",
+  "line_items": [
+    {
+      "item_code": "LY-ST-0458",
+      "description": "Solid oak side table 45x45x58cm natural lacquer",
+      "hs_code": "9403.60",
+      "country_of_origin": "China",
+      "quantity": "250",
+      "unit": "PCS",
+      "unit_price": "48.50",
+      "amount": "12,125.00"
+    },
+    {
+      "item_code": "LY-LP-2210",
+      "description": "Ceramic table lamp sage glaze, linen shade, US plug",
+      "hs_code": "",
+      "country_of_origin": "China",
+      "quantity": "100",
+      "unit": "PCS",
+      "unit_price": "22.80",
+      "amount": "2,280.00"
+    }
+  ],
+  "total_amount": "14,405.00",
+  "payment_terms": "30% T/T deposit with order, 70% T/T against copy of B/L",
+  "deposit_received": "4,152.00",
+  "balance_due": "10,253.00",
+  "bank": {
+    "beneficiary": "Foshan Lianyi Furniture Co., Ltd.",
+    "bank_name": "Pearl River Commercial Bank, Foshan Shunde Branch",
+    "swift_code": "PRDBCNSZXXX",
+    "account_number": "6230 5810 0007 4587"
+  },
+  "marks": "OAKLINE / PO-1042 / NEWARK / C/NO. 1-UP",
+  "remarks": "REVISED INVOICE, replaces LY-CI-260918. Lamp price adjusted for glaze cost increase. 10 extra side tables packed as replacement stock. Goods ready for collection at our factory."
+}
