@@ -26,13 +26,13 @@ All names are made up. All data is synthetic or comes from free sandbox accounts
 |---|---|
 | **Oakline Home Co.** | The importer. US company, Shopify store, about 2 containers a month, USD books |
 | **Foshan Lianyi Furniture** | Factory, invoices in USD, FOB Shenzhen (Yantian), T/T 30% deposit and 70% against B/L copy |
-| **Ningbo Brightway Textiles** | Factory, invoices in CNY, FOB Ningbo, same terms |
+| **Dongguan Brightway Textiles** | Factory, invoices in CNY, FOB Shenzhen (Yantian), same terms |
 | **Bluewater Freight** | Freight forwarder: books the container, bills ocean freight and destination charges |
 | **Keystone Customs Brokerage** | Customs broker: files the entry, bills duty, fees and its own charges |
 | **Harborview 3PL** | Warehouse in New Jersey, runs Cin7 Core |
 | Shopify, QuickBooks Online, Mercury | Sales, accounting, bank |
 
-**The running example**, used by every day's tests and articles: purchase order PO-1042 for oak side tables, linen throws and ceramic lamps from two factories, consolidated in one 40-foot high cube container, booked FOB, entered in Newark. The factory invoices 100 lamps, 95 arrive. The final freight bill arrives three weeks after the first Shopify orders shipped. That one shipment exercises nearly every rule in the build.
+**The running example**, used by every day's tests and articles: purchase orders PO-1042 (Foshan, USD: oak side tables and ceramic lamps) and PO-1043 (Dongguan, CNY: linen throws), delivered by both factories to the forwarder's warehouse in Yantian and consolidated in one 40-foot high cube container, booked FOB, entered in Newark. The factory invoices 100 lamps, 95 arrive. The final freight bill arrives three weeks after the first Shopify orders shipped. That one shipment exercises nearly every rule in the build.
 
 ---
 

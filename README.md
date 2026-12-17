@@ -12,9 +12,40 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 
 | Module | Days | Topic | Status |
 | --- | --- | --- | --- |
-| 1 | 1-5 | Supplier documents | planned |
+| 1 | 1-5 | Supplier documents | day 1 done |
 | 2 | 6-10 | Inbound logistics and landed cost | planned |
 | 3 | 11-15 | Receiving and inventory | planned |
 | 4 | 16-20 | Ledger and true profit | planned |
 | 5 | 21-25 | Agents and exceptions | planned |
 | 6 | 26-30 | Running it | planned |
+
+## Days
+
+| Day | Domain | AWS | Article |
+| --- | --- | --- | --- |
+| 1 | Incoterms 2020, 30/70 T/T terms, when goods go on the books | Aurora Serverless v2 at 0 ACU, Data API, migrations custom resource, PO API | [Incoterms decide when the inventory is yours](docs/articles/01-incoterms-decide-when-the-inventory-is-yours.md) |
+
+## Run it locally
+
+```bash
+pip install -r requirements-dev.txt
+docker compose up -d db
+pytest
+npx cdk synth
+python3 scripts/make_documents.py
+```
+
+The database tests need Postgres 16 with pgvector at `postgresql://postgres:postgres@localhost:5432/truemargin_test`.
+`docker compose up -d db` gives you one, or set `TRUEMARGIN_PG_DSN` to use another. Without it they are skipped.
+
+## Layout
+
+```
+truemargin/          domain rules, no AWS imports
+db/                  migrations, runner, Data API and psycopg executors, repositories
+lambdas/             thin handlers
+truemargin_stack/    CDK stacks
+scripts/             sample document generator
+tests/               unit, contract, db, infra
+docs/                adr/, diagrams/ (.drawio + .png), articles/ (+ covers)
+```

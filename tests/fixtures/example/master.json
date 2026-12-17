@@ -1,0 +1,79 @@
+{
+  "importer": {
+    "name": "Oakline Home Co.",
+    "address": "410 Harbor Way, Newark, NJ 07114, USA",
+    "ein": "XX-XXX1042"
+  },
+  "suppliers": [
+    {
+      "code": "FSLY",
+      "name": "Foshan Lianyi Furniture Co., Ltd.",
+      "country": "CN",
+      "address": "No. 18 Lecong Avenue, Shunde District, Foshan, Guangdong, China",
+      "default_currency": "USD",
+      "default_incoterm": "FOB",
+      "default_named_place": "Yantian, Shenzhen"
+    },
+    {
+      "code": "DGBW",
+      "name": "Dongguan Brightway Textiles Co., Ltd.",
+      "country": "CN",
+      "address": "23 Songshan Lake Road, Dongguan, Guangdong, China",
+      "default_currency": "CNY",
+      "default_incoterm": "FOB",
+      "default_named_place": "Yantian, Shenzhen"
+    }
+  ],
+  "skus": [
+    {
+      "sku": "OAK-SIDE-NAT",
+      "name": "Oak side table, natural",
+      "base_uom": "EA"
+    },
+    {
+      "sku": "LAMP-CER-SAGE",
+      "name": "Ceramic table lamp, sage",
+      "base_uom": "EA"
+    },
+    {
+      "sku": "THROW-LIN-130",
+      "name": "Linen throw 130x170, oat",
+      "base_uom": "EA"
+    },
+    {
+      "sku": "THROW-LIN-150",
+      "name": "Linen throw 150x200, oat",
+      "base_uom": "EA"
+    }
+  ],
+  "supplier_items": [
+    {
+      "supplier": "FSLY",
+      "code": "LY-ST-0458",
+      "description": "Solid oak side table 45x45x58cm natural lacquer",
+      "uom": "PC",
+      "units_per_uom": 1
+    },
+    {
+      "supplier": "FSLY",
+      "code": "LY-LP-2210",
+      "description": "Ceramic table lamp sage glaze, linen shade, US plug",
+      "uom": "PC",
+      "units_per_uom": 1
+    },
+    {
+      "supplier": "DGBW",
+      "code": "BW-TH-13017",
+      "description": "Stonewashed linen throw 130x170 oatmeal",
+      "uom": "PC",
+      "units_per_uom": 1
+    },
+    {
+      "supplier": "DGBW",
+      "code": "BW-TH-15020",
+      "description": "Stonewashed linen throw 150x200 oatmeal",
+      "uom": "PC",
+      "units_per_uom": 1
+    }
+  ]
+}

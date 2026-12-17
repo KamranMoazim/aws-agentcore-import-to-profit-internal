@@ -1,0 +1,42 @@
+{
+  "po_number": "PO-1042",
+  "supplier_code": "FSLY",
+  "incoterm": "FOB",
+  "named_place": "Yantian, Shenzhen",
+  "currency": "USD",
+  "order_date": "2026-09-01",
+  "expected_ship_date": "2026-10-20",
+  "title_transfer": "with_risk",
+  "containerized": true,
+  "notes": "Consolidated with PO-1043 in one 40HC, Bluewater Freight booking.",
+  "lines": [
+    {
+      "line_no": 1,
+      "supplier_item_code": "LY-ST-0458",
+      "description": "Solid oak side table 45x45x58cm natural lacquer",
+      "quantity": 240,
+      "uom": "PC",
+      "unit_price": "48.50"
+    },
+    {
+      "line_no": 2,
+      "supplier_item_code": "LY-LP-2210",
+      "description": "Ceramic table lamp sage glaze, linen shade, US plug",
+      "quantity": 100,
+      "uom": "PC",
+      "unit_price": "22.00"
+    }
+  ],
+  "payment_terms": [
+    {
+      "kind": "deposit",
+      "percent_bp": 3000,
+      "due": "on_order"
+    },
+    {
+      "kind": "balance",
+      "percent_bp": 7000,
+      "due": "against_bl_copy"
+    }
+  ]
+}

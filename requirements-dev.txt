@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=8
+hypothesis>=6.100
+psycopg[binary]>=3.2
+reportlab>=4.2
+pypdf>=5
+cedarpy>=4.12.2

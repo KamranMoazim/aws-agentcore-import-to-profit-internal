@@ -1,0 +1,16 @@
+.PHONY: test synth documents diagrams
+
+test:
+	python3 -m pytest
+
+synth:
+	npx cdk synth --quiet
+
+documents:
+	python3 scripts/make_documents.py
+
+diagrams:
+	python3 docs/diagrams/build_diagrams.py
+
+diagrams-png:
+	AWS_ICONS_DIR=package/icons python3 docs/diagrams/render_png.py

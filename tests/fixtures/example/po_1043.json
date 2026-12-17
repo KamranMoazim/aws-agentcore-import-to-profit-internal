@@ -1,0 +1,42 @@
+{
+  "po_number": "PO-1043",
+  "supplier_code": "DGBW",
+  "incoterm": "FOB",
+  "named_place": "Yantian, Shenzhen",
+  "currency": "CNY",
+  "order_date": "2026-09-03",
+  "expected_ship_date": "2026-10-15",
+  "title_transfer": "with_risk",
+  "containerized": true,
+  "notes": "Consolidated with PO-1042: both factories deliver to Bluewater's CFS warehouse in Yantian, which stuffs one 40HC.",
+  "lines": [
+    {
+      "line_no": 1,
+      "supplier_item_code": "BW-TH-13017",
+      "description": "Stonewashed linen throw 130x170 oatmeal",
+      "quantity": 400,
+      "uom": "PC",
+      "unit_price": "68.00"
+    },
+    {
+      "line_no": 2,
+      "supplier_item_code": "BW-TH-15020",
+      "description": "Stonewashed linen throw 150x200 oatmeal",
+      "quantity": 200,
+      "uom": "PC",
+      "unit_price": "85.50"
+    }
+  ],
+  "payment_terms": [
+    {
+      "kind": "deposit",
+      "percent_bp": 3000,
+      "due": "on_order"
+    },
+    {
+      "kind": "balance",
+      "percent_bp": 7000,
+      "due": "against_bl_copy"
+    }
+  ]
+}

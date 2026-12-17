@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Generate the running example's paperwork as PDFs, the way a small importer receives it.
+
+Day 1 makes the two purchase orders. Later days add the commercial invoices, packing lists,
+bill of lading, freight invoice, arrival notice and entry summary to the same registry.
+
+    python3 scripts/make_documents.py docs/examples/shipment-1042
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.units import mm
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from truemargin import incoterms, purchasing  # noqa: E402
+
+EXAMPLE = ROOT / "tests" / "fixtures" / "example"
+STYLES = getSampleStyleSheet()
+SMALL = ParagraphStyle("small", parent=STYLES["Normal"], fontSize=8, leading=10)
+TITLE = ParagraphStyle("title", parent=STYLES["Title"], fontSize=16, spaceAfter=4)
+
+DUE_TEXT = {
+    "on_order": "by T/T on order confirmation",
+    "against_bl_copy": "by T/T against copy of the ocean bill of lading",
+    "on_arrival": "on arrival at destination",
+    "net_days_after_bl": "net days after bill of lading date",
+}
+
+
+def _grid(rows, widths, header=True):
+    t = Table(rows, colWidths=widths)
+    style = [("FONT", (0, 0), (-1, -1), "Helvetica", 8.5),
+             ("VALIGN", (0, 0), (-1, -1), "TOP"),
+             ("GRID", (0, 0), (-1, -1), 0.4, colors.grey)]
+    if header:
+        style += [("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 8.5),
+                  ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E8EEF3"))]
+    t.setStyle(TableStyle(style))
+    return t
+
+
+def purchase_order(po_file: str, out: Path) -> Path:
+    master = json.loads((EXAMPLE / "master.json").read_text())
+    raw = json.loads((EXAMPLE / po_file).read_text())
+    po = purchasing.from_json(raw)
+    sup = next(s for s in master["suppliers"] if s["code"] == po.supplier_code)
+    imp = master["importer"]
+    term = incoterms.get(po.incoterm)
+    path = out / f"{po.po_number.lower()}-purchase-order.pdf"
+    doc = SimpleDocTemplate(str(path), pagesize=A4, leftMargin=16 * mm, rightMargin=16 * mm,
+                            topMargin=14 * mm, bottomMargin=14 * mm, invariant=1,
+                            title=f"Purchase order {po.po_number}", author=imp["name"])
+    story = [
+        Paragraph(f"{imp['name']}", TITLE),
+        Paragraph(imp["address"], SMALL),
+        Spacer(1, 6 * mm),
+        Paragraph(f"<b>PURCHASE ORDER {po.po_number}</b>", STYLES["Heading2"]),
+        _grid([
+            ["Supplier", "Order date", "Ship by", "Currency"],
+            [Paragraph(f"{sup['name']}<br/>{sup['address']}", SMALL), po.order_date.isoformat(),
+             po.expected_ship_date.isoformat() if po.expected_ship_date else "", po.currency],
+        ], [82 * mm, 30 * mm, 30 * mm, 36 * mm]),
+        Spacer(1, 3 * mm),
+        _grid([
+            ["Delivery terms", "Title"],
+            [f"{po.incoterm} {po.named_place}, Incoterms 2020 ({term.name})",
+             "Title passes to buyer with risk" if po.title_transfer.value == "with_risk" else po.title_transfer.value],
+        ], [110 * mm, 68 * mm]),
+        Spacer(1, 4 * mm),
+    ]
+    rows = [["#", "Your item", "Description", "Qty", "UoM", "Unit price", "Amount"]]
+    for ln in po.lines:
+        rows.append([str(ln.line_no), ln.supplier_item_code, Paragraph(ln.description, SMALL),
+                     f"{ln.quantity:,}", ln.uom, f"{ln.unit_price.as_decimal():,.2f}",
+                     f"{ln.total.as_decimal():,.2f}"])
+    rows.append(["", "", "", "", "", "TOTAL", f"{po.total.as_decimal():,.2f} {po.currency}"])
+    story.append(_grid(rows, [8 * mm, 24 * mm, 64 * mm, 16 * mm, 12 * mm, 24 * mm, 30 * mm]))
+    story.append(Spacer(1, 4 * mm))
+    pay = [["Payment", "Share", "Amount", "When"]]
+    for inst in po.instalments():
+        pay.append([inst.kind.capitalize(), f"{inst.percent_bp / 100:g}%",
+                    f"{inst.amount.as_decimal():,.2f} {po.currency}", DUE_TEXT[inst.due.value]])
+    story.append(_grid(pay, [26 * mm, 18 * mm, 40 * mm, 94 * mm]))
+    story.append(Spacer(1, 5 * mm))
+    for clause in (
+        "1. Supplier must quote this PO number on the commercial invoice, packing list and bill of lading.",
+        "2. Bank details for payment are only those confirmed on our supplier file. We never act on bank "
+        "details sent by email; any change is confirmed by phone with a known contact before payment.",
+        "3. Quantities and prices may not change without a written PO revision.",
+        f"4. {po.notes}" if po.notes else "",
+    ):
+        if clause:
+            story.append(Paragraph(clause, SMALL))
+    doc.build(story)
+    return path
+
+
+DOCUMENTS = [
+    ("PO-1042 purchase order", lambda out: purchase_order("po_1042.json", out)),
+    ("PO-1043 purchase order", lambda out: purchase_order("po_1043.json", out)),
+]
+
+
+def main(out_dir: str) -> list[Path]:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    made = [make(out) for _, make in DOCUMENTS]
+    for p in made:
+        print(p.relative_to(ROOT) if p.is_relative_to(ROOT) else p)
+    return made
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else str(ROOT / "docs" / "examples" / "shipment-1042"))

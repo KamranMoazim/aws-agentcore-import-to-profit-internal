@@ -1,0 +1,64 @@
+"""Writes the draw.io diagram for each day of TrueMargin (AWS4 icon set).
+
+    python3 docs/diagrams/build_diagrams.py            # all days
+    python3 docs/diagrams/build_diagrams.py 1          # one day
+    AWS_ICONS_DIR=package/icons python3 docs/diagrams/render_png.py
+
+Open a .drawio file in draw.io (app or diagrams.net) to edit it; File > Export as > PNG
+(zoom 200%, border 20) gives a pixel-perfect PNG.
+"""
+import sys
+from pathlib import Path
+
+from drawio import CLOUD, EXTERNAL, PRIVATE_SUBNET, VPC, Diagram
+
+
+def day1(bare: bool = False) -> Path:
+    d = Diagram("day01-database-that-sleeps-and-a-po-api", 1500, 900, bare=bare)
+    d.title("TrueMargin day 1: a database that sleeps, and a PO API",
+            "Aurora Serverless v2 at 0 ACU when idle, reached over the Data API, so no Lambda sits in the VPC")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 200, 100, 1080, 600, "cloud")
+    d.vertex("VPC: isolated, no NAT", VPC, 840, 300, 410, 250, "vpc")
+    d.vertex("Private subnets", PRIVATE_SUBNET, 870, 350, 350, 170, "subnet")
+
+    d.client("buyer", "Buyer's script<br>SigV4 signed", 60, 370)
+    d.icon("deploy", "AWS CloudFormation<br>custom resource", "cloudformation", 300, 160)
+    d.icon("migrator", "Migrator<br>Lambda", "lambda", 560, 160, "right")
+    d.icon("api", "API Gateway HTTP API<br>IAM auth<br>POST /purchase-orders", "api_gateway", 300, 370)
+    d.icon("po", "PO API Lambda<br>validates Incoterm,<br>totals, 30/70 terms", "lambda", 560, 370)
+    d.icon("aurora", "Aurora PostgreSQL<br>Serverless v2<br>0 to 4 ACU", "aurora", 1010, 400)
+    d.icon("secret", "Secrets Manager<br>DB credentials", "secrets_manager", 560, 590, "right")
+    d.icon("kms", "AWS KMS<br>data key", "key_management_service", 880, 590, "right")
+    d.icon("inbox", "Amazon S3 inbox<br>(documents from day 2)", "simple_storage_service", 260, 590, "right")
+    d.vertex("Foshan Lianyi (USD)<br>Dongguan Brightway (CNY)<br>receive PO PDFs", EXTERNAL, 1300, 160, 180, 70, "factory")
+
+    d.edge("deploy", "migrator", "on deploy", "1", badge_at=-0.7)
+    d.edge("migrator", "aurora", "Data API: V001, V002", "2", exit_=(1, 0.5), entry=(0.5, 0), points=[(1040, 190)])
+    d.edge("buyer", "api", "", "3")
+    d.edge("api", "po", "", "4")
+    d.edge("po", "aurora", "Data API, one transaction<br>(HTTPS + IAM)", "5")
+    d.edge("po", "secret", "", dashed=True)
+    d.edge("aurora", "kms", "", dashed=True, exit_=(0.5, 1), entry=(1, 0.5), points=[(1040, 620)])
+    d.edge("buyer", "factory", "PO PDF by email", "6", dashed=True, exit_=(0.5, 0), entry=(0.5, 0),
+           points=[(90, 130), (1390, 130)], badge_at=0.7)
+
+    d.note("<b>The database checks the money at commit.</b><br>"
+           "A deferred constraint trigger refuses any PO whose lines do not add up to the total,<br>"
+           "or whose 30% deposit and 70% balance lose a cent. Code bugs cannot store a wrong PO.",
+           40, 720, 640, 70)
+    d.note("<b>Cheap when idle.</b> Paused Aurora costs storage only. The first query<br>"
+           "after a pause gets DatabaseResumingException; the executor waits and retries.<br>"
+           "No NAT gateway (~$33 a month saved).",
+           720, 720, 560, 70)
+    d.note("<b>Steps</b>: 1 deploy runs the migrator 2 schema applied once, checksummed "
+           "3 signed request 4 Lambda validates the PO 5 stored in one transaction 6 the factory gets the PO",
+           40, 810, 1240, 40)
+    return d.write()
+
+
+DAYS = {1: day1}
+
+if __name__ == "__main__":
+    picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)
+    for n in picked:
+        print(DAYS[n]().name)
