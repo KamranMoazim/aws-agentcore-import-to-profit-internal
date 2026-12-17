@@ -16,7 +16,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 2 | 6-10 | Inbound logistics and landed cost | days 6-7 done |
 | 3 | 11-15 | Receiving and inventory | days 11-12 done |
 | 4 | 16-20 | Ledger and true profit | days 16-19 done |
-| 5 | 21-25 | Agents and exceptions | planned |
+| 5 | 21-25 | Agents and exceptions | day 21 done |
 | 6 | 26-30 | Running it | planned |
 
 ## Days
@@ -35,6 +35,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 17 | Goods in transit, accruing freight and duty at departure, clearing estimates with bills, variances to the goods | EventBridge rule to SQS, posting Lambda with partial batch failures, posting rules as data, advisory lock | [Every event in the container's life is a journal entry](docs/articles/17-every-event-in-the-containers-life-is-a-journal-entry.md) |
 | 18 | Functional vs foreign currency, booking at the invoice date, month-end revaluation, realized and unrealized FX, the bank's spread | Frankfurter (ECB) client, EventBridge Scheduler, insert-only rates table, FX Lambdas | [The invoice was 44,300 yuan. What did it cost in dollars?](docs/articles/18-the-invoice-was-44300-yuan-what-did-it-cost-in-dollars.md) |
 | 19 | Contribution margin per order, weighted average COGS, estimated vs final margin, splitting a landed cost true-up between COGS and stock, refunds | Shopify webhooks on an EventBridge partner event source, sales Lambda behind SQS, versioned append-only margins | [The profit you reported before the freight bill arrived](docs/articles/19-the-profit-you-reported-before-the-freight-bill-arrived.md) |
+| 21 | Exceptions as the job: 34 types with one owner each, SLAs in New York business hours, what resolved means, bank changes closed by call-back | Exception queue on Aurora with an append-only history, Cognito groups as roles with MFA, HTTP API with a JWT authorizer, inbox on S3 and CloudFront, hourly aging to CloudWatch and SNS | [When agents take the routine work, the exceptions are the job](docs/articles/21-when-agents-take-the-routine-work-the-exceptions-are-the-job.md) |
 
 ## Run it locally
 
@@ -49,6 +50,8 @@ python3 scripts/make_documents.py
 The database tests need Postgres 16 with pgvector at `postgresql://postgres:postgres@localhost:5432/truemargin_test`.
 `docker compose up -d db` gives you one, or set `TRUEMARGIN_PG_DSN` to use another. Without it they are skipped.
 
+Day 21's inbox shows every exception type, but most of days 5 to 20 are not built yet (6, 7, 11, 12 and 17 to 19 are; all but 18 raise their own). Until they are, `scripts/seed_exceptions.py` raises a stand-in for each of their types from `tests/fixtures/example/exceptions_planned.json`, marked with the day that will raise it for real.
+
 ## Layout
 
 ```
@@ -58,7 +61,8 @@ integrations/        clients for outside APIs (Titan embeddings, Terminal49 and 
 agents/              AgentCore Runtime agents (Strands), one folder and container each
 lambdas/             thin handlers
 truemargin_stack/    CDK stacks
-scripts/             sample document generator, live Titan check
+scripts/             sample document generator, live Titan check, exception seed
+web/                 static pages (the exception inbox)
 tests/               unit, contract, db, infra
 docs/                adr/, diagrams/ (.drawio + .png), articles/ (+ covers)
 ```

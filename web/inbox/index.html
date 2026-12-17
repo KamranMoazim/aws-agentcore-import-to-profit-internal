@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrueMargin · Exceptions</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1>TrueMargin <span>exceptions</span></h1>
+    <div id="who"></div>
+  </header>
+  <main>
+    <section id="list">
+      <div class="filters">
+        <label><input type="radio" name="scope" value="mine" checked> Mine</label>
+        <label><input type="radio" name="scope" value="all"> Everyone's</label>
+        <label><input type="checkbox" id="closed"> Show closed</label>
+        <span id="summary"></span>
+      </div>
+      <table>
+        <thead><tr><th></th><th>Exception</th><th>Owner</th><th>At risk</th><th>Age</th><th>SLA</th><th>Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+    <section id="detail" hidden></section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

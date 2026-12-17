@@ -55,7 +55,7 @@ def test_lambdas_are_arm64_python313_and_outside_the_vpc():
         "truemargin-doc-extract-check", "truemargin-doc-extract-failed", "truemargin-doc-normalize",
         "truemargin-doc-crosscheck", "truemargin-shipment-api", "truemargin-item-match", "truemargin-item-api",
         "truemargin-ledger-api", "truemargin-cin7-poll", "truemargin-receiving-api",
-        "truemargin-posting",
+        "truemargin-posting", "truemargin-exceptions-api", "truemargin-exception-aging",
         "truemargin-container-flow", "truemargin-t49-webhook", "truemargin-t49-poll", "truemargin-tracking-api",
         "truemargin-fx-rates", "truemargin-fx-revalue",
         "truemargin-match-on-receipt", "truemargin-match-api",
@@ -103,7 +103,9 @@ SIGNED_BY_SENDER = {"POST /webhooks/terminal49"}
 
 def test_every_route_needs_iam_auth():
     _, app = templates()
-    routes = resources(app, "AWS::ApiGatewayV2::Route")
+    api_id = next(k for k, r in app.to_json()["Resources"].items()
+                  if r["Type"] == "AWS::ApiGatewayV2::Api" and r["Properties"]["Name"] == "truemargin-api")
+    routes = [r for r in resources(app, "AWS::ApiGatewayV2::Route") if r["ApiId"] == {"Ref": api_id}]
     assert sorted(r["RouteKey"] for r in routes) == sorted([
         "GET /purchase-orders/{poNumber}", "GET /shipments/{shipmentRef}", "POST /purchase-orders", "POST /shipments",
         "GET /item-matches", "POST /item-matches", "POST /sku-mappings", "POST /sku-mappings/rejections",
@@ -135,8 +137,10 @@ def test_inbox_bucket_is_private_versioned_and_tls_only():
     # CDK turns EventBridge notifications on through its bucket-notifications custom resource.
     app.has_resource_properties("Custom::S3BucketNotifications", {
         "NotificationConfiguration": {"EventBridgeConfiguration": {}}})
-    policy = resources(app, "AWS::S3::BucketPolicy")[0]["PolicyDocument"]["Statement"]
-    assert any(s["Effect"] == "Deny" and s["Condition"] == {"Bool": {"aws:SecureTransport": "false"}} for s in policy)
+    for bp in resources(app, "AWS::S3::BucketPolicy"):
+        policy = bp["PolicyDocument"]["Statement"]
+        assert any(s["Effect"] == "Deny" and s["Condition"] == {"Bool": {"aws:SecureTransport": "false"}}
+                   for s in policy)
 
 
 def test_logs_are_kept_one_week():

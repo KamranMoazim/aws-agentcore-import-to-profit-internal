@@ -196,3 +196,19 @@ The margin you reported still stands. The real one sits next to it.
 - a margin is final only when no accrual is open
 Day 19 of 30 👇
 ```
+
+## 21. [When Agents Take the Routine Work, the Exceptions Are the Job - an Exception Queue With Owners and SLAs on AWS](21-when-agents-take-the-routine-work-the-exceptions-are-the-job.md)
+
+![Cover 21](covers/cover-21.png)
+
+Share post:
+
+```
+Foshan billed 100 lamps and packed 95. The check caught it.
+Nobody owned it, and the balance goes out Monday.
+- 34 exception types, one owner each
+- SLAs in business hours, not clock hours
+- closed means evidence: a debit note, a call-back
+- agents may propose, never resolve
+Day 21 of 30 👇
+```

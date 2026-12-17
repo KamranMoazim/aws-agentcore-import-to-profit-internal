@@ -584,7 +584,57 @@ def day19(bare: bool = False) -> Path:
 
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19}
+def day21(bare: bool = False) -> Path:
+    d = Diagram("day21-the-exception-queue", 1500, 900, bare=bare)
+    d.title("TrueMargin day 21: the exception queue is the product",
+            "Every check from days 2 to 20 becomes one decision with an owner, a business-hour SLA and a history")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 190, 100, 1270, 630, "cloud")
+    d.client("people", "Buyer, ops,<br>AP clerk,<br>controller", 60, 330)
+
+    d.icon("cognito", "Amazon Cognito<br>4 groups = 4 roles<br>MFA, no self sign-up", "cognito", 300, 150)
+    d.icon("cdn", "Amazon CloudFront<br>inbox web app", "cloudfront", 560, 150)
+    d.icon("site", "Amazon S3<br>private, read by<br>CloudFront only", "simple_storage_service", 800, 150)
+    d.icon("api", "API Gateway HTTP API<br>Cognito JWT on<br>every route", "api_gateway", 300, 360)
+    d.icon("exapi", "Exceptions API Lambda<br>role from the token,<br>row lock per event", "lambda", 560, 360)
+    d.icon("aurora", "Aurora PostgreSQL<br>ops.exception<br>ops.exception_event<br>checks (days 2-4)",
+           "aurora", 1000, 360)
+    d.icon("sched", "EventBridge schedule<br>hourly, weekdays<br>13-22 UTC", "eventbridge", 300, 580)
+    d.icon("aging", "Aging Lambda<br>checks -> exceptions,<br>age by owner", "lambda", 560, 580)
+    d.icon("cw", "CloudWatch<br>TrueMargin/Exceptions<br>alarm: past SLA", "cloudwatch_2", 1180, 580)
+    d.icon("sns", "Amazon SNS<br>escalations to<br>the controller", "sns", 1380, 580)
+
+    d.edge("people", "cognito", "", "1", exit_=(0.5, 0), entry=(0, 0.5), points=[(90, 180)])
+    d.edge("people", "cdn", "", "2", exit_=(1, 0.25), entry=(0, 1), points=[(560, 345)], badge_at=-0.3)
+    d.edge("cdn", "site", "OAC", "3")
+    d.edge("people", "api", "", "4", exit_=(1, 0.75), entry=(0, 0.5))
+    d.edge("api", "exapi", "Bearer token", "5")
+    d.edge("exapi", "aurora", "read inbox,<br>append event", "6")
+    d.edge("sched", "aging", "", "7")
+    d.edge("aging", "aurora", "sync checks", "8", exit_=(1, 0.25), entry=(0, 0.75),
+           points=[(900, 595), (900, 405)], badge_at=-0.7)
+    d.edge("aging", "cw", "Open, Breached<br>by owner", "9", exit_=(1, 0.75), entry=(0, 0.75))
+    d.edge("cw", "sns", "", "10")
+
+    d.note("<b>One decision, one row.</b> The booking is off by one carton and 9 CBM:<br>"
+           "two checks, one email to the forwarder, so one exception.<br>"
+           "The lamps (100 billed, 95 packed) are USD 110 for the buyer.",
+           30, 750, 470, 80)
+    d.note("<b>Business hours, not clock hours.</b> Raised Friday 16:00,<br>"
+           "due Monday 12:00 on a 4 hour SLA. Waiting on the factory<br>"
+           "stops the clock; past SLA, it escalates to the controller.",
+           520, 750, 450, 80)
+    d.note("<b>Resolved means something.</b> A bank change closes only<br>"
+           "after a call-back on the number on file. Money variances<br>"
+           "can't close as 'no action needed'.",
+           990, 750, 470, 80)
+    d.note("<b>Steps</b>: 1 sign in with MFA 2 load the inbox 3 CloudFront reads the private bucket "
+           "4 call the API with the token 5 route 6 read or act, every event appended 7 hourly in office hours "
+           "8 turn new checks into exceptions 9 publish age 10 alarm when past SLA",
+           30, 840, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 11: day11, 12: day12, 16: day16, 17: day17, 18: day18, 19: day19, 21: day21}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

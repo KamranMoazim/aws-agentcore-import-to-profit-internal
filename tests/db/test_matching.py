@@ -236,7 +236,8 @@ def test_a_recount_supersedes_the_result_and_clears_the_exception_then_reopens_i
 
 def test_an_exception_a_person_closed_is_not_reopened_or_rewritten(pass1):
     match(pass1, "PO-1042")
-    pass1.execute("UPDATE ops.exception SET status = 'resolved', title = 'debit note DN-1042-01 agreed'")
+    pass1.execute("UPDATE ops.exception SET status = 'resolved', title = 'debit note DN-1042-01 agreed', "
+                  "resolved_at = now(), resolution = 'debit_note'")   # day 21: closed means a resolution
     first = pass1_receipt()
     receiving_repo.save_receipt(pass1, replace(first, counts=first.counts + (
         Count("LAMP-CER-SAGE", 1, "A-05", "", "LY-LP-2210"),)))       # 96 now: still short

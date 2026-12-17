@@ -169,4 +169,18 @@ COVERS = {
                             "Final only with no accruals"]),
         ],
     },
+    21: {
+        "subtitle": "When agents do the routine work, exceptions are the job.",
+        "panels": [
+            ("Domain", ["34 types and a catch-all, one owner",
+                        "SLAs in New York business hours",
+                        "Resolved means evidence, per type"]),
+            ("AWS", ["Cognito groups as roles, MFA on",
+                     "HTTP API, JWT on every route",
+                     "Inbox on S3 + CloudFront (OAC)"]),
+            ("Guardrails", ["Event log is append-only",
+                            "Bank change: call-back to close",
+                            "Aging hourly, office hours only"]),
+        ],
+    },
 }

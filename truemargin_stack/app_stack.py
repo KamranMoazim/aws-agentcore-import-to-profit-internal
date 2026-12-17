@@ -1,6 +1,6 @@
 """App stack: document inbox, schema migrations, the PO API (day 1), the document pipeline (day 2),
-the shipment API with packing list checks (day 3), the item API for SKU mapping (day 4)
-and container tracking (day 6)."""
+the shipment API with packing list checks (day 3), the item API for SKU mapping (day 4),
+container tracking (day 6) and the exception inbox (day 21)."""
 from __future__ import annotations
 
 from aws_cdk import CustomResource, Duration, RemovalPolicy, Stack
@@ -23,6 +23,7 @@ from truemargin_stack.items import grant_embeddings
 from truemargin_stack.ledger import Books
 from truemargin_stack.receiving import Receiving
 from truemargin_stack.tracking import Tracking
+from truemargin_stack.exceptions import ExceptionInbox
 
 
 class AppStack(Stack):
@@ -115,6 +116,11 @@ class AppStack(Stack):
         self.books = Books(self, "Books", fn=fn, api=self.api, schema=self.schema)
         # Days 11-12: receipts from the 3PL's Cin7 Core, checked against the packing lists, then the three-way match.
         self.receiving = Receiving(self, "Receiving", fn=fn, api=self.api, depends_on=self.schema)
+        # Day 21: the exception inbox people work from, with its own Cognito-authorized API.
+        self.exceptions = ExceptionInbox(self, "Exceptions", fn=fn,
+                                         alarm_email=self.node.try_get_context("alarm_email"))
+        for f in (self.exceptions.api_fn, self.exceptions.aging_fn):
+            f.node.add_dependency(self.schema)
 
         # Day 6: containers, bills of lading and milestones, one workflow per container.
         self.tracking = Tracking(self, "Tracking", fn=fn, api=self.api)

@@ -187,7 +187,8 @@ def test_the_damage_exception_has_an_owner_and_its_evidence(asn_ready):
 
 def test_a_closed_exception_is_not_reopened_or_rewritten(asn_ready):
     run_poll(asn_ready, "poll_2026-11-24.json")
-    asn_ready.execute("UPDATE ops.exception SET status = 'resolved', title = 'claimed with the insurer'")
+    asn_ready.execute("UPDATE ops.exception SET status = 'resolved', title = 'claimed with the insurer', "
+                      "resolved_at = now(), resolution = 'debit_note'")  # day 21: closed means a resolution
     _, raised = receiving_repo.refresh(asn_ready, "SHP-1042")
     assert raised == []
     assert asn_ready.execute("SELECT status, title FROM ops.exception") == [

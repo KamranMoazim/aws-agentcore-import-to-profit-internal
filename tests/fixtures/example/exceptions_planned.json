@@ -1,0 +1,134 @@
+{
+ "note": "Exception types whose days are not built yet. Until they are, scripts/seed_exceptions.py raises them from this file so the inbox shows every type with its owner and age. Each entry names the day whose code will raise it for real. Days 2, 3, 4, 6, 7, 11, 12 and 17 raise theirs for real.",
+ "exceptions": [
+  {
+   "day": 2,
+   "type": "vendor_bank_change",
+   "key": "seed:bank:FSLY:LY-260918-R1",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1042",
+   "title": "LY-260918-R1: 'revised' invoice gives a new bank account for Foshan Lianyi",
+   "amount_minor": 968800,
+   "currency": "USD",
+   "detail": "Account ending 7731 at a different bank; the vendor master has the account ending 4410. Payments to FSLY are held until a call-back."
+  },
+  {
+   "day": 2,
+   "type": "document_unreadable",
+   "key": "seed:unreadable:scan-0117",
+   "supplier_code": "DGBW",
+   "title": "scan-0117.pdf: invoice date unreadable",
+   "detail": "Phone photo of a stamped page; the date is under the stamp."
+  },
+  {
+   "day": 2,
+   "type": "document_not_matched",
+   "key": "seed:nomatch:LY-261002",
+   "supplier_code": "FSLY",
+   "title": "LY-261002 quotes PO-1048, which we never issued",
+   "detail": "Probably a typo for PO-1042 or a sample order."
+  },
+  {
+   "day": 2,
+   "type": "duplicate_document",
+   "key": "seed:dup:LY-260918",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1042",
+   "title": "LY-260918 arrived twice as different files",
+   "detail": "Second copy re-exported from WeChat; totals match."
+  },
+  {
+   "day": 2,
+   "type": "invoice_vs_po",
+   "key": "seed:po:BW2026-1107:incoterm",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1043",
+   "title": "BW2026-1107 says EXW, PO-1043 says FOB Yantian",
+   "detail": "EXW would make us pay the export clearance and the truck to the port."
+  },
+  {
+   "day": 2,
+   "type": "invoice_arithmetic",
+   "key": "seed:math:LY-260918-v0",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1042",
+   "title": "LY-260918 (draft): lines add up to USD 13,840.00, total says USD 13,480.00",
+   "amount_minor": 36000,
+   "currency": "USD",
+   "detail": "Two digits swapped in the total."
+  },
+  {
+   "day": 5,
+   "type": "payment_terms_changed",
+   "key": "seed:terms:PO-1043",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1043",
+   "title": "BW2026-1107: invoice asks for the balance before loading; PO-1043 says against the B/L copy",
+   "amount_minor": 2223900,
+   "currency": "CNY",
+   "detail": "70% balance of CNY 22,239.00 requested 'before container loading'."
+  },
+  {
+   "day": 5,
+   "type": "hts_code_missing",
+   "key": "seed:hts:BW2026-1107:2",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1043",
+   "title": "BW2026-1107 line 2: HS code read with confidence 0.55",
+   "detail": "Printed code is smudged; 6302.39 or 6302.31. The broker needs a code to file the entry."
+  },
+  {
+   "day": 8,
+   "type": "duty_vs_estimate",
+   "key": "seed:duty:SHP-1042",
+   "shipment_ref": "SHP-1042",
+   "po_number": "PO-1042",
+   "title": "SHP-1042 entry: duty USD 1,284.40 against an estimate of USD 1,026.00",
+   "amount_minor": 25840,
+   "currency": "USD",
+   "detail": "Broker classified the lamps under 9405.21 at 3.9%; the estimate used 6913.10 duty free plus the Section 301 rate."
+  },
+  {
+   "day": 9,
+   "type": "freight_vs_accrual",
+   "key": "seed:freight:SHP-1042",
+   "shipment_ref": "SHP-1042",
+   "title": "Bluewater invoice BWF-88213: USD 3,412.00 against USD 3,180.00 accrued",
+   "amount_minor": 23200,
+   "currency": "USD",
+   "detail": "7.3% over the accrual. Extra line: 'CFS stuffing surcharge USD 232.00'."
+  },
+  {
+   "day": 15,
+   "type": "stock_difference",
+   "key": "seed:stock:THR-LIN-130-OAT",
+   "title": "THR-LIN-130-OAT: 396 on the shelf, 400 in the books",
+   "detail": "Cycle count on aisle C, 4 units short."
+  },
+  {
+   "day": 18,
+   "type": "fx_rate_missing",
+   "key": "seed:fx:CNY:2026-11-26",
+   "currency": "CNY",
+   "title": "No CNY rate for Nov 26 (US holiday, ECB published)",
+   "detail": "The rate feed skipped the date; the ECB reference rate exists."
+  },
+  {
+   "day": 19,
+   "type": "margin_moved",
+   "key": "seed:margin:LY-ST-0458:2026-12",
+   "title": "Oak side table margin: 41% estimated, 36% final",
+   "detail": "Duty and the CFS surcharge landed after the first sales."
+  },
+  {
+   "day": 20,
+   "type": "sync_unconfirmed",
+   "key": "seed:qbo:bill:BWF-88213",
+   "shipment_ref": "SHP-1042",
+   "title": "QuickBooks did not confirm the bill for Bluewater BWF-88213",
+   "amount_minor": 341200,
+   "currency": "USD",
+   "detail": "The request timed out after 30 seconds; the bill may or may not exist."
+  }
+ ]
+}
