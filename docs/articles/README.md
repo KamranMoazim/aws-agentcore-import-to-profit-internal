@@ -196,6 +196,21 @@ Never packed, so it's the factory's 110.00 USD.
 Day 13 of 30 👇
 ```
 
+## 14. [What Did This Lamp Cost? It Depends When You Ask - Weighted Average Cost in Postgres, One Row Lock per SKU](14-what-did-this-lamp-cost-it-depends-when-you-ask.md)
+
+![Cover 14](covers/cover-14.png)
+
+Share post:
+
+```
+95 lamps at 31.79. 120 more at 37.10. Then a late freight bill.
+What did one lamp cost? It depends when you ask.
+- the average moves in Postgres, one row lock per SKU
+- the bill splits: 5.73 to the shelf, 13.55 to lamps sold
+- a hotel orders 130 of 125: refused
+Day 14 of 30 👇
+```
+
 ## 16. [Port the Ledger Rules Into the Database - a Double-Entry Ledger for an Importer on Aurora PostgreSQL](16-port-the-ledger-rules-into-the-database.md)
 
 ![Cover 16](covers/cover-16.png)

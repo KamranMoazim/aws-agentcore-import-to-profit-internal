@@ -1,0 +1,34 @@
+{
+  "_note": "Day 14's planted test data for LAMP-CER-SAGE, beside the day 1-13 running example (SHP-1042: 95 lamps received 2026-11-24). Made up, not recorded. A second, smaller Foshan order of the same lamp (PO-1051) came LCL as SHP-1057 at a higher landed cost: the factory raised the price 5% citing glaze costs, and LCL freight costs more per unit than a share of a full container. Lamps sold between the two shipments are the Shopify orders of each day added up per day (orders:YYYY-MM-DD). Bluewater's final freight bill for SHP-1042 (the same bill as module 4's fixture) came in 285.00 over the 4,200.00 estimate after most lamps were sold. A hotel's order for 130 lamps arrives when 125 are on hand. SHP-1057's duty is what day 8's rate book gives (3.9% + Section 301 list 3 at 25% on 2,772.00); its freight is the LCL rate in truemargin/inventory/landed_stub.py (135.00 per CBM + 185.00).",
+  "shp_1057": {
+    "shipment_ref": "SHP-1057",
+    "po_number": "PO-1051",
+    "supplier_code": "FSLY",
+    "mode": "LCL",
+    "invoice_number": "LY-CI-261104",
+    "invoice_date": "2026-11-04",
+    "entry_date": "2026-12-10",
+    "received_on": "2026-12-12",
+    "receipt": "manual:SHP-1057:PO-1051",
+    "lines": [
+      {"sku": "LAMP-CER-SAGE", "supplier_item_code": "LY-LP-2210", "received": 120, "damaged": 0,
+       "unit_price": "23.10", "goods": "2772.00", "currency": "USD", "cartons": 24, "volume": "4.860",
+       "htsno": "9405.21.6000", "duty": "801.11", "entered": "2772.00"}
+    ]
+  },
+  "sales": [
+    {"ref": "orders:2026-11-27", "on": "2026-11-27", "units": 14},
+    {"ref": "orders:2026-11-28", "on": "2026-11-28", "units": 9},
+    {"ref": "orders:2026-11-30", "on": "2026-11-30", "units": 17},
+    {"ref": "orders:2026-12-03", "on": "2026-12-03", "units": 8},
+    {"ref": "orders:2026-12-08", "on": "2026-12-08", "units": 12},
+    {"ref": "orders:2026-12-14", "on": "2026-12-14", "units": 6},
+    {"ref": "orders:2026-12-17", "on": "2026-12-17", "units": 11},
+    {"ref": "orders:2026-12-20", "on": "2026-12-20", "units": 9},
+    {"ref": "orders:2026-12-23", "on": "2026-12-23", "units": 4}
+  ],
+  "freight_bill": {"event_id": "bill:BWF-INV-26-4471", "shipment_ref": "SHP-1042", "supplier_code": "BWF",
+                   "vendor": "Bluewater Freight", "bill_ref": "BWF-INV-26-4471", "billed_on": "2026-12-28",
+                   "amount": "4485.00", "final": true},
+  "refused_order": {"ref": "orders:2026-12-29:hotel", "on": "2026-12-29", "units": 130}
+}

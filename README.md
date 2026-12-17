@@ -14,7 +14,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | --- | --- | --- | --- |
 | 1 | 1-5 | Supplier documents | days 1-4 done |
 | 2 | 6-10 | Inbound logistics and landed cost | days 6-10 done |
-| 3 | 11-15 | Receiving and inventory | days 11-13 done |
+| 3 | 11-15 | Receiving and inventory | days 11-14 done |
 | 4 | 16-20 | Ledger and true profit | done |
 | 5 | 21-25 | Agents and exceptions | days 21-22 done |
 | 6 | 26-30 | Running it | days 26-27 done |
@@ -35,6 +35,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 11 | Warehouse receiving: stated, packed, received, damaged; FOB damage is ours to claim; the ASN check | Cin7 Core API client (header auth, 60 calls/min, 429), EventBridge Scheduler, Secrets Manager, receipts stored once by content hash | [What arrived is a fact. What was invoiced is a claim](docs/articles/11-what-arrived-is-a-fact-what-was-invoiced-is-a-claim.md) |
 | 12 | Three-way match: PO x receipt x invoice per line, partial receipts, two-way vs three-way, quantity and price tolerances, FOB damage is not a short | EventBridge "Receipt stored" event and rule with retries and an SQS dead-letter queue, match results versioned in Aurora, exceptions upserted by key, match API | [Three documents, one truth](docs/articles/12-three-documents-one-truth.md) |
 | 13 | Short shipment vs transit loss under FOB, debit note vs credit on the next PO vs refund, supplier credit balance, cargo insurance (ICC A/B/C, 110% CIF, excess) | Step Functions Standard with a 7-day task token and escalation, approval API (IAM) with separation of duties, deterministic PDFs in S3 by hash, append-only credit ledger in Aurora | [95 arrived, 100 were invoiced](docs/articles/13-95-arrived-100-were-invoiced.md) |
+| 14 | Inventory valuation: weighted average vs FIFO vs standard cost, landed cost per unit, damaged units in quarantine, a late bill split between stock and units already sold | Weighted average computed in Postgres under SELECT ... FOR UPDATE per SKU, append-only movements and versioned cost layers, own EventBridge rules with retries and an encrypted SQS dead-letter queue, cost API | [What did this lamp cost? It depends when you ask](docs/articles/14-what-did-this-lamp-cost-it-depends-when-you-ask.md) |
 | 16 | Double entry, an importer's chart of accounts, USD books with yuan payables, reversals not edits | Ledger schema on Aurora, deferred constraint triggers, append-only journal, idempotent ledger API | [Port the ledger rules into the database](docs/articles/16-port-the-ledger-rules-into-the-database.md) |
 | 17 | Goods in transit, accruing freight and duty at departure, clearing estimates with bills, variances to the goods | EventBridge rule to SQS, posting Lambda with partial batch failures, posting rules as data, advisory lock | [Every event in the container's life is a journal entry](docs/articles/17-every-event-in-the-containers-life-is-a-journal-entry.md) |
 | 18 | Functional vs foreign currency, booking at the invoice date, month-end revaluation, realized and unrealized FX, the bank's spread | Frankfurter (ECB) client, EventBridge Scheduler, insert-only rates table, FX Lambdas | [The invoice was 44,300 yuan. What did it cost in dollars?](docs/articles/18-the-invoice-was-44300-yuan-what-did-it-cost-in-dollars.md) |

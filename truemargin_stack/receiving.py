@@ -22,6 +22,13 @@ gives up. A person decides through POST /debit-notes/{noteNumber}/decision (IAM 
 that route's Lambda can send the token back. Then the workflow settles the credit and puts
 the result on the default bus for the ledger. The match Lambdas also put the shipment's
 "Goods Received" event once. See docs/adr/0013.
+
+Day 14: inventory at weighted average cost. The `truemargin-wac` Lambda has its own rule on
+"Receipt stored" (it values the PO's new receipts at their landed cost) and a second on the
+ledger's "Freight Billed" and "Entry Summary Filed" (it trues up the shipment's layers), both
+with 2 retries within an hour and their own encrypted dead-letter queue. The average is
+computed in Postgres under a row lock per SKU. GET /inventory/{sku}/cost reads it. See
+docs/adr/0014.
 """
 from __future__ import annotations
 
@@ -53,6 +60,7 @@ LEDGER_SOURCE = "truemargin"                     # what day 17's posting rule li
 DECISION_WAIT = Duration.days(7)
 MAX_ESCALATIONS = 2                              # then the workflow fails loudly; the exception stays open
 REJECTED_ERROR = "DebitNoteRejected"
+COST_BILLS = ["Freight Billed", "Entry Summary Filed"]   # day 17's ledger events that change a landed cost
 
 
 class Receiving(Construct):
@@ -119,10 +127,38 @@ class Receiving(Construct):
                        integration=match_int)
 
         self._debit_notes(stack, fn, api)
+        self._wac(fn, api)
 
         if depends_on is not None:
-            for f in (self.poll, self.api_fn, self.match_fn, self.match_api, self.note_fn, self.note_api):
+            for f in (self.poll, self.api_fn, self.match_fn, self.match_api, self.note_fn, self.note_api,
+                      self.wac_fn, self.wac_api):
                 f.node.add_dependency(depends_on)
+
+    def _wac(self, fn: Callable[..., lambda_.Function], api: apigw.HttpApi) -> None:
+        """Day 14: value receipts at weighted average cost, true them up when the bills land."""
+        self.wac_fn = fn("Wac", "wac", timeout_s=60, handler="handler.on_event", name="wac")
+        self.wac_dlq = sqs.Queue(
+            self, "WacDeadLetters", queue_name="truemargin-wac-dlq",
+            encryption=sqs.QueueEncryption.SQS_MANAGED, enforce_ssl=True,
+            retention_period=Duration.days(14), removal_policy=RemovalPolicy.DESTROY)
+
+        def target() -> event_targets.LambdaFunction:
+            return event_targets.LambdaFunction(self.wac_fn, retry_attempts=2, max_event_age=Duration.hours(1),
+                                                dead_letter_queue=self.wac_dlq)
+
+        self.wac_receipt_rule = events.Rule(
+            self, "WacReceiptRule", rule_name="truemargin-wac-receipt",
+            description="A receipt was stored: value its accepted units at weighted average cost",
+            event_pattern=events.EventPattern(source=[RECEIPT_SOURCE], detail_type=[RECEIPT_DETAIL_TYPE]),
+            targets=[target()])
+        self.wac_bill_rule = events.Rule(
+            self, "WacBillRule", rule_name="truemargin-wac-true-up",
+            description="A freight bill or entry summary posted: true up the shipment's cost layers",
+            event_pattern=events.EventPattern(source=[LEDGER_SOURCE], detail_type=COST_BILLS),
+            targets=[target()])
+        self.wac_api = fn("WacApi", "wac", timeout_s=30, handler="handler.api", name="wac-api")
+        api.add_routes(path="/inventory/{sku}/cost", methods=[apigw.HttpMethod.GET],
+                       integration=integ.HttpLambdaIntegration("WacIntegration", self.wac_api))
 
     def _debit_notes(self, stack: Stack, fn: Callable[..., lambda_.Function], api: apigw.HttpApi) -> None:
         """Day 13: draft, wait for a person, settle."""

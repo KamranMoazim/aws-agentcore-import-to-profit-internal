@@ -1026,7 +1026,58 @@ def day13(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
+def day14(bare: bool = False) -> Path:
+    d = Diagram("day14-inventory-at-weighted-average-cost", 1500, 900, bare=bare)
+    d.title("TrueMargin day 14: what a lamp on the shelf cost",
+            "Weighted average cost, moved in Postgres under one row lock per SKU; a late bill split between shelf and sold")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 250, 100, 1210, 610, "cloud")
+    d.client("buyer", "Buyer,<br>SigV4", 60, 610)
+
+    d.icon("poll", "Cin7 poll Lambda<br>(day 11) stores<br>the receipt", "lambda", 330, 154)
+    d.icon("bills", "Day 8's 7501, day 9's<br>freight bill:<br>the real cost lands", "lambda", 330, 330)
+    d.icon("bus", "Amazon EventBridge<br>default bus", "eventbridge", 620, 170)
+    d.icon("wac", "WAC Lambda<br>landed cost per SKU:<br>match, duty, freight", "lambda", 920, 170, "right")
+    d.icon("dlq", "Amazon SQS<br>dead-letter queue,<br>encrypted", "sqs", 620, 420)
+    d.icon("aurora", "Aurora PostgreSQL<br>inventory.sku_cost,<br>cost_movement,<br>wac_layer", "aurora", 1230, 400,
+           "right")
+    d.icon("api", "API Gateway HTTP API<br>IAM auth", "api_gateway", 330, 600)
+    d.icon("wacapi", "WAC API Lambda<br>reads only", "lambda", 920, 600)
+
+    d.edge("poll", "bus", "Receipt stored", "1", badge_at=-0.6)
+    d.edge("bus", "wac", "a rule per event,<br>2 retries", "2", badge_at=-0.75)
+    d.edge("wac", "aurora", "apply_movement:<br>lock the SKU's row,<br>move the average", "3", exit_=(0.7, 1),
+           entry=(0.5, 0), points=[(975, 320), (1269, 320)], badge_at=-0.8)
+    d.edge("bills", "bus", "Freight Billed,<br>Entry Summary Filed", "4", exit_=(1, 0.5), entry=(0, 0.8),
+           points=[(520, 369), (520, 232)], badge_at=-0.8)
+    d.edge("wac", "aurora", "apply_true_up:<br>shelf or sold", "5", exit_=(0.35, 1), entry=(0, 0.6),
+           points=[(947, 447)], badge_at=0.6)
+    d.edge("wac", "dlq", "after 2 retries", dashed=True, exit_=(0, 0.85), entry=(1, 0.5),
+           points=[(800, 236), (800, 459)])
+    d.edge("buyer", "api", "", "6")
+    d.edge("api", "wacapi", "GET /inventory/{sku}/cost", "7")
+    d.edge("wacapi", "aurora", "average, layers,<br>movements", "8", exit_=(1, 0.5), entry=(0.5, 1),
+           points=[(1269, 639)], badge_at=-0.8)
+
+    d.note("<b>The lamps.</b> 95 in at 31.7925. 60 sold. 120 more<br>"
+           "at 37.1022: the average is 35.9032. 30 sold,<br>"
+           "125 left. A hotel asks for 130: refused.",
+           30, 730, 460, 80)
+    d.note("<b>The late bill.</b> Freight came in 285.00 over. The<br>"
+           "lamps' share is 19.28: 5.73 stays on the shelf, 13.55<br>"
+           "goes to 5010 for lamps already sold.",
+           510, 730, 460, 80)
+    d.note("<b>The lock.</b> Two receipts of one SKU at once are<br>"
+           "applied one after the other. Every movement is kept,<br>"
+           "and a writer that skips the function is refused.",
+           990, 730, 470, 80)
+    d.note("<b>Steps</b>: 1 a receipt is stored 2 a rule sends it to the WAC Lambda 3 its accepted units go in at "
+           "their landed cost 4 a bill for the shipment lands 5 the difference is split between shelf and sold "
+           "6 a person asks 7 the API 8 reads the average, the layers and every movement",
+           30, 830, 1430, 40)
+    return d.write()
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 26: day26, 27: day27}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)

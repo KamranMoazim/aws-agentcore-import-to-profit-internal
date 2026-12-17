@@ -295,4 +295,18 @@ COVERS = {
                             "Applied once, refused twice"]),
         ],
     },
+    14: {
+        "subtitle": "What did this lamp cost? It depends when you ask.",
+        "panels": [
+            ("Domain", ["One average per SKU, not per lot",
+                        "Damaged units wait in quarantine",
+                        "Late bill: shelf part, sold part"]),
+            ("AWS", ["Postgres moves the average",
+                     "SELECT FOR UPDATE per SKU",
+                     "Own rules, retries, encrypted DLQ"]),
+            ("Guardrails", ["Never sells more than on hand",
+                            "Every movement kept, chained",
+                            "Same cents as the pure rules"]),
+        ],
+    },
 }
