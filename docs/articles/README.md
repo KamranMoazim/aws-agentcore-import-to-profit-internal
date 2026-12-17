@@ -433,3 +433,18 @@ Who wrote your agent's test set? Mine came from the people who clear its excepti
 - a new model ID goes through the same gate
 Day 27 of 30 👇
 ```
+
+## 28. [What Does One Container Cost to Run Through the Agents? - Importer KPIs, Tagged Spans and a CloudWatch Dashboard](28-what-one-container-costs.md)
+
+![Cover 28](covers/cover-28.png)
+
+Share post:
+
+```
+One container: $10,207.18 to land, about 89 cents to run through the agents.
+I tagged every agent span with its shipment and exception.
+- landed cost went 49.38% to 50.94% of FOB
+- one freight exception triaged 3 times was half the agent bill
+- untagged spend shows up, it doesn't vanish
+Day 28 of 30 👇
+```

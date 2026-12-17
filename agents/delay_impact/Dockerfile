@@ -8,4 +8,5 @@ COPY truemargin/__init__.py truemargin/__init__.py
 COPY truemargin/logistics/__init__.py truemargin/logistics/delay_draft.py truemargin/logistics/
 COPY agents/delay_impact/main.py .
 EXPOSE 8080
-CMD ["python", "main.py"]
+# day 28: ADOT sends the spans to CloudWatch (AgentCore Observability)
+CMD ["opentelemetry-instrument", "python", "main.py"]

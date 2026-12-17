@@ -1,0 +1,2185 @@
+{
+ "_note": "Hand-written, synthetic: NOT captured from AWS. Span records follow the shape AgentCore writes to the aws/spans log group with Transaction Search on (OpenTelemetry span JSON: traceId, spanId, name, attributes, resource.attributes), with attribute names from the AgentCore Observability and Strands docs. runtime_usage follows AgentCore Runtime's USAGE_LOGS fields. counts are per-shipment totals that the BDA job metadata, Step Functions execution history and the Lambdas' Data API calls would give; today they are written by hand. Token counts are realistic for the triage prompt and tools, not measured. [confirm] every attribute name against a real trace.",
+ "exceptions": {
+  "101": {
+   "shipment_ref": "SHP-1042",
+   "type": "freight_vs_accrual",
+   "supplier_code": "BWF"
+  },
+  "102": {
+   "shipment_ref": "SHP-1042",
+   "type": "duty_vs_estimate",
+   "supplier_code": "KCB"
+  },
+  "103": {
+   "po_number": "PO-1042",
+   "shipment_ref": "SHP-1042",
+   "type": "invoice_vs_packing_list",
+   "supplier_code": "FSLY"
+  },
+  "104": {
+   "po_number": "PO-1043",
+   "shipment_ref": "SHP-1042",
+   "type": "packing_list_errors",
+   "supplier_code": "DGBW"
+  },
+  "105": {
+   "po_number": "PO-1042",
+   "shipment_ref": "SHP-1042",
+   "type": "vendor_bank_change",
+   "supplier_code": "FSLY"
+  },
+  "91": {
+   "po_number": "PO-1039",
+   "shipment_ref": "SHP-1041",
+   "type": "packing_list_errors",
+   "supplier_code": "DGBW"
+  },
+  "92": {
+   "po_number": "PO-1038",
+   "shipment_ref": "SHP-1041",
+   "type": "invoice_vs_po",
+   "supplier_code": "FSLY"
+  }
+ },
+ "spans": [
+  {
+   "traceId": "d1042000000000000000000000000001",
+   "spanId": "0000000000000001",
+   "name": "invoke_agent delay_impact",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000001000000000,
+   "endTimeUnixNano": 1766000031000000000,
+   "attributes": {
+    "session.id": "delay-impact-7-3c1f0b8a5e2d4f6a9b7c8d0e1f2a3b4c",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "delay_impact",
+    "gen_ai.usage.input_tokens": 2350,
+    "gen_ai.usage.output_tokens": 610,
+    "gen_ai.usage.total_tokens": 2960,
+    "truemargin.agent": "delay_impact",
+    "truemargin.shipment_ref": "SHP-1042"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_delay_impact.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "d1042000000000000000000000000001",
+   "spanId": "0000000000000002",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000002000000000,
+   "endTimeUnixNano": 1766000006000000000,
+   "attributes": {
+    "session.id": "delay-impact-7-3c1f0b8a5e2d4f6a9b7c8d0e1f2a3b4c",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 2350,
+    "gen_ai.usage.output_tokens": 610
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_delay_impact.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "0000000000000003",
+   "name": "invoke_agent triage",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000003000000000,
+   "endTimeUnixNano": 1766000033000000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "triage",
+    "gen_ai.usage.input_tokens": 24000,
+    "gen_ai.usage.output_tokens": 1200,
+    "gen_ai.usage.total_tokens": 25200,
+    "truemargin.agent": "triage",
+    "truemargin.exception_id": "101"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "0000000000000004",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000004000000000,
+   "endTimeUnixNano": 1766000008000000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 3900,
+    "gen_ai.usage.output_tokens": 180
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "0000000000000005",
+   "name": "execute_tool get_exception",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000005000000000,
+   "endTimeUnixNano": 1766000005300000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_exception"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "0000000000000006",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000006000000000,
+   "endTimeUnixNano": 1766000006300000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "0000000000000007",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000007000000000,
+   "endTimeUnixNano": 1766000011000000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 5200,
+    "gen_ai.usage.output_tokens": 220
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "0000000000000008",
+   "name": "execute_tool get_po",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000008000000000,
+   "endTimeUnixNano": 1766000008300000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_po"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "0000000000000009",
+   "name": "execute_tool get_shipment",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000009000000000,
+   "endTimeUnixNano": 1766000009300000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_shipment"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "000000000000000a",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000010000000000,
+   "endTimeUnixNano": 1766000014000000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 6800,
+    "gen_ai.usage.output_tokens": 260
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "000000000000000b",
+   "name": "execute_tool get_supplier_history",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000011000000000,
+   "endTimeUnixNano": 1766000011300000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_supplier_history"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "000000000000000c",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000012000000000,
+   "endTimeUnixNano": 1766000012300000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "000000000000000d",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000013000000000,
+   "endTimeUnixNano": 1766000017000000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 8100,
+    "gen_ai.usage.output_tokens": 540
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010001000000000000000000000000",
+   "spanId": "000000000000000e",
+   "name": "execute_tool propose_resolution",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000014000000000,
+   "endTimeUnixNano": 1766000014300000000,
+   "attributes": {
+    "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-propose___propose_resolution"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "000000000000000f",
+   "name": "invoke_agent triage",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000015000000000,
+   "endTimeUnixNano": 1766000045000000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "triage",
+    "gen_ai.usage.input_tokens": 24000,
+    "gen_ai.usage.output_tokens": 1200,
+    "gen_ai.usage.total_tokens": 25200,
+    "truemargin.agent": "triage",
+    "truemargin.exception_id": "101"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "0000000000000010",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000016000000000,
+   "endTimeUnixNano": 1766000020000000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 3900,
+    "gen_ai.usage.output_tokens": 180
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "0000000000000011",
+   "name": "execute_tool get_exception",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000017000000000,
+   "endTimeUnixNano": 1766000017300000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_exception"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "0000000000000012",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000018000000000,
+   "endTimeUnixNano": 1766000018300000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "0000000000000013",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000019000000000,
+   "endTimeUnixNano": 1766000023000000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 5200,
+    "gen_ai.usage.output_tokens": 220
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "0000000000000014",
+   "name": "execute_tool get_po",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000020000000000,
+   "endTimeUnixNano": 1766000020300000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_po"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "0000000000000015",
+   "name": "execute_tool get_shipment",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000021000000000,
+   "endTimeUnixNano": 1766000021300000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_shipment"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "0000000000000016",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000022000000000,
+   "endTimeUnixNano": 1766000026000000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 6800,
+    "gen_ai.usage.output_tokens": 260
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "0000000000000017",
+   "name": "execute_tool get_supplier_history",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000023000000000,
+   "endTimeUnixNano": 1766000023300000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_supplier_history"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "0000000000000018",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000024000000000,
+   "endTimeUnixNano": 1766000024300000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "0000000000000019",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000025000000000,
+   "endTimeUnixNano": 1766000029000000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 8100,
+    "gen_ai.usage.output_tokens": 540
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010002000000000000000000000000",
+   "spanId": "000000000000001a",
+   "name": "execute_tool propose_resolution",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000026000000000,
+   "endTimeUnixNano": 1766000026300000000,
+   "attributes": {
+    "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-propose___propose_resolution"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "000000000000001b",
+   "name": "invoke_agent triage",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000027000000000,
+   "endTimeUnixNano": 1766000057000000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "triage",
+    "gen_ai.usage.input_tokens": 24000,
+    "gen_ai.usage.output_tokens": 1200,
+    "gen_ai.usage.total_tokens": 25200,
+    "truemargin.agent": "triage",
+    "truemargin.exception_id": "101"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "000000000000001c",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000028000000000,
+   "endTimeUnixNano": 1766000032000000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 3900,
+    "gen_ai.usage.output_tokens": 180
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "000000000000001d",
+   "name": "execute_tool get_exception",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000029000000000,
+   "endTimeUnixNano": 1766000029300000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_exception"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "000000000000001e",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000030000000000,
+   "endTimeUnixNano": 1766000030300000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "000000000000001f",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000031000000000,
+   "endTimeUnixNano": 1766000035000000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 5200,
+    "gen_ai.usage.output_tokens": 220
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "0000000000000020",
+   "name": "execute_tool get_po",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000032000000000,
+   "endTimeUnixNano": 1766000032300000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_po"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "0000000000000021",
+   "name": "execute_tool get_shipment",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000033000000000,
+   "endTimeUnixNano": 1766000033300000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_shipment"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "0000000000000022",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000034000000000,
+   "endTimeUnixNano": 1766000038000000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 6800,
+    "gen_ai.usage.output_tokens": 260
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "0000000000000023",
+   "name": "execute_tool get_supplier_history",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000035000000000,
+   "endTimeUnixNano": 1766000035300000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_supplier_history"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "0000000000000024",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000036000000000,
+   "endTimeUnixNano": 1766000036300000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "0000000000000025",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000037000000000,
+   "endTimeUnixNano": 1766000041000000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 8100,
+    "gen_ai.usage.output_tokens": 540
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1010003000000000000000000000000",
+   "spanId": "0000000000000026",
+   "name": "execute_tool propose_resolution",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000038000000000,
+   "endTimeUnixNano": 1766000038300000000,
+   "attributes": {
+    "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-propose___propose_resolution"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1020001000000000000000000000000",
+   "spanId": "0000000000000027",
+   "name": "invoke_agent triage",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000039000000000,
+   "endTimeUnixNano": 1766000069000000000,
+   "attributes": {
+    "session.id": "triage-102-b17f3e9d2c4a6b8e0f1d3c5a7e9b2d4f6",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "triage",
+    "gen_ai.usage.input_tokens": 16800,
+    "gen_ai.usage.output_tokens": 930,
+    "gen_ai.usage.total_tokens": 17730,
+    "truemargin.agent": "triage",
+    "truemargin.exception_id": "102"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1020001000000000000000000000000",
+   "spanId": "0000000000000028",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000040000000000,
+   "endTimeUnixNano": 1766000044000000000,
+   "attributes": {
+    "session.id": "triage-102-b17f3e9d2c4a6b8e0f1d3c5a7e9b2d4f6",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 3800,
+    "gen_ai.usage.output_tokens": 170
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1020001000000000000000000000000",
+   "spanId": "0000000000000029",
+   "name": "execute_tool get_exception",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000041000000000,
+   "endTimeUnixNano": 1766000041300000000,
+   "attributes": {
+    "session.id": "triage-102-b17f3e9d2c4a6b8e0f1d3c5a7e9b2d4f6",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_exception"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1020001000000000000000000000000",
+   "spanId": "000000000000002a",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000042000000000,
+   "endTimeUnixNano": 1766000042300000000,
+   "attributes": {
+    "session.id": "triage-102-b17f3e9d2c4a6b8e0f1d3c5a7e9b2d4f6",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1020001000000000000000000000000",
+   "spanId": "000000000000002b",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000043000000000,
+   "endTimeUnixNano": 1766000047000000000,
+   "attributes": {
+    "session.id": "triage-102-b17f3e9d2c4a6b8e0f1d3c5a7e9b2d4f6",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 5600,
+    "gen_ai.usage.output_tokens": 240
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1020001000000000000000000000000",
+   "spanId": "000000000000002c",
+   "name": "execute_tool get_po",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000044000000000,
+   "endTimeUnixNano": 1766000044300000000,
+   "attributes": {
+    "session.id": "triage-102-b17f3e9d2c4a6b8e0f1d3c5a7e9b2d4f6",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_po"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1020001000000000000000000000000",
+   "spanId": "000000000000002d",
+   "name": "execute_tool get_shipment",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000045000000000,
+   "endTimeUnixNano": 1766000045300000000,
+   "attributes": {
+    "session.id": "triage-102-b17f3e9d2c4a6b8e0f1d3c5a7e9b2d4f6",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_shipment"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1020001000000000000000000000000",
+   "spanId": "000000000000002e",
+   "name": "execute_tool get_supplier_history",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000046000000000,
+   "endTimeUnixNano": 1766000046300000000,
+   "attributes": {
+    "session.id": "triage-102-b17f3e9d2c4a6b8e0f1d3c5a7e9b2d4f6",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_supplier_history"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1020001000000000000000000000000",
+   "spanId": "000000000000002f",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000047000000000,
+   "endTimeUnixNano": 1766000051000000000,
+   "attributes": {
+    "session.id": "triage-102-b17f3e9d2c4a6b8e0f1d3c5a7e9b2d4f6",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 7400,
+    "gen_ai.usage.output_tokens": 520
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1020001000000000000000000000000",
+   "spanId": "0000000000000030",
+   "name": "execute_tool propose_resolution",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000048000000000,
+   "endTimeUnixNano": 1766000048300000000,
+   "attributes": {
+    "session.id": "triage-102-b17f3e9d2c4a6b8e0f1d3c5a7e9b2d4f6",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-propose___propose_resolution"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "0000000000000031",
+   "name": "invoke_agent triage",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000049000000000,
+   "endTimeUnixNano": 1766000079000000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "triage",
+    "gen_ai.usage.input_tokens": 25350,
+    "gen_ai.usage.output_tokens": 1230,
+    "gen_ai.usage.total_tokens": 26580,
+    "truemargin.agent": "triage",
+    "truemargin.exception_id": "103"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "0000000000000032",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000050000000000,
+   "endTimeUnixNano": 1766000054000000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 3950,
+    "gen_ai.usage.output_tokens": 190
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "0000000000000033",
+   "name": "execute_tool get_exception",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000051000000000,
+   "endTimeUnixNano": 1766000051300000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_exception"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "0000000000000034",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000052000000000,
+   "endTimeUnixNano": 1766000052300000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "0000000000000035",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000053000000000,
+   "endTimeUnixNano": 1766000057000000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 5900,
+    "gen_ai.usage.output_tokens": 230
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "0000000000000036",
+   "name": "execute_tool get_po",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000054000000000,
+   "endTimeUnixNano": 1766000054300000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_po"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "0000000000000037",
+   "name": "execute_tool get_shipment",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000055000000000,
+   "endTimeUnixNano": 1766000055300000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_shipment"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "0000000000000038",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000056000000000,
+   "endTimeUnixNano": 1766000060000000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 7200,
+    "gen_ai.usage.output_tokens": 250
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "0000000000000039",
+   "name": "execute_tool get_supplier_history",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000057000000000,
+   "endTimeUnixNano": 1766000057300000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_supplier_history"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "000000000000003a",
+   "name": "execute_tool get_po",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000058000000000,
+   "endTimeUnixNano": 1766000058300000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_po"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "000000000000003b",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000059000000000,
+   "endTimeUnixNano": 1766000063000000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 8300,
+    "gen_ai.usage.output_tokens": 560
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1030001000000000000000000000000",
+   "spanId": "000000000000003c",
+   "name": "execute_tool propose_resolution",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000060000000000,
+   "endTimeUnixNano": 1766000060300000000,
+   "attributes": {
+    "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-propose___propose_resolution"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1040001000000000000000000000000",
+   "spanId": "000000000000003d",
+   "name": "invoke_agent triage",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000061000000000,
+   "endTimeUnixNano": 1766000091000000000,
+   "attributes": {
+    "session.id": "triage-104-d39f5a1b4e6c8d0f2b3a5e7c9d1f4b6e8",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "triage",
+    "gen_ai.usage.input_tokens": 16100,
+    "gen_ai.usage.output_tokens": 870,
+    "gen_ai.usage.total_tokens": 16970,
+    "truemargin.agent": "triage",
+    "truemargin.exception_id": "104"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1040001000000000000000000000000",
+   "spanId": "000000000000003e",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000062000000000,
+   "endTimeUnixNano": 1766000066000000000,
+   "attributes": {
+    "session.id": "triage-104-d39f5a1b4e6c8d0f2b3a5e7c9d1f4b6e8",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 3700,
+    "gen_ai.usage.output_tokens": 160
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1040001000000000000000000000000",
+   "spanId": "000000000000003f",
+   "name": "execute_tool get_exception",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000063000000000,
+   "endTimeUnixNano": 1766000063300000000,
+   "attributes": {
+    "session.id": "triage-104-d39f5a1b4e6c8d0f2b3a5e7c9d1f4b6e8",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_exception"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1040001000000000000000000000000",
+   "spanId": "0000000000000040",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000064000000000,
+   "endTimeUnixNano": 1766000064300000000,
+   "attributes": {
+    "session.id": "triage-104-d39f5a1b4e6c8d0f2b3a5e7c9d1f4b6e8",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1040001000000000000000000000000",
+   "spanId": "0000000000000041",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000065000000000,
+   "endTimeUnixNano": 1766000069000000000,
+   "attributes": {
+    "session.id": "triage-104-d39f5a1b4e6c8d0f2b3a5e7c9d1f4b6e8",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 5500,
+    "gen_ai.usage.output_tokens": 210
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1040001000000000000000000000000",
+   "spanId": "0000000000000042",
+   "name": "execute_tool get_po",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000066000000000,
+   "endTimeUnixNano": 1766000066300000000,
+   "attributes": {
+    "session.id": "triage-104-d39f5a1b4e6c8d0f2b3a5e7c9d1f4b6e8",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_po"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1040001000000000000000000000000",
+   "spanId": "0000000000000043",
+   "name": "execute_tool get_shipment",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000067000000000,
+   "endTimeUnixNano": 1766000067300000000,
+   "attributes": {
+    "session.id": "triage-104-d39f5a1b4e6c8d0f2b3a5e7c9d1f4b6e8",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_shipment"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1040001000000000000000000000000",
+   "spanId": "0000000000000044",
+   "name": "execute_tool get_supplier_history",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000068000000000,
+   "endTimeUnixNano": 1766000068300000000,
+   "attributes": {
+    "session.id": "triage-104-d39f5a1b4e6c8d0f2b3a5e7c9d1f4b6e8",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_supplier_history"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1040001000000000000000000000000",
+   "spanId": "0000000000000045",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000069000000000,
+   "endTimeUnixNano": 1766000073000000000,
+   "attributes": {
+    "session.id": "triage-104-d39f5a1b4e6c8d0f2b3a5e7c9d1f4b6e8",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 6900,
+    "gen_ai.usage.output_tokens": 500
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1040001000000000000000000000000",
+   "spanId": "0000000000000046",
+   "name": "execute_tool propose_resolution",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000070000000000,
+   "endTimeUnixNano": 1766000070300000000,
+   "attributes": {
+    "session.id": "triage-104-d39f5a1b4e6c8d0f2b3a5e7c9d1f4b6e8",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-propose___propose_resolution"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1050001000000000000000000000000",
+   "spanId": "0000000000000047",
+   "name": "invoke_agent triage",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000071000000000,
+   "endTimeUnixNano": 1766000101000000000,
+   "attributes": {
+    "session.id": "triage-105-e40a6b2c5f7d9e1a3c4b6f8d0e2a5c7f9",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "triage",
+    "gen_ai.usage.input_tokens": 8500,
+    "gen_ai.usage.output_tokens": 580,
+    "gen_ai.usage.total_tokens": 9080,
+    "truemargin.agent": "triage",
+    "truemargin.exception_id": "105"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1050001000000000000000000000000",
+   "spanId": "0000000000000048",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000072000000000,
+   "endTimeUnixNano": 1766000076000000000,
+   "attributes": {
+    "session.id": "triage-105-e40a6b2c5f7d9e1a3c4b6f8d0e2a5c7f9",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 3600,
+    "gen_ai.usage.output_tokens": 150
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1050001000000000000000000000000",
+   "spanId": "0000000000000049",
+   "name": "execute_tool get_exception",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000073000000000,
+   "endTimeUnixNano": 1766000073300000000,
+   "attributes": {
+    "session.id": "triage-105-e40a6b2c5f7d9e1a3c4b6f8d0e2a5c7f9",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_exception"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1050001000000000000000000000000",
+   "spanId": "000000000000004a",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000074000000000,
+   "endTimeUnixNano": 1766000074300000000,
+   "attributes": {
+    "session.id": "triage-105-e40a6b2c5f7d9e1a3c4b6f8d0e2a5c7f9",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1050001000000000000000000000000",
+   "spanId": "000000000000004b",
+   "name": "execute_tool get_po",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000075000000000,
+   "endTimeUnixNano": 1766000075300000000,
+   "attributes": {
+    "session.id": "triage-105-e40a6b2c5f7d9e1a3c4b6f8d0e2a5c7f9",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_po"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1050001000000000000000000000000",
+   "spanId": "000000000000004c",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000076000000000,
+   "endTimeUnixNano": 1766000080000000000,
+   "attributes": {
+    "session.id": "triage-105-e40a6b2c5f7d9e1a3c4b6f8d0e2a5c7f9",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 4900,
+    "gen_ai.usage.output_tokens": 430
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e1050001000000000000000000000000",
+   "spanId": "000000000000004d",
+   "name": "execute_tool propose_resolution",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000077000000000,
+   "endTimeUnixNano": 1766000077300000000,
+   "attributes": {
+    "session.id": "triage-105-e40a6b2c5f7d9e1a3c4b6f8d0e2a5c7f9",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-propose___propose_resolution"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "c0ffee00000000000000000000000001",
+   "spanId": "000000000000004e",
+   "name": "invoke_agent triage",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000078000000000,
+   "endTimeUnixNano": 1766000108000000000,
+   "attributes": {
+    "session.id": "console-test-0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "triage",
+    "gen_ai.usage.input_tokens": 1200,
+    "gen_ai.usage.output_tokens": 150,
+    "gen_ai.usage.total_tokens": 1350,
+    "truemargin.agent": "triage"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "c0ffee00000000000000000000000001",
+   "spanId": "000000000000004f",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000079000000000,
+   "endTimeUnixNano": 1766000083000000000,
+   "attributes": {
+    "session.id": "console-test-0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 1200,
+    "gen_ai.usage.output_tokens": 150
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0910001000000000000000000000000",
+   "spanId": "0000000000000050",
+   "name": "invoke_agent triage",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000080000000000,
+   "endTimeUnixNano": 1766000110000000000,
+   "attributes": {
+    "session.id": "triage-91-f51b7c3d6a8e0f2b4d5c7a9e1f3b6d8a0",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "triage",
+    "gen_ai.usage.input_tokens": 15800,
+    "gen_ai.usage.output_tokens": 840,
+    "gen_ai.usage.total_tokens": 16640,
+    "truemargin.agent": "triage",
+    "truemargin.exception_id": "91"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0910001000000000000000000000000",
+   "spanId": "0000000000000051",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000081000000000,
+   "endTimeUnixNano": 1766000085000000000,
+   "attributes": {
+    "session.id": "triage-91-f51b7c3d6a8e0f2b4d5c7a9e1f3b6d8a0",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 3700,
+    "gen_ai.usage.output_tokens": 160
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0910001000000000000000000000000",
+   "spanId": "0000000000000052",
+   "name": "execute_tool get_exception",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000082000000000,
+   "endTimeUnixNano": 1766000082300000000,
+   "attributes": {
+    "session.id": "triage-91-f51b7c3d6a8e0f2b4d5c7a9e1f3b6d8a0",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_exception"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0910001000000000000000000000000",
+   "spanId": "0000000000000053",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000083000000000,
+   "endTimeUnixNano": 1766000083300000000,
+   "attributes": {
+    "session.id": "triage-91-f51b7c3d6a8e0f2b4d5c7a9e1f3b6d8a0",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0910001000000000000000000000000",
+   "spanId": "0000000000000054",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000084000000000,
+   "endTimeUnixNano": 1766000088000000000,
+   "attributes": {
+    "session.id": "triage-91-f51b7c3d6a8e0f2b4d5c7a9e1f3b6d8a0",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 5400,
+    "gen_ai.usage.output_tokens": 200
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0910001000000000000000000000000",
+   "spanId": "0000000000000055",
+   "name": "execute_tool get_po",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000085000000000,
+   "endTimeUnixNano": 1766000085300000000,
+   "attributes": {
+    "session.id": "triage-91-f51b7c3d6a8e0f2b4d5c7a9e1f3b6d8a0",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_po"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0910001000000000000000000000000",
+   "spanId": "0000000000000056",
+   "name": "execute_tool get_shipment",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000086000000000,
+   "endTimeUnixNano": 1766000086300000000,
+   "attributes": {
+    "session.id": "triage-91-f51b7c3d6a8e0f2b4d5c7a9e1f3b6d8a0",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_shipment"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0910001000000000000000000000000",
+   "spanId": "0000000000000057",
+   "name": "execute_tool get_supplier_history",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000087000000000,
+   "endTimeUnixNano": 1766000087300000000,
+   "attributes": {
+    "session.id": "triage-91-f51b7c3d6a8e0f2b4d5c7a9e1f3b6d8a0",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_supplier_history"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0910001000000000000000000000000",
+   "spanId": "0000000000000058",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000088000000000,
+   "endTimeUnixNano": 1766000092000000000,
+   "attributes": {
+    "session.id": "triage-91-f51b7c3d6a8e0f2b4d5c7a9e1f3b6d8a0",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 6700,
+    "gen_ai.usage.output_tokens": 480
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0910001000000000000000000000000",
+   "spanId": "0000000000000059",
+   "name": "execute_tool propose_resolution",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000089000000000,
+   "endTimeUnixNano": 1766000089300000000,
+   "attributes": {
+    "session.id": "triage-91-f51b7c3d6a8e0f2b4d5c7a9e1f3b6d8a0",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-propose___propose_resolution"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0920001000000000000000000000000",
+   "spanId": "000000000000005a",
+   "name": "invoke_agent triage",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000090000000000,
+   "endTimeUnixNano": 1766000120000000000,
+   "attributes": {
+    "session.id": "triage-92-a62c8d4e7b9f1a3c5e6d8b0f2a4c7e9b1",
+    "gen_ai.operation.name": "invoke_agent",
+    "gen_ai.agent.name": "triage",
+    "gen_ai.usage.input_tokens": 16300,
+    "gen_ai.usage.output_tokens": 900,
+    "gen_ai.usage.total_tokens": 17200,
+    "truemargin.agent": "triage",
+    "truemargin.exception_id": "92"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0920001000000000000000000000000",
+   "spanId": "000000000000005b",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000091000000000,
+   "endTimeUnixNano": 1766000095000000000,
+   "attributes": {
+    "session.id": "triage-92-a62c8d4e7b9f1a3c5e6d8b0f2a4c7e9b1",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 3800,
+    "gen_ai.usage.output_tokens": 170
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0920001000000000000000000000000",
+   "spanId": "000000000000005c",
+   "name": "execute_tool get_exception",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000092000000000,
+   "endTimeUnixNano": 1766000092300000000,
+   "attributes": {
+    "session.id": "triage-92-a62c8d4e7b9f1a3c5e6d8b0f2a4c7e9b1",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_exception"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0920001000000000000000000000000",
+   "spanId": "000000000000005d",
+   "name": "execute_tool get_document_fields",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000093000000000,
+   "endTimeUnixNano": 1766000093300000000,
+   "attributes": {
+    "session.id": "triage-92-a62c8d4e7b9f1a3c5e6d8b0f2a4c7e9b1",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_document_fields"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0920001000000000000000000000000",
+   "spanId": "000000000000005e",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000094000000000,
+   "endTimeUnixNano": 1766000098000000000,
+   "attributes": {
+    "session.id": "triage-92-a62c8d4e7b9f1a3c5e6d8b0f2a4c7e9b1",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 5500,
+    "gen_ai.usage.output_tokens": 220
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0920001000000000000000000000000",
+   "spanId": "000000000000005f",
+   "name": "execute_tool get_po",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000095000000000,
+   "endTimeUnixNano": 1766000095300000000,
+   "attributes": {
+    "session.id": "triage-92-a62c8d4e7b9f1a3c5e6d8b0f2a4c7e9b1",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_po"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0920001000000000000000000000000",
+   "spanId": "0000000000000060",
+   "name": "execute_tool get_shipment",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000096000000000,
+   "endTimeUnixNano": 1766000096300000000,
+   "attributes": {
+    "session.id": "triage-92-a62c8d4e7b9f1a3c5e6d8b0f2a4c7e9b1",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_shipment"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0920001000000000000000000000000",
+   "spanId": "0000000000000061",
+   "name": "execute_tool get_supplier_history",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000097000000000,
+   "endTimeUnixNano": 1766000097300000000,
+   "attributes": {
+    "session.id": "triage-92-a62c8d4e7b9f1a3c5e6d8b0f2a4c7e9b1",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-read___get_supplier_history"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0920001000000000000000000000000",
+   "spanId": "0000000000000062",
+   "name": "chat",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000098000000000,
+   "endTimeUnixNano": 1766000102000000000,
+   "attributes": {
+    "session.id": "triage-92-a62c8d4e7b9f1a3c5e6d8b0f2a4c7e9b1",
+    "gen_ai.operation.name": "chat",
+    "gen_ai.request.model": "us.anthropic.claude-sonnet-5",
+    "gen_ai.usage.input_tokens": 7000,
+    "gen_ai.usage.output_tokens": 510
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  },
+  {
+   "traceId": "e0920001000000000000000000000000",
+   "spanId": "0000000000000063",
+   "name": "execute_tool propose_resolution",
+   "kind": "INTERNAL",
+   "startTimeUnixNano": 1766000099000000000,
+   "endTimeUnixNano": 1766000099300000000,
+   "attributes": {
+    "session.id": "triage-92-a62c8d4e7b9f1a3c5e6d8b0f2a4c7e9b1",
+    "gen_ai.operation.name": "execute_tool",
+    "gen_ai.tool.name": "triage-propose___propose_resolution"
+   },
+   "resource": {
+    "attributes": {
+     "service.name": "truemargin_triage.DEFAULT",
+     "cloud.platform": "aws_bedrock_agentcore"
+    }
+   }
+  }
+ ],
+ "runtime_usage": [
+  {
+   "event_timestamp": "2026-12-01",
+   "service.name": "truemargin_delay_impact.DEFAULT",
+   "session.id": "delay-impact-7-3c1f0b8a5e2d4f6a9b7c8d0e1f2a3b4c",
+   "agent.name": "truemargin_delay_impact",
+   "elapsed_time_seconds": 45,
+   "agent.runtime.vcpu.hours.used": "0.0006",
+   "agent.runtime.memory.gb_hours.used": "0.0080"
+  },
+  {
+   "event_timestamp": "2026-12-01",
+   "service.name": "truemargin_triage.DEFAULT",
+   "session.id": "triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+   "agent.name": "truemargin_triage",
+   "elapsed_time_seconds": 45,
+   "agent.runtime.vcpu.hours.used": "0.0019",
+   "agent.runtime.memory.gb_hours.used": "0.0250"
+  },
+  {
+   "event_timestamp": "2026-12-01",
+   "service.name": "truemargin_triage.DEFAULT",
+   "session.id": "triage-101-a25d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+   "agent.name": "truemargin_triage",
+   "elapsed_time_seconds": 45,
+   "agent.runtime.vcpu.hours.used": "0.0019",
+   "agent.runtime.memory.gb_hours.used": "0.0250"
+  },
+  {
+   "event_timestamp": "2026-12-01",
+   "service.name": "truemargin_triage.DEFAULT",
+   "session.id": "triage-101-a35d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b",
+   "agent.name": "truemargin_triage",
+   "elapsed_time_seconds": 45,
+   "agent.runtime.vcpu.hours.used": "0.0019",
+   "agent.runtime.memory.gb_hours.used": "0.0250"
+  },
+  {
+   "event_timestamp": "2026-12-01",
+   "service.name": "truemargin_triage.DEFAULT",
+   "session.id": "triage-102-b17f3e9d2c4a6b8e0f1d3c5a7e9b2d4f6",
+   "agent.name": "truemargin_triage",
+   "elapsed_time_seconds": 45,
+   "agent.runtime.vcpu.hours.used": "0.0019",
+   "agent.runtime.memory.gb_hours.used": "0.0250"
+  },
+  {
+   "event_timestamp": "2026-12-01",
+   "service.name": "truemargin_triage.DEFAULT",
+   "session.id": "triage-103-c28e4f0a3d5b7c9e1a2f4d6b8c0e3a5d7",
+   "agent.name": "truemargin_triage",
+   "elapsed_time_seconds": 45,
+   "agent.runtime.vcpu.hours.used": "0.0019",
+   "agent.runtime.memory.gb_hours.used": "0.0250"
+  },
+  {
+   "event_timestamp": "2026-12-01",
+   "service.name": "truemargin_triage.DEFAULT",
+   "session.id": "triage-104-d39f5a1b4e6c8d0f2b3a5e7c9d1f4b6e8",
+   "agent.name": "truemargin_triage",
+   "elapsed_time_seconds": 45,
+   "agent.runtime.vcpu.hours.used": "0.0019",
+   "agent.runtime.memory.gb_hours.used": "0.0250"
+  },
+  {
+   "event_timestamp": "2026-12-01",
+   "service.name": "truemargin_triage.DEFAULT",
+   "session.id": "triage-105-e40a6b2c5f7d9e1a3c4b6f8d0e2a5c7f9",
+   "agent.name": "truemargin_triage",
+   "elapsed_time_seconds": 45,
+   "agent.runtime.vcpu.hours.used": "0.0011",
+   "agent.runtime.memory.gb_hours.used": "0.0150"
+  },
+  {
+   "event_timestamp": "2026-12-01",
+   "service.name": "truemargin_triage.DEFAULT",
+   "session.id": "console-test-0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+   "agent.name": "truemargin_triage",
+   "elapsed_time_seconds": 45,
+   "agent.runtime.vcpu.hours.used": "0.0004",
+   "agent.runtime.memory.gb_hours.used": "0.0060"
+  },
+  {
+   "event_timestamp": "2026-12-01",
+   "service.name": "truemargin_triage.DEFAULT",
+   "session.id": "triage-91-f51b7c3d6a8e0f2b4d5c7a9e1f3b6d8a0",
+   "agent.name": "truemargin_triage",
+   "elapsed_time_seconds": 45,
+   "agent.runtime.vcpu.hours.used": "0.0019",
+   "agent.runtime.memory.gb_hours.used": "0.0250"
+  },
+  {
+   "event_timestamp": "2026-12-01",
+   "service.name": "truemargin_triage.DEFAULT",
+   "session.id": "triage-92-a62c8d4e7b9f1a3c5e6d8b0f2a4c7e9b1",
+   "agent.name": "truemargin_triage",
+   "elapsed_time_seconds": 45,
+   "agent.runtime.vcpu.hours.used": "0.0019",
+   "agent.runtime.memory.gb_hours.used": "0.0250"
+  }
+ ],
+ "counts": [
+  {
+   "shipment_ref": "SHP-1042",
+   "component": "bda",
+   "quantity": 12,
+   "source": "BDA job metadata: 2 invoices, 2 packing lists (2 pages each), B/L 1, 7501 2, freight bill 1"
+  },
+  {
+   "shipment_ref": "SHP-1042",
+   "component": "step_functions",
+   "quantity": 152,
+   "source": "documents workflow 7 runs + container journey"
+  },
+  {
+   "shipment_ref": "SHP-1042",
+   "component": "data_api",
+   "quantity": 1840,
+   "source": "Lambda Data API calls for the shipment"
+  },
+  {
+   "shipment_ref": "SHP-1041",
+   "component": "bda",
+   "quantity": 10,
+   "source": "BDA job metadata"
+  },
+  {
+   "shipment_ref": "SHP-1041",
+   "component": "step_functions",
+   "quantity": 131,
+   "source": "Step Functions history"
+  },
+  {
+   "shipment_ref": "SHP-1041",
+   "component": "data_api",
+   "quantity": 1420,
+   "source": "Lambda Data API calls"
+  }
+ ]
+}

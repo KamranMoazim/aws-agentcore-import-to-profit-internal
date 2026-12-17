@@ -8,4 +8,5 @@ COPY truemargin/__init__.py truemargin/__init__.py
 COPY truemargin/triage/__init__.py truemargin/triage/agent_contract.py truemargin/triage/memory_rules.py truemargin/triage/
 COPY agents/triage/main.py .
 EXPOSE 8080
-CMD ["python", "main.py"]
+# day 28: ADOT sends the spans to CloudWatch (AgentCore Observability)
+CMD ["opentelemetry-instrument", "python", "main.py"]

@@ -72,7 +72,10 @@ def invoke(payload: dict, context=None) -> dict:
     with gateway:
         agent = Agent(model=BedrockModel(model_id=MODEL_ID, temperature=0.1, max_tokens=2000),
                       system_prompt=agent_contract.SYSTEM_PROMPT, tools=gateway.list_tools_sync(),
-                      hooks=[_budget_hook(budget)], callback_handler=None)
+                      hooks=[_budget_hook(budget)], callback_handler=None,
+                      # day 28: what cost per shipment reads back from aws/spans (truemargin/ops/telemetry.py)
+                      trace_attributes={"truemargin.agent": "triage",
+                                        "truemargin.exception_id": str(payload["exceptionId"])})
         result = agent(agent_contract.prompt(payload["exceptionId"], supplier, _recall(supplier)))
     text, notes = agent_contract.notes_from(str(result))
     kept, refused = _keep(supplier, session, notes)

@@ -379,4 +379,18 @@ COVERS = {
                             "Same cents as the pure rules"]),
         ],
     },
+    28: {
+        "subtitle": "What does one container cost to run through the agents?",
+        "panels": [
+            ("Domain", ["Landed cost 49.38% to 50.94% of FOB",
+                        "31.4 days on water, Yantian to Newark",
+                        "Margin moved, refunds kept apart"]),
+            ("AWS", ["Spans tagged with shipment, exception",
+                     "Logs Insights over aws/spans",
+                     "Dashboard, 5 alarms to SNS"]),
+            ("Guardrails", ["Cost in integer micro-dollars",
+                            "Untagged spend lands in unattributed",
+                            "Transaction Search opt-in"]),
+        ],
+    },
 }

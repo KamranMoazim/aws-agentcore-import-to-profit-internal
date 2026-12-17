@@ -1,0 +1,956 @@
+{
+ "_note": "Hand-written history for the ops dashboard: Oakline's five shipments before SHP-1042 (July to November 2026, Yantian to Newark, the same two factories, Bluewater Freight, broker KCB). Not captured from any system. The last block is SHP-1042's own exceptions as the running example has them (the 95 lamps, the carton math, the bank change, duty and the freight bill). Amounts in USD cents. SHP-1042 itself is not here: the tests compute it from the running example's real fixtures (ledger events, Terminal49 webhooks, day 19's December orders). Planted: SHP-1040's final freight bill lands 8.11 points over its departure estimate; SHP-1039 spends 43 days on the water after a transshipment at Colombo; DGBW's packing list carton math is wrong on four shipments running; one New York day (24 Nov) uses 92% of the $1,000 fleet cap; November's margins move 4.4% when SHP-1040's bill lands.",
+ "now": "2026-12-31T22:00:00+00:00",
+ "lane": "CNYTN-USEWR",
+ "shipments": [
+  {
+   "shipment_ref": "SHP-1037",
+   "pos": [
+    "PO-1031",
+    "PO-1032"
+   ],
+   "fob_minor": 1912000,
+   "estimated": {
+    "freight": 380000,
+    "duty_and_fees": 520000
+   },
+   "billed": {
+    "freight": 372500,
+    "duty_and_fees": 523100
+   },
+   "final": true,
+   "loaded_at": "2026-07-02T09:10:00+08:00",
+   "discharged_at": "2026-08-03T14:40:00-04:00",
+   "transshipments": [
+    "KRPUS"
+   ]
+  },
+  {
+   "shipment_ref": "SHP-1038",
+   "pos": [
+    "PO-1033",
+    "PO-1034"
+   ],
+   "fob_minor": 2105000,
+   "estimated": {
+    "freight": 395000,
+    "duty_and_fees": 580000
+   },
+   "billed": {
+    "freight": 401000,
+    "duty_and_fees": 579400
+   },
+   "final": true,
+   "loaded_at": "2026-07-28T17:30:00+08:00",
+   "discharged_at": "2026-08-29T08:15:00-04:00",
+   "transshipments": [
+    "KRPUS"
+   ]
+  },
+  {
+   "shipment_ref": "SHP-1039",
+   "pos": [
+    "PO-1035",
+    "PO-1036"
+   ],
+   "fob_minor": 1876500,
+   "estimated": {
+    "freight": 410000,
+    "duty_and_fees": 515000
+   },
+   "billed": {
+    "freight": 418000,
+    "duty_and_fees": 516200
+   },
+   "final": true,
+   "loaded_at": "2026-08-26T11:00:00+08:00",
+   "discharged_at": "2026-10-08T19:20:00-04:00",
+   "transshipments": [
+    "LKCMB"
+   ]
+  },
+  {
+   "shipment_ref": "SHP-1040",
+   "pos": [
+    "PO-1037",
+    "PO-1038"
+   ],
+   "fob_minor": 2240000,
+   "estimated": {
+    "freight": 410000,
+    "duty_and_fees": 612000
+   },
+   "billed": {
+    "freight": 590000,
+    "duty_and_fees": 614300
+   },
+   "final": true,
+   "loaded_at": "2026-09-22T06:45:00+08:00",
+   "discharged_at": "2026-10-24T10:05:00-04:00",
+   "transshipments": [
+    "KRPUS"
+   ]
+  },
+  {
+   "shipment_ref": "SHP-1041",
+   "pos": [
+    "PO-1039",
+    "PO-1040"
+   ],
+   "fob_minor": 1980000,
+   "estimated": {
+    "freight": 430000,
+    "duty_and_fees": 545000
+   },
+   "billed": {
+    "duty_and_fees": 547900
+   },
+   "final": false,
+   "loaded_at": "2026-10-14T13:20:00+08:00",
+   "discharged_at": "2026-11-15T07:50:00-05:00",
+   "transshipments": [
+    "KRPUS"
+   ]
+  }
+ ],
+ "exceptions": [
+  {
+   "exception_key": "hist:pl:PO-1032",
+   "type": "packing_list_errors",
+   "owner_role": "ops",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1032",
+   "shipment_ref": "SHP-1037",
+   "status": "resolved",
+   "raised_at": "2026-06-24T03:00:00+00:00",
+   "resolved_at": "2026-06-25T15:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "supplier_reissued",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:pl:PO-1034",
+   "type": "packing_list_errors",
+   "owner_role": "ops",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1034",
+   "shipment_ref": "SHP-1038",
+   "status": "resolved",
+   "raised_at": "2026-07-20T03:00:00+00:00",
+   "resolved_at": "2026-07-21T19:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "supplier_reissued",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:pl:PO-1038",
+   "type": "packing_list_errors",
+   "owner_role": "ops",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1038",
+   "shipment_ref": "SHP-1040",
+   "status": "resolved",
+   "raised_at": "2026-09-14T03:00:00+00:00",
+   "resolved_at": "2026-09-16T14:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "corrected_value",
+   "amount_usd_minor": null,
+   "reopened": 1
+  },
+  {
+   "exception_key": "hist:pl:PO-1039",
+   "type": "packing_list_errors",
+   "owner_role": "ops",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1039",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-10-06T03:00:00+00:00",
+   "resolved_at": "2026-10-07T20:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "supplier_reissued",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:hts:PO-1036",
+   "type": "hts_code_missing",
+   "owner_role": "buyer",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1036",
+   "shipment_ref": "SHP-1039",
+   "status": "resolved",
+   "raised_at": "2026-08-18T03:00:00+00:00",
+   "resolved_at": "2026-08-19T16:00:00+00:00",
+   "resolved_by": "person:buyer",
+   "resolution": "corrected_value",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:fx:PO-1038",
+   "type": "fx_rate_missing",
+   "owner_role": "ap_clerk",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1038",
+   "shipment_ref": "SHP-1040",
+   "status": "resolved",
+   "raised_at": "2026-09-20T13:00:00+00:00",
+   "resolved_at": "2026-09-21T14:00:00+00:00",
+   "resolved_by": "person:ap_clerk",
+   "resolution": "rate_recorded",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:price:PO-1033",
+   "type": "invoice_vs_po",
+   "owner_role": "buyer",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1033",
+   "shipment_ref": "SHP-1038",
+   "status": "resolved",
+   "raised_at": "2026-07-21T03:00:00+00:00",
+   "resolved_at": "2026-07-23T15:00:00+00:00",
+   "resolved_by": "person:buyer",
+   "resolution": "po_amended",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:short:PO-1037",
+   "type": "invoice_vs_packing_list",
+   "owner_role": "buyer",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1037",
+   "shipment_ref": "SHP-1040",
+   "status": "resolved",
+   "raised_at": "2026-09-15T03:00:00+00:00",
+   "resolved_at": "2026-09-18T15:00:00+00:00",
+   "resolved_by": "person:buyer",
+   "resolution": "debit_note",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:dup:PO-1040",
+   "type": "duplicate_document",
+   "owner_role": "ap_clerk",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1040",
+   "shipment_ref": "SHP-1041",
+   "status": "dismissed",
+   "raised_at": "2026-10-09T03:00:00+00:00",
+   "resolved_at": "2026-10-09T15:00:00+00:00",
+   "resolved_by": "person:ap_clerk",
+   "resolution": "duplicate",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:frt:SHP-1037",
+   "type": "freight_vs_accrual",
+   "owner_role": "ap_clerk",
+   "supplier_code": "BWF",
+   "po_number": null,
+   "shipment_ref": "SHP-1037",
+   "status": "resolved",
+   "raised_at": "2026-08-20T14:00:00+00:00",
+   "resolved_at": "2026-08-20T16:00:00+00:00",
+   "resolved_by": "system:decision-rights",
+   "resolution": "accepted_variance",
+   "amount_usd_minor": 7500,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:frt:SHP-1040",
+   "type": "freight_vs_accrual",
+   "owner_role": "ap_clerk",
+   "supplier_code": "BWF",
+   "po_number": null,
+   "shipment_ref": "SHP-1040",
+   "status": "resolved",
+   "raised_at": "2026-11-18T14:00:00+00:00",
+   "resolved_at": "2026-11-20T17:00:00+00:00",
+   "resolved_by": "person:controller",
+   "resolution": "accrual_trued_up",
+   "amount_usd_minor": 180000,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:duty:SHP-1039",
+   "type": "duty_vs_estimate",
+   "owner_role": "controller",
+   "supplier_code": "KCB",
+   "po_number": null,
+   "shipment_ref": "SHP-1039",
+   "status": "resolved",
+   "raised_at": "2026-10-15T14:00:00+00:00",
+   "resolved_at": "2026-10-16T15:00:00+00:00",
+   "resolved_by": "person:controller",
+   "resolution": "duty_corrected",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:delay:SHP-1039",
+   "type": "shipment_delayed",
+   "owner_role": "ops",
+   "supplier_code": "BWF",
+   "po_number": null,
+   "shipment_ref": "SHP-1039",
+   "status": "resolved",
+   "raised_at": "2026-09-02T14:00:00+00:00",
+   "resolved_at": "2026-09-03T14:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "no_action_needed",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:mprice:PO-1040:1",
+   "type": "match.price",
+   "owner_role": "ap_clerk",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1040",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-24T14:10:00+00:00",
+   "resolved_at": "2026-11-24T15:11:00+00:00",
+   "resolved_by": "system:decision-rights",
+   "resolution": "accepted_variance",
+   "amount_usd_minor": 4900,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:mprice:PO-1040:2",
+   "type": "match.price",
+   "owner_role": "ap_clerk",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1040",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-24T14:10:00+00:00",
+   "resolved_at": "2026-11-24T15:12:00+00:00",
+   "resolved_by": "system:decision-rights",
+   "resolution": "accepted_variance",
+   "amount_usd_minor": 4800,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:mprice:PO-1040:3",
+   "type": "match.price",
+   "owner_role": "ap_clerk",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1040",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-24T14:10:00+00:00",
+   "resolved_at": "2026-11-24T15:13:00+00:00",
+   "resolved_by": "system:decision-rights",
+   "resolution": "accepted_variance",
+   "amount_usd_minor": 5000,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:mshort:PO-1039",
+   "type": "match.quantity_short",
+   "owner_role": "ap_clerk",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1039",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-24T14:10:00+00:00",
+   "resolved_at": "2026-11-24T16:00:00+00:00",
+   "resolved_by": "system:decision-rights",
+   "resolution": "accepted_variance",
+   "amount_usd_minor": 15800,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:mshort:PO-1040",
+   "type": "match.quantity_short",
+   "owner_role": "ap_clerk",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1040",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-24T14:10:00+00:00",
+   "resolved_at": "2026-11-24T16:05:00+00:00",
+   "resolved_by": "system:decision-rights",
+   "resolution": "accepted_variance",
+   "amount_usd_minor": 19000,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:frt:SHP-1041:drayage",
+   "type": "freight_vs_accrual",
+   "owner_role": "ap_clerk",
+   "supplier_code": "BWF",
+   "po_number": null,
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-24T18:00:00+00:00",
+   "resolved_at": "2026-11-24T18:05:00+00:00",
+   "resolved_by": "system:decision-rights",
+   "resolution": "accepted_variance",
+   "amount_usd_minor": 28500,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:frt:SHP-1041:chassis",
+   "type": "freight_vs_accrual",
+   "owner_role": "ap_clerk",
+   "supplier_code": "BWF",
+   "po_number": null,
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-24T19:00:00+00:00",
+   "resolved_at": "2026-11-24T19:05:00+00:00",
+   "resolved_by": "system:decision-rights",
+   "resolution": "accepted_variance",
+   "amount_usd_minor": 14000,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:mprice:PO-1039:1",
+   "type": "match.price",
+   "owner_role": "ap_clerk",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1039",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-25T14:00:00+00:00",
+   "resolved_at": "2026-11-25T14:30:00+00:00",
+   "resolved_by": "system:decision-rights",
+   "resolution": "accepted_variance",
+   "amount_usd_minor": 3800,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:mrematch:PO-1040",
+   "type": "match.quantity_short",
+   "owner_role": "ap_clerk",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1040",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-23T14:00:00+00:00",
+   "resolved_at": "2026-11-24T13:00:00+00:00",
+   "resolved_by": "system:match",
+   "resolution": "cleared_by_rematch",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:people:1",
+   "type": "match.quantity_short",
+   "owner_role": "ap_clerk",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1040",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-23T14:00:00+00:00",
+   "resolved_at": "2026-11-23T20:00:00+00:00",
+   "resolved_by": "person:ap_clerk",
+   "resolution": "debit_note",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:people:2",
+   "type": "receiving_damaged",
+   "owner_role": "ops",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1039",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-23T14:00:00+00:00",
+   "resolved_at": "2026-11-23T20:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "debit_note",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:people:3",
+   "type": "stock_difference",
+   "owner_role": "ops",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1039",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-30T14:00:00+00:00",
+   "resolved_at": "2026-11-30T20:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "stock_adjusted",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:people:4",
+   "type": "margin_moved",
+   "owner_role": "controller",
+   "supplier_code": "BWF",
+   "po_number": null,
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-11-30T14:00:00+00:00",
+   "resolved_at": "2026-11-30T20:00:00+00:00",
+   "resolved_by": "person:controller",
+   "resolution": "margin_explained",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:people:5",
+   "type": "invoice_vs_po",
+   "owner_role": "buyer",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1039",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-12-01T14:00:00+00:00",
+   "resolved_at": "2026-12-01T20:00:00+00:00",
+   "resolved_by": "person:buyer",
+   "resolution": "supplier_reissued",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:people:6",
+   "type": "match.price",
+   "owner_role": "ap_clerk",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1039",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-12-02T14:00:00+00:00",
+   "resolved_at": "2026-12-02T20:00:00+00:00",
+   "resolved_by": "person:ap_clerk",
+   "resolution": "debit_note",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:people:7",
+   "type": "sku_match_needed",
+   "owner_role": "ops",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1039",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-12-03T14:00:00+00:00",
+   "resolved_at": "2026-12-03T20:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "mapping_confirmed",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:people:8",
+   "type": "stock_difference",
+   "owner_role": "ops",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1039",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-12-09T14:00:00+00:00",
+   "resolved_at": "2026-12-09T20:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "no_action_needed",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:people:9",
+   "type": "invoice_arithmetic",
+   "owner_role": "ap_clerk",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1040",
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-12-10T14:00:00+00:00",
+   "resolved_at": "2026-12-10T20:00:00+00:00",
+   "resolved_by": "person:ap_clerk",
+   "resolution": "supplier_reissued",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:people:10",
+   "type": "demurrage_incurred",
+   "owner_role": "ops",
+   "supplier_code": "BWF",
+   "po_number": null,
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-12-11T14:00:00+00:00",
+   "resolved_at": "2026-12-11T20:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "accepted_variance",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "hist:people:11",
+   "type": "milestone_overdue",
+   "owner_role": "ops",
+   "supplier_code": "BWF",
+   "po_number": null,
+   "shipment_ref": "SHP-1041",
+   "status": "resolved",
+   "raised_at": "2026-12-08T14:00:00+00:00",
+   "resolved_at": "2026-12-08T20:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "no_action_needed",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "rx:pl:PO-1043",
+   "type": "packing_list_errors",
+   "owner_role": "ops",
+   "supplier_code": "DGBW",
+   "po_number": "PO-1043",
+   "shipment_ref": "SHP-1042",
+   "status": "resolved",
+   "raised_at": "2026-10-25T03:00:00+00:00",
+   "resolved_at": "2026-10-27T15:00:00+00:00",
+   "resolved_by": "person:ops",
+   "resolution": "supplier_reissued",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "rx:bank:PO-1042",
+   "type": "vendor_bank_change",
+   "owner_role": "controller",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1042",
+   "shipment_ref": "SHP-1042",
+   "status": "resolved",
+   "raised_at": "2026-10-20T03:00:00+00:00",
+   "resolved_at": "2026-10-21T15:00:00+00:00",
+   "resolved_by": "person:controller",
+   "resolution": "rejected_as_fraud",
+   "amount_usd_minor": null,
+   "reopened": 0
+  },
+  {
+   "exception_key": "rx:short:PO-1042",
+   "type": "invoice_vs_packing_list",
+   "owner_role": "buyer",
+   "supplier_code": "FSLY",
+   "po_number": "PO-1042",
+   "shipment_ref": "SHP-1042",
+   "status": "open",
+   "raised_at": "2026-10-22T03:00:00+00:00",
+   "resolved_at": null,
+   "resolved_by": null,
+   "resolution": null,
+   "amount_usd_minor": 11000,
+   "reopened": 0
+  },
+  {
+   "exception_key": "rx:duty:SHP-1042",
+   "type": "duty_vs_estimate",
+   "owner_role": "controller",
+   "supplier_code": "KCB",
+   "po_number": null,
+   "shipment_ref": "SHP-1042",
+   "status": "resolved",
+   "raised_at": "2026-11-27T15:00:00+00:00",
+   "resolved_at": "2026-11-30T16:00:00+00:00",
+   "resolved_by": "person:controller",
+   "resolution": "accepted_variance",
+   "amount_usd_minor": 2773,
+   "reopened": 0
+  },
+  {
+   "exception_key": "rx:frt:SHP-1042",
+   "type": "freight_vs_accrual",
+   "owner_role": "ap_clerk",
+   "supplier_code": "BWF",
+   "po_number": null,
+   "shipment_ref": "SHP-1042",
+   "status": "open",
+   "raised_at": "2026-12-28T15:00:00+00:00",
+   "resolved_at": null,
+   "resolved_by": null,
+   "resolution": null,
+   "amount_usd_minor": 28500,
+   "reopened": 2
+  }
+ ],
+ "orders": [
+  {
+   "order_id": "6210000900",
+   "name": "#0940",
+   "sold_at": "2026-10-05T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 12850
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 12790
+    }
+   ]
+  },
+  {
+   "order_id": "6210000901",
+   "name": "#0941",
+   "sold_at": "2026-10-09T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 7120
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 7098
+    }
+   ]
+  },
+  {
+   "order_id": "6210000902",
+   "name": "#0942",
+   "sold_at": "2026-10-13T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 15400
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 15322
+    }
+   ]
+  },
+  {
+   "order_id": "6210000903",
+   "name": "#0943",
+   "sold_at": "2026-10-17T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 6950
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 6930
+    }
+   ]
+  },
+  {
+   "order_id": "6210000904",
+   "name": "#0944",
+   "sold_at": "2026-10-21T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 13300
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 13251
+    }
+   ]
+  },
+  {
+   "order_id": "6210000905",
+   "name": "#0945",
+   "sold_at": "2026-10-25T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 8840
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 8815
+    }
+   ]
+  },
+  {
+   "order_id": "6210001000",
+   "name": "#0960",
+   "sold_at": "2026-11-02T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 14100
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 13410
+    }
+   ]
+  },
+  {
+   "order_id": "6210001001",
+   "name": "#0961",
+   "sold_at": "2026-11-05T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 7300
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 7020
+    }
+   ]
+  },
+  {
+   "order_id": "6210001002",
+   "name": "#0962",
+   "sold_at": "2026-11-08T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 15900
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 15130
+    }
+   ]
+  },
+  {
+   "order_id": "6210001003",
+   "name": "#0963",
+   "sold_at": "2026-11-11T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 7050
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 6790
+    }
+   ]
+  },
+  {
+   "order_id": "6210001004",
+   "name": "#0964",
+   "sold_at": "2026-11-14T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 13650
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 13010
+    }
+   ]
+  },
+  {
+   "order_id": "6210001005",
+   "name": "#0965",
+   "sold_at": "2026-11-17T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 9100
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 8770
+    }
+   ]
+  },
+  {
+   "order_id": "6210001006",
+   "name": "#0966",
+   "sold_at": "2026-11-20T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 12400
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 11880
+    }
+   ]
+  },
+  {
+   "order_id": "6210001007",
+   "name": "#0967",
+   "sold_at": "2026-11-23T16:00:00+00:00",
+   "versions": [
+    {
+     "version": 1,
+     "kind": "estimated",
+     "cause": "sale",
+     "contribution_minor": 8200
+    },
+    {
+     "version": 2,
+     "kind": "final",
+     "cause": "true_up",
+     "contribution_minor": 7870
+    }
+   ]
+  }
+ ]
+}

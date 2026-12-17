@@ -17,7 +17,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 3 | 11-15 | Receiving and inventory | done |
 | 4 | 16-20 | Ledger and true profit | done |
 | 5 | 21-25 | Agents and exceptions | done |
-| 6 | 26-30 | Running it | days 26-27 done |
+| 6 | 26-30 | Running it | days 26-28 done |
 
 ## Days
 
@@ -50,6 +50,7 @@ The full plan is in [PLAN.md](PLAN.md). Nothing here is deployed yet.
 | 25 | Supplier letters (debit notes, short-shipment claims, delay inquiries) from the records, in English and Chinese for a supplier in China; who the letter goes to; bank-change emails as the controller's call-back, and the payee held meanwhile | AgentCore Runtime agent behind its own Gateway with two tools (facts with a hash, a checked draft) and no send or recipient, SES v2 SendEmail from one pinned address by the person who approved it, an EventBridge rule on day 2's `mail/` objects for the bank-change screen, Aurora rules that a draft never changes and only an active contact receives a letter | [The agent writes the email. A person presses send.](docs/articles/25-the-agent-writes-the-email-a-person-presses-send.md) |
 | 26 | Payment runs from terms and due dates, the 70% against the B/L copy, dual control, bank detail changes, recovery | Mercury send-money approval requests (sandbox), Step Functions submit and hourly check, own HTTP API, tm_payments DB role, Cedar and IAM tests that no agent can pay | [The agent can't pay anyone](docs/articles/26-the-agent-cant-pay-anyone.md) |
 | 27 | A release gate from 22 cases written by the AP clerk, controller, ops and buyer from real exceptions, adversarial cases (poisoned invoice line, bank-change emails, an agent reaching for a payment tool), model IDs pinned in one file | CodeBuild gate defined in CDK scoring recorded outputs and failing the build below 0.90 or on any critical miss, AgentCore Evaluations evaluators and online config as L1 CfnResources, a code-based evaluator Lambda | [Who wrote your agent's test set?](docs/articles/27-who-wrote-your-agents-test-set.md) |
+| 28 | Five importer KPIs as pure functions (landed cost % of FOB and its jump, days on water, exceptions per supplier with repeats, auto-resolve rate and fleet cap use, margin moved estimate to final) and the run cost of each shipment in micro-dollars | Agent spans tagged with shipment and exception IDs, read from aws/spans with Logs Insights, a daily KPI Lambda, a CloudWatch dashboard and five alarms to SNS in CDK, Transaction Search opt-in | [What does one container cost to run through the agents?](docs/articles/28-what-one-container-costs.md) |
 
 ## Run it locally
 

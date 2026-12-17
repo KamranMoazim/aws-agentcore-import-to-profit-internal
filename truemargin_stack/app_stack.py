@@ -32,6 +32,7 @@ from truemargin_stack.receiving import Receiving
 from truemargin_stack.reviewer import DocumentReviewer
 from truemargin_stack.tracking import Tracking
 from truemargin_stack.exceptions import ExceptionInbox
+from truemargin_stack.ops_dashboard import OpsDashboard
 from truemargin_stack.triage import Triage
 
 
@@ -169,6 +170,13 @@ class AppStack(Stack):
         self.landed_cost = LandedCost(self, "Costing", fn=fn, api=self.api)
         for f in self.landed_cost.functions:
             f.node.add_dependency(self.schema)
+        # Day 28: the KPIs and the cost of a shipment, on one dashboard with alarms.
+        self.ops = OpsDashboard(self, "Ops", fn=fn, runtime_names=[self.triage.runtime.agent_runtime_name,
+                                                                    self.delays.runtime.agent_runtime_name],
+                                alarm_email=self.node.try_get_context("alarm_email"),
+                                transaction_search=self.node.try_get_context("transaction_search") == "on",
+                                usage_log_group=self.node.try_get_context("agentcore_usage_log_group"))
+        self.ops.kpi_fn.node.add_dependency(self.schema)
 
         # Day 24: a proposal waits for a person, who sees the evidence and decides; the workflow resumes.
         self.approvals = Approvals(self, "Approvals", fn=fn, api=self.exceptions.api, documents=self.inbox,

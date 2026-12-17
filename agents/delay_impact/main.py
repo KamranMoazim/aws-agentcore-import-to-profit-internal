@@ -20,8 +20,11 @@ MODEL_ID = os.environ["MODEL_ID"]
 
 @app.entrypoint
 def invoke(payload: dict) -> dict:
+    tags = {"truemargin.agent": "delay_impact"}       # day 28: read back by truemargin/ops/telemetry.py
+    if (payload.get("facts") or {}).get("shipmentRef"):
+        tags["truemargin.shipment_ref"] = str(payload["facts"]["shipmentRef"])
     agent = Agent(model=BedrockModel(model_id=MODEL_ID, temperature=0.2, max_tokens=1200),
-                  system_prompt=SYSTEM_PROMPT, tools=[], callback_handler=None)
+                  system_prompt=SYSTEM_PROMPT, tools=[], callback_handler=None, trace_attributes=tags)
     result = agent(prompt(payload["facts"]))
     return {"text": str(result)}
 

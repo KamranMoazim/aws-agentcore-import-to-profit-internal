@@ -1,0 +1,124 @@
+{
+ "_note": "Written by hand from the CloudWatch Logs API reference (StartQuery, GetQueryResults) for day 28. Not captured from a live account. The span bodies are copied from tests/fixtures/ops/usage_shipments.json, which is hand-written too.",
+ "start_query": {
+  "queryId": "4f0b6a1c-2d3e-4f50-8a9b-0c1d2e3f4a5b"
+ },
+ "running": {
+  "results": [],
+  "statistics": {
+   "recordsMatched": 0.0,
+   "recordsScanned": 120.0,
+   "bytesScanned": 48000.0
+  },
+  "status": "Running"
+ },
+ "spans_complete": {
+  "results": [
+   [
+    {
+     "field": "@timestamp",
+     "value": "2026-12-29 14:00:00.000"
+    },
+    {
+     "field": "@message",
+     "value": "{\"traceId\": \"d1042000000000000000000000000001\", \"spanId\": \"0000000000000001\", \"name\": \"invoke_agent delay_impact\", \"kind\": \"INTERNAL\", \"startTimeUnixNano\": 1766000001000000000, \"endTimeUnixNano\": 1766000031000000000, \"attributes\": {\"session.id\": \"delay-impact-7-3c1f0b8a5e2d4f6a9b7c8d0e1f2a3b4c\", \"gen_ai.operation.name\": \"invoke_agent\", \"gen_ai.agent.name\": \"delay_impact\", \"gen_ai.usage.input_tokens\": 2350, \"gen_ai.usage.output_tokens\": 610, \"gen_ai.usage.total_tokens\": 2960, \"truemargin.agent\": \"delay_impact\", \"truemargin.shipment_ref\": \"SHP-1042\"}, \"resource\": {\"attributes\": {\"service.name\": \"truemargin_delay_impact.DEFAULT\", \"cloud.platform\": \"aws_bedrock_agentcore\"}}}"
+    },
+    {
+     "field": "@ptr",
+     "value": "CmAKJwoj0000"
+    }
+   ],
+   [
+    {
+     "field": "@timestamp",
+     "value": "2026-12-29 14:00:00.000"
+    },
+    {
+     "field": "@message",
+     "value": "{\"traceId\": \"d1042000000000000000000000000001\", \"spanId\": \"0000000000000002\", \"name\": \"chat\", \"kind\": \"INTERNAL\", \"startTimeUnixNano\": 1766000002000000000, \"endTimeUnixNano\": 1766000006000000000, \"attributes\": {\"session.id\": \"delay-impact-7-3c1f0b8a5e2d4f6a9b7c8d0e1f2a3b4c\", \"gen_ai.operation.name\": \"chat\", \"gen_ai.request.model\": \"us.anthropic.claude-sonnet-5\", \"gen_ai.usage.input_tokens\": 2350, \"gen_ai.usage.output_tokens\": 610}, \"resource\": {\"attributes\": {\"service.name\": \"truemargin_delay_impact.DEFAULT\", \"cloud.platform\": \"aws_bedrock_agentcore\"}}}"
+    },
+    {
+     "field": "@ptr",
+     "value": "CmAKJwoj0001"
+    }
+   ],
+   [
+    {
+     "field": "@timestamp",
+     "value": "2026-12-29 14:00:00.000"
+    },
+    {
+     "field": "@message",
+     "value": "{\"traceId\": \"e1010001000000000000000000000000\", \"spanId\": \"0000000000000003\", \"name\": \"invoke_agent triage\", \"kind\": \"INTERNAL\", \"startTimeUnixNano\": 1766000003000000000, \"endTimeUnixNano\": 1766000033000000000, \"attributes\": {\"session.id\": \"triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b\", \"gen_ai.operation.name\": \"invoke_agent\", \"gen_ai.agent.name\": \"triage\", \"gen_ai.usage.input_tokens\": 24000, \"gen_ai.usage.output_tokens\": 1200, \"gen_ai.usage.total_tokens\": 25200, \"truemargin.agent\": \"triage\", \"truemargin.exception_id\": \"101\"}, \"resource\": {\"attributes\": {\"service.name\": \"truemargin_triage.DEFAULT\", \"cloud.platform\": \"aws_bedrock_agentcore\"}}}"
+    },
+    {
+     "field": "@ptr",
+     "value": "CmAKJwoj0002"
+    }
+   ],
+   [
+    {
+     "field": "@timestamp",
+     "value": "2026-12-29 14:00:01.000"
+    },
+    {
+     "field": "@message",
+     "value": "not json"
+    }
+   ]
+  ],
+  "statistics": {
+   "recordsMatched": 4.0,
+   "recordsScanned": 2210.0,
+   "bytesScanned": 3105000.0
+  },
+  "status": "Complete"
+ },
+ "usage_complete": {
+  "results": [
+   [
+    {
+     "field": "@timestamp",
+     "value": "2026-12-29 14:00:00.000"
+    },
+    {
+     "field": "@message",
+     "value": "{\"event_timestamp\": \"2026-12-01\", \"service.name\": \"truemargin_delay_impact.DEFAULT\", \"session.id\": \"delay-impact-7-3c1f0b8a5e2d4f6a9b7c8d0e1f2a3b4c\", \"agent.name\": \"truemargin_delay_impact\", \"elapsed_time_seconds\": 45, \"agent.runtime.vcpu.hours.used\": \"0.0006\", \"agent.runtime.memory.gb_hours.used\": \"0.0080\"}"
+    },
+    {
+     "field": "@ptr",
+     "value": "CmAKJwoj0000"
+    }
+   ],
+   [
+    {
+     "field": "@timestamp",
+     "value": "2026-12-29 14:00:00.000"
+    },
+    {
+     "field": "@message",
+     "value": "{\"event_timestamp\": \"2026-12-01\", \"service.name\": \"truemargin_triage.DEFAULT\", \"session.id\": \"triage-101-a15d9e0c7b1a2f4e3d8c6b5a4f3e2d1c0b\", \"agent.name\": \"truemargin_triage\", \"elapsed_time_seconds\": 45, \"agent.runtime.vcpu.hours.used\": \"0.0019\", \"agent.runtime.memory.gb_hours.used\": \"0.0250\"}"
+    },
+    {
+     "field": "@ptr",
+     "value": "CmAKJwoj0001"
+    }
+   ]
+  ],
+  "statistics": {
+   "recordsMatched": 2.0,
+   "recordsScanned": 40.0,
+   "bytesScanned": 12000.0
+  },
+  "status": "Complete"
+ },
+ "failed": {
+  "results": [],
+  "statistics": {
+   "recordsMatched": 0.0,
+   "recordsScanned": 0.0,
+   "bytesScanned": 0.0
+  },
+  "status": "Failed"
+ }
+}

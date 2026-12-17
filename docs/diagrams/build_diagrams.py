@@ -1332,7 +1332,52 @@ def day25(bare: bool = False) -> Path:
     return d.write()
 
 
-DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 5: day5, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 23: day23, 24: day24, 25: day25, 26: day26, 27: day27}
+
+def day28(bare: bool = False) -> Path:
+    d = Diagram("day28-what-one-container-costs", 1500, 920, bare=bare)
+    d.title("TrueMargin day 28: KPIs and what one container costs to run",
+            "One daily run reads the books and the tagged agent spans, prices them, and feeds one dashboard with five alarms")
+    d.vertex("AWS Cloud (us-east-1)", CLOUD, 220, 100, 1110, 610, "cloud")
+    d.client("owner", "Owner and ops<br>read the dashboard,<br>get the alarms", 60, 130)
+
+    d.icon("sched", "Amazon EventBridge<br>daily 22:30 UTC", "eventbridge", 300, 200)
+    d.icon("kpis", "Lambda<br>truemargin-ops-kpis<br>pure KPI functions", "lambda", 580, 200)
+    d.icon("db", "Aurora (Data API)<br>ledger, milestones,<br>exceptions, margins,<br>ops.shipment_cost", "aurora", 880, 200)
+
+    d.icon("runtime", "AgentCore Runtime<br>triage, delay impact<br>spans tagged with<br>shipment, exception", "bedrock_agentcore", 300, 520)
+    d.icon("spans", "X-Ray Transaction Search<br>CloudWatch Logs<br>aws/spans", "cloudwatch_2", 580, 520)
+    d.icon("cw", "CloudWatch<br>TrueMargin/Ops, 13 metrics<br>dashboard truemargin-ops", "cloudwatch_2", 880, 520)
+    d.icon("alarms", "5 alarms<br>jump, fleet cap,<br>cost, failed, missing", "cloudwatch_2", 1130, 400, side="right")
+    d.icon("sns", "Amazon SNS<br>truemargin-ops-alarms", "sns", 1130, 200)
+
+    d.edge("sched", "kpis", "", "1")
+    d.edge("kpis", "db", "read, store cost run", "2", exit_=(1, 0.3), entry=(0, 0.3))
+    d.edge("runtime", "spans", "", "3")
+    d.edge("spans", "kpis", "Logs Insights", "4", exit_=(1, 0.3), entry=(1, 0.9),
+           points=[(705, 538), (705, 254)], badge_at=0.1)
+    d.edge("kpis", "cw", "", "5", exit_=(1, 0.7), entry=(0, 0.5), points=[(765, 242), (765, 550)], badge_at=0.5)
+    d.edge("cw", "alarms", "", "6", exit_=(1, 0.5), entry=(0, 0.5), points=[(1030, 550), (1030, 430)])
+    d.edge("alarms", "sns", "", "7", exit_=(0.5, 0), entry=(0.5, 1))
+    d.edge("sns", "owner", "email", "8", dashed=True, exit_=(0.5, 0), entry=(1, 0.3),
+           points=[(1160, 140), (190, 140)], badge_at=0.4)
+
+    d.note("<b>KPIs</b> (truemargin/ops/kpis.py): landed cost % of FOB and its jump, days on water,<br>"
+           "exceptions per supplier with repeats and age, auto-resolve rate and fleet cap use,<br>"
+           "margin moved between estimate and final. SHP-1042: 49.38% to 50.94%, 31.4 days.", 40, 740, 660, 80)
+    d.note("<b>Cost per shipment</b> in micro-dollars: tokens, BDA pages, transitions, Gateway calls,<br>"
+           "policy decisions, Data API requests, runtime CPU and memory. SHP-1042: $0.8850,<br>"
+           "agents $0.4006, half of it one freight exception triaged three times.", 730, 740, 600, 80)
+    d.note("<b>Steps</b>: 1 the daily schedule 2 read the books through the Data API, store the cost run "
+           "3 agents write tagged spans 4 read the spans and price them 5 13 metrics and one log line per shipment "
+           "6 alarm thresholds 7 alarm actions 8 the owner hears about it", 40, 840, 1290, 56)
+    return d.write()
+
+
+
+
+
+
+DAYS = {1: day1, 2: day2, 3: day3, 4: day4, 5: day5, 6: day6, 7: day7, 8: day8, 9: day9, 10: day10, 11: day11, 12: day12, 13: day13, 14: day14, 15: day15, 16: day16, 17: day17, 18: day18, 19: day19, 20: day20, 21: day21, 22: day22, 23: day23, 24: day24, 25: day25, 26: day26, 27: day27, 28: day28}
 
 if __name__ == "__main__":
     picked = [int(a) for a in sys.argv[1:]] or sorted(DAYS)
