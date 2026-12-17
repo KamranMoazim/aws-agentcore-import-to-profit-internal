@@ -3,6 +3,7 @@ checked on the synthesized template."""
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 
 import aws_cdk as cdk
@@ -136,19 +137,23 @@ def test_two_custom_evaluators_one_code_one_judge_on_the_pinned_judge_model():
     assert [c["Label"] for c in j["RatingScale"]["Categorical"]] == ["PASS", "FAIL"]
 
 
-def test_online_evaluation_samples_every_live_session_of_the_built_agents():
-    _, on = one("AWS::BedrockAgentCore::OnlineEvaluationConfig", OnlineEvaluationConfigName="truemargin_live_agents")
-    p = on["Properties"]
-    assert p["DataSourceConfig"]["CloudWatchLogs"] == {"LogGroupNames": ["aws/spans"],
-                                                        "ServiceNames": ["truemargin_delay_impact.DEFAULT",
-                                                                         "truemargin_supplier_comms.DEFAULT",
-                                                                         "truemargin_triage.DEFAULT"]}
-    assert p["Rule"]["SamplingConfig"]["SamplingPercentage"] == 100 and p["ExecutionStatus"] == "ENABLED"
-    ids = [e["EvaluatorId"] for e in p["Evaluators"]]
-    assert ids[:3] == list(BUILTIN_EVALUATORS)
-    assert {json.dumps(i) for i in ids[3:]} == {json.dumps({"Fn::GetAtt": [k, "EvaluatorId"]})
-                                                for k in of_type("AWS::BedrockAgentCore::Evaluator")}
-    assert p["OutputConfig"]["CloudWatchConfig"]["MetricsNamespace"] == "TrueMargin/Evals"
+def test_one_online_evaluation_per_built_agent_each_with_one_service_name():
+    configs = of_type("AWS::BedrockAgentCore::OnlineEvaluationConfig")
+    by_name = {c["Properties"]["OnlineEvaluationConfigName"]: c["Properties"] for c in configs.values()}
+    assert set(by_name) == {"truemargin_live_delay_impact", "truemargin_live_supplier_comms", "truemargin_live_triage"}
+    custom = {json.dumps({"Fn::GetAtt": [k, "EvaluatorId"]}) for k in of_type("AWS::BedrockAgentCore::Evaluator")}
+    for name, p in by_name.items():
+        assert re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_]{0,47}", name)
+        runtime = "truemargin_" + name.removeprefix("truemargin_live_")
+        # the API takes exactly one service name per data source
+        assert p["DataSourceConfig"]["CloudWatchLogs"] == {"LogGroupNames": ["aws/spans"],
+                                                            "ServiceNames": [f"{runtime}.DEFAULT"]}
+        assert p["Rule"]["SamplingConfig"]["SamplingPercentage"] == 100 and p["ExecutionStatus"] == "ENABLED"
+        ids = [e["EvaluatorId"] for e in p["Evaluators"]]
+        assert ids[:3] == list(BUILTIN_EVALUATORS)
+        assert {json.dumps(i) for i in ids[3:]} == custom
+        assert p["OutputConfig"]["CloudWatchConfig"]["MetricsNamespace"] == "TrueMargin/Evals"
+        assert len(p.get("Description", "")) <= 200
 
 
 def test_the_execution_role_reads_spans_calls_the_judge_and_the_rules_lambda_only():

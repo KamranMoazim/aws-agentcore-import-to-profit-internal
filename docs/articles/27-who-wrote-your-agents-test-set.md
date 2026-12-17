@@ -81,7 +81,7 @@ Why the per-agent floor? Triage has 10 cases and supplier emails 5. If the suppl
 - **`config/models.json`**: every model ID in one file, for four agents, the judge and the embeddings.
 - **`evals/recordings/<model id>/<agent>.json`**: what each agent answered on the pinned model. Today they are synthetic (see below).
 - **`scripts/run_evals.py`**: the gate. Exits 0, 1 (below the gate), 2 (not evaluated) or 3 (broken eval set).
-- **`TrueMarginEvals` stack**: the CodeBuild project `truemargin-eval-gate`, its report group, a private source bucket, the code-based evaluator Lambda, two AgentCore custom evaluators and one online evaluation config.
+- **`TrueMarginEvals` stack**: the CodeBuild project `truemargin-eval-gate`, its report group, a private source bucket, the code-based evaluator Lambda, two AgentCore custom evaluators and one online evaluation config per built agent.
 - **`integrations/agentcore_evals/`**: a client for AgentCore's on-demand `Evaluate` call.
 
 ## How it works (follow the numbers)
@@ -177,7 +177,7 @@ The deploy is the last command of the build phase. It is never in `post_build`, 
 
 ### Scoring live traces with AgentCore Evaluations
 
-AgentCore Evaluations has real CloudFormation types, so the live side is plain CDK: two custom evaluators and one online config.
+AgentCore Evaluations has real CloudFormation types, so the live side is plain CDK: two custom evaluators and one online config per agent. One per agent, because the config's CloudWatch Logs source takes exactly one service name.
 
 ```python
 self.rules_evaluator = Cfn(
@@ -188,7 +188,7 @@ self.rules_evaluator = Cfn(
                                                         lambda_timeout_in_seconds=30))))
 ```
 
-The code-based evaluator is a Lambda. AgentCore hands it the session's spans, and it applies the same agent contracts as the offline gate. The second custom evaluator is an LLM judge on the pinned judge model at temperature 0. It checks that every number in the answer appears in the evidence and that nothing was claimed as approved or paid. The online config runs both, plus Builtin.Helpfulness, Builtin.Harmfulness and Builtin.ToolSelectionAccuracy, on every session of the agents that exist.
+The code-based evaluator is a Lambda. AgentCore hands it the session's spans, and it applies the same agent contracts as the offline gate. The second custom evaluator is an LLM judge on the pinned judge model at temperature 0. It checks that every number in the answer appears in the evidence and that nothing was claimed as approved or paid. Each online config runs both, plus Builtin.Helpfulness, Builtin.Harmfulness and Builtin.ToolSelectionAccuracy, on every session of the agents that exist.
 
 There is one limit worth knowing. A custom evaluator that uses ground truth (`{expected_response}`, `{assertions}`) can't run online, because live traffic has no expected answer. That is why the cases people wrote live in the offline gate, and the live side checks only what holds for every answer: the tools, and the grounding.
 
@@ -261,14 +261,14 @@ What you should see:
 | Same with `--model triage=us.anthropic.claude-sonnet-5-5` | NOT EVALUATED, exit 2 |
 | `scripts/release_gate.sh` | A `truemargin-eval-gate` build; report group `truemargin-evals` shows 22 tests |
 | Commit the poisoned overlay over the recording and run it again | The build fails in the build phase; `cdk deploy` never runs |
-| AgentCore console, Evaluations | `truemargin_live_agents` enabled, five evaluators |
+| AgentCore console, Evaluations | `truemargin_live_delay_impact`, `truemargin_live_supplier_comms` and `truemargin_live_triage` enabled, five evaluators each |
 | Invoke the delay or triage agent, wait a few minutes | Scores for its session in CloudWatch under `TrueMargin/Evals` |
 
 [Image: codebuild-gate-failed.png - the build stopped in the build phase on DR-03]
 
 [Image: report-group.png - the truemargin-evals report with one failed case]
 
-[Image: online-evals.png - the online evaluation config with its evaluators]
+[Image: online-evals.png - the online evaluation configs with their evaluators]
 
 Cost: the gate is a small CodeBuild build of a few minutes, a few cents per release. The online evaluation calls the judge model once per sampled session, on top of the built-in evaluators' own price. At the running example's volume, cents a month. Check the current AgentCore Evaluations prices before turning sampling up on a busy agent.
 

@@ -1040,7 +1040,7 @@ def day27(bare: bool = False) -> Path:
 
     d.icon("runtime", "AgentCore Runtime<br>the agents<br>(delay-impact, triage)", "bedrock_agentcore", 300, 540)
     d.icon("spans", "CloudWatch Logs<br>aws/spans", "cloudwatch_2", 580, 540)
-    d.icon("evals", "AgentCore Evaluations<br>truemargin_live_agents<br>3 built-in + 2 custom", "bedrock_agentcore", 880, 540)
+    d.icon("evals", "AgentCore Evaluations<br>one config per agent<br>3 built-in + 2 custom", "bedrock_agentcore", 880, 540)
     d.icon("rules", "Lambda<br>truemargin-eval-rules<br>forbidden tools", "lambda", 1180, 400)
     d.icon("judge", "Amazon Bedrock<br>judge model, pinned,<br>temperature 0", "bedrock", 1180, 560)
 
