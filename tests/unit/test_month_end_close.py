@@ -154,7 +154,8 @@ def test_a_released_payment_with_no_ledger_entry_stops_the_close():
     pay = rep.item("payments")
     assert pay.status == close.FIX
     assert pay.findings == [
-        "BILL/KEYSTONE/KCB2611274: released to KEYSTONE on 2026-12-09 but not in the books (no posting rule for it); "
+        "BILL/KEYSTONE/KCB2611274: released to KEYSTONE on 2026-12-09 but not in the books "
+        "(no entry event:truemargin:PR-2026-12-07:BILL/KEYSTONE/KCB2611274); "
         "post the payment before closing",
         "BILL/BLUEWATER/BWFINV264471: approved 2026-12-30, not released by month end: still owed, stays in accounts payable"]
     assert pay.summary == "5 released, 1 approved and waiting for the bank"

@@ -28,7 +28,9 @@ Pure functions. The repository (db/flags_repo.py) stores what these return.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
+
+from truemargin.exceptions import taxonomy
 
 STAGE = "documents"
 RAISED_BY = "rules"
@@ -66,6 +68,12 @@ TYPES: dict[str, FlagType] = {t.code: t for t in (
     FlagType("sku_unconfirmed", "Supplier item not yet mapped to a SKU", OPS),
     FlagType("document_check", "Document check failed", AP_CLERK),
 )}
+
+# One owner list for the whole build: day 21's taxonomy decides who owns each type (the buyer for
+# what the factory has to fix, the AP clerk for invoices that don't add up or repeat, ops for cargo).
+# Kamran's call on 18 Dec 2026, after day 5 and day 21 had routed price and quantity differently.
+# The hard rules keep the controller whatever the taxonomy says.
+TYPES = {code: t if t.hard_rule else replace(t, owner_role=taxonomy.get(code).owner) for code, t in TYPES.items()}
 
 CHECK_TO_TYPE: dict[str, str] = {
     # day 2: the invoice against the PO and the supplier file

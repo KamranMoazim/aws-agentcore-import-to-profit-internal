@@ -269,10 +269,10 @@ def test_release_in_the_bank_is_recorded_and_announced_for_the_ledger(pay):
     bank.set_status("approved")
     out = bankfn.check({"runRef": "PR-2026-11-02", "attempts": 1}, db=pay, bank_=bank.client())
     [ev] = out["released"]
-    assert (ev["source"], ev["detail_type"]) == ("truemargin.payments", "Supplier Bill Paid")
+    assert (ev["source"], ev["detail_type"]) == ("truemargin", "Supplier Bill Paid")
     assert ev["detail"] == {
         "event_id": "truemargin:PR-2026-11-02:BILL/KEYSTONE/KCB264471", "payment_ref": "BILL/KEYSTONE/KCB264471",
-        "payee": "KEYSTONE", "bill_ref": "BILL/KEYSTONE/KCB264471", "amount": "510.00", "currency": "USD",
+        "payee": "KEYSTONE", "supplier_code": "KCB", "bill_ref": "BILL/KEYSTONE/KCB264471", "amount": "510.00", "currency": "USD",
         "rail": "ach", "paid_on": ev["detail"]["paid_on"], "mercury_request_id": bank.by_key(
             "truemargin:PR-2026-11-02:BILL/KEYSTONE/KCB264471")["requestId"]}
     assert out["closed"] is True and payments_repo.get_run(pay, "PR-2026-11-02")["status"] == "closed"

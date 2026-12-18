@@ -272,13 +272,29 @@ def _raise(db: Executor, *, key: str, title: str, shipment_ref: str, document_id
     return bool(rows)
 
 
-def event_detail(summary: es.EntrySummary, shipment_ref: str) -> dict:
+def broker_code(db: Executor, entry_number: str) -> str | None:
+    """The broker's supplier code for the books. An entry number starts with the filer code CBP gave
+    the broker (KCB-2611274 is Keystone's), so the payable lands under the code the bill is later
+    paid against (day 26). None when no supplier or QuickBooks vendor carries that code."""
+    filer = (entry_number or "")[:3].upper()
+    if len(filer) != 3:
+        return None
+    rows = db.execute("""SELECT code FROM master.supplier WHERE code = :f
+                         UNION SELECT supplier_code FROM integration.qbo_vendor_map WHERE supplier_code = :f""",
+                      {"f": filer})
+    return rows[0]["code"] if rows else None
+
+
+def event_detail(summary: es.EntrySummary, shipment_ref: str, code: str | None = None) -> dict:
     """What day 17's posting rule reads: duty, MPF and HMF owed to the broker for this entry."""
-    return {"event_id": f"7501:{summary.entry_number}", "shipment_ref": shipment_ref,
-            "entry_number": summary.entry_number,
-            "filed_on": (summary.summary_date or summary.entry_date).isoformat(),
-            "duty": str(summary.duty.as_decimal()), "mpf": str(summary.mpf.as_decimal()),
-            "hmf": str(summary.hmf.as_decimal())}
+    out = {"event_id": f"7501:{summary.entry_number}", "shipment_ref": shipment_ref,
+           "entry_number": summary.entry_number,
+           "filed_on": (summary.summary_date or summary.entry_date).isoformat(),
+           "duty": str(summary.duty.as_decimal()), "mpf": str(summary.mpf.as_decimal()),
+           "hmf": str(summary.hmf.as_decimal())}
+    if code:
+        out["supplier_code"] = code
+    return out
 
 
 def save_entry_summary_extraction(db: Executor, document_id: int, ex: Extraction) -> dict:
@@ -339,7 +355,7 @@ def save_entry_summary_extraction(db: Executor, document_id: int, ex: Extraction
            "differences": len(comparison.differences) if comparison else None, "exceptionsRaised": raised}
     if status == "extracted":
         out["events"] = [{"Source": EVENT_SOURCE, "DetailType": ENTRY_SUMMARY_FILED,
-                          "Detail": event_detail(summary, s["shipment_ref"])}]
+                          "Detail": event_detail(summary, s["shipment_ref"], broker_code(db, summary.entry_number))}]
     return out
 
 

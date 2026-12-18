@@ -25,11 +25,11 @@ def records() -> list[dict]:
     out, prev = [], decision_record.GENESIS
     for n, r in enumerate(LOG["records"], start=1):
         body = copy.deepcopy(r["body"])
-        h = decision_record.chain_hash(prev, body)
-        out.append({"id": n, "exception_id": r["exception_id"], "kind": r["kind"], "actor": r["actor"],
-                    "actor_kind": r["actor_kind"], "body": body, "evidence": list(r["evidence"]), "prev_hash": prev,
-                    "hash": h, "created_at": r["created_at"],
-                    "exception_type": LOG["exceptions"][str(r["exception_id"])]["type"]})
+        row = {"id": n, "exception_id": r["exception_id"], "kind": r["kind"], "actor": r["actor"],
+               "actor_kind": r["actor_kind"], "body": body, "evidence": list(r["evidence"]), "prev_hash": prev,
+               "created_at": r["created_at"], "exception_type": LOG["exceptions"][str(r["exception_id"])]["type"]}
+        row["hash"] = h = decision_record.chain_hash(prev, decision_record.sealed_row(row))
+        out.append(row)
         prev = h
     return out
 

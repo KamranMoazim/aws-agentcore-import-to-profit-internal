@@ -207,7 +207,9 @@ def test_the_7501_is_compared_and_every_difference_goes_to_the_controller(priced
     assert (event["Source"], event["DetailType"]) == ("truemargin", "Entry Summary Filed")
     assert event["Detail"] == {"event_id": "7501:XYZ-0421042-6", "shipment_ref": "SHP-1042",
                                "entry_number": "XYZ-0421042-6", "filed_on": "2026-12-04",
-                               "duty": "4474.90", "mpf": "69.40", "hmf": "25.04"}
+                               "duty": "4474.90", "mpf": "69.40", "hmf": "25.04"}   # filer XYZ is no vendor of ours
+    assert duty_repo.broker_code(priced, "KCB-2611274") == "KCB"       # Keystone's filer code: its bills are paid as KCB
+    assert duty_repo.broker_code(priced, "XYZ-0421042-6") is None
     view = duty_repo.duty_view(priced, "SHP-1042")
     assert view["entries"][0]["comparison"]["difference"] == "1.08"
 

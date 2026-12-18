@@ -366,7 +366,8 @@ def append(db: Executor, exception_id: int, kind: str, actor: lifecycle.Actor, b
     db.execute("SELECT pg_advisory_xact_lock(hashtext('ops.decision_record'))", {})
     last = db.execute("SELECT hash FROM ops.decision_record ORDER BY id DESC LIMIT 1", {})
     prev = last[0]["hash"] if last else decision_record.GENESIS
-    digest = decision_record.chain_hash(prev, body)
+    digest = decision_record.chain_hash(prev, decision_record.sealed(
+        exception_id=exception_id, kind=kind, actor=actor.id, actor_kind=actor.kind, evidence=evidence, body=body))
     rows = db.execute("""
         INSERT INTO ops.decision_record (exception_id, kind, actor, actor_kind, body, evidence, prev_hash, hash,
             created_at)

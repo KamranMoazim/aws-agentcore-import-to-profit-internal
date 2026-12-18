@@ -125,7 +125,7 @@ def test_the_close_and_the_chain_check_are_in_the_pack_and_the_readme():
     assert cl["readyToClose"] is False
     assert json.loads(files["close/02-accruals.json"])["status"] == "fix"
     check = json.loads(files["chain/chain-check.json"])
-    assert check["intact"] is True and check["notCoveredByHash"]["proposal"] == {"actor_kind": 4}
+    assert check["intact"] is True and check["notCoveredByHash"] == {}
     readme = files["README.md"].decode()
     assert "Ready to close: no" in readme and "chain intact" in readme and "Not covered by the hash" in readme
 

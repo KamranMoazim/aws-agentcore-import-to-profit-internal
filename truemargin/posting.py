@@ -15,6 +15,9 @@ idempotency key is the event's own business ID, so a redelivered event posts onc
     Entry Summary Filed   Dr Accrued duty (+ variance to stock)     Cr Accounts payable
     Goods Received        Dr Inventory, Dr Supplier claims          Cr Goods in transit
     Balance Paid          Dr Accounts payable           Cr Cash
+    Supplier Bill Paid    Dr Accounts payable           Cr Cash             (day 26: a freight or broker bill)
+    Supplier Credit Applied  Dr Accounts payable (next PO)  Cr Supplier claims  (day 13: a debit note used)
+    Supplier Claim Rejected  Dr Inventory               Cr Supplier claims  (day 13: the short units cost what was paid)
 
 "Stock" is Goods in transit until the shipment's receipt is on the books, then Inventory.
 Day 19 moves the part of a variance that belongs to units already sold to Landed cost variance.
@@ -270,6 +273,48 @@ def _balance_paid(d: dict, facts: Facts) -> dict:
             "fx": _usd_line(paid - carried, paid - carried)}
 
 
+def _bill_paid(d: dict, facts: Facts) -> dict:
+    """A forwarder's or broker's bill paid from the bank (day 26). Bills are in dollars; the payable
+    was booked by Freight Billed or Entry Summary Filed under the vendor's supplier_code."""
+    cur = d["currency"]
+    if cur != FUNCTIONAL:
+        raise ledger.Invalid(f"{d.get('bill_ref')}: a bill paid in {cur}; bills are paid in {FUNCTIONAL}")
+    amount = _money(d, "amount", cur)
+    owed = facts.balance(ROLES["payables"][cur], supplier_code=d["supplier_code"])
+    if owed.minor < amount.minor:
+        raise NotReady(f"{d['supplier_code']}: {owed} owed on the books, {amount} paid; the bill isn't booked yet")
+    return {"payable": _usd_line(amount, amount), "cash": _usd_line(amount, amount)}
+
+
+def _claim_on_books(d: dict, facts: Facts, po_field: str) -> Money:
+    """The debit note's amount, once the claim it settles is on the books (Goods Received)."""
+    if d["currency"] != FUNCTIONAL:
+        raise ledger.Invalid(f"{d.get('note_number')}: claims are booked in {FUNCTIONAL}, the note is in "
+                             f"{d['currency']}; a person books it")
+    amount = _money(d, "amount", FUNCTIONAL)
+    claimed = facts.balance(ROLES["claims"][FUNCTIONAL], po_number=d[po_field])
+    if claimed.minor < amount.minor:
+        raise NotReady(f"{d[po_field]}: {claimed} claimed on the books, the note is for {amount}")
+    return amount
+
+
+def _credit_applied(d: dict, facts: Facts) -> dict:
+    """The credit comes off what we owe the supplier on another PO. Waits until that PO's payable
+    exists (its Loaded On Board), so its Balance Paid is the smaller figure."""
+    amount = _claim_on_books(d, facts, "from_po_number")
+    owed = facts.foreign(ROLES["payables"][FUNCTIONAL], po_number=d["po_number"])
+    if owed.minor < amount.minor:
+        raise NotReady(f"{d['po_number']}: {owed} owed on the books, the credit is {amount}")
+    return {"payable": _usd_line(amount, amount),
+            "claims": [{"po_number": d["from_po_number"], "claim": _usd_line(amount, amount)}]}
+
+
+def _claim_rejected(d: dict, facts: Facts) -> dict:
+    """Nobody pays the claim back: the units that did arrive cost what was paid for all of them."""
+    amount = _claim_on_books(d, facts, "po_number")
+    return {"inventory": _usd_line(amount, amount), "claim": _usd_line(amount, amount)}
+
+
 L = LineTemplate
 
 RULES: dict[str, Rule] = {r.type: r for r in (
@@ -301,6 +346,15 @@ RULES: dict[str, Rule] = {r.type: r for r in (
         L("payables", "debit", "payable", currency="currency"),
         L("cash", "credit", "cash", memo="T/T from the bank"),
         L("fx_realized", "variance", "fx", memo="Realized FX: dollars paid minus dollars carried"))),
+    Rule("Supplier Bill Paid", "Bill {bill_ref} paid to {supplier_code}", "paid_on", _bill_paid, (
+        L("payables", "debit", "payable", currency="currency", memo="Bill paid"),
+        L("cash", "credit", "cash", memo="Released in the bank"))),
+    Rule("Supplier Credit Applied", "Debit note {note_number} taken off {po_number}", "applied_on", _credit_applied, (
+        L("payables", "debit", "payable", memo="Credit used against this PO's balance"),
+        L("claims", "credit", "claim", each="claims", memo="Claim settled by the supplier's credit"))),
+    Rule("Supplier Claim Rejected", "Debit note {note_number} rejected", "rejected_on", _claim_rejected, (
+        L("inventory", "debit", "inventory", memo="Short units: the rest carry what was paid"),
+        L("claims", "credit", "claim", memo="Claim dropped"))),
 )}
 
 

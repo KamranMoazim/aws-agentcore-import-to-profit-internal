@@ -223,6 +223,22 @@ TYPES: tuple[ExceptionType, ...] = (
     _T("stock_difference", "inventory", 15, "Warehouse stock differs from the books", "ops", "medium", 24,
        "A recount confirms the difference and an adjustment is posted with its reason.",
        ("stock_adjusted", "no_action_needed")),
+    # Day 14 raises these itself (db/wac_repo.py, lambdas/wac/handler.py) while valuing stock.
+    _T("inventory.receipt_changed", "inventory", 14, "A receipt changed after its stock was valued", "ops", "medium",
+       16, "The warehouse confirms the real count and the layer is adjusted with that reason.",
+       ("stock_adjusted", "no_action_needed")),
+    _T("inventory.split_receipt", "inventory", 14, "A second receipt of a SKU already valued", "ops", "medium", 16,
+       "A person sets the landed cost per unit for the second receipt and the stock is adjusted.",
+       ("stock_adjusted",)),
+    _T("inventory.all_damaged", "inventory", 14, "Every unit received is damaged", "ops", "high", 8,
+       "The damaged units are claimed from the supplier or carrier, or written off with a reason.",
+       ("debit_note", "stock_adjusted")),
+    _T("inventory.oversold", "inventory", 14, "A sale asks for more units than are on hand", "ops", "high", 8,
+       "A recount or a missed receipt explains the gap and stock is adjusted, or the order waits.",
+       ("stock_adjusted", "no_action_needed")),
+    _T("inventory.true_up_refused", "inventory", 14, "A late cost could not be applied to stock", "controller",
+       "high", 8, "The cause is fixed and the cost applied once, or booked to stock by a journal.",
+       ("reposted", "stock_adjusted")),
     # ---- days 16 to 20: ledger and true profit -----------------------------------------------
     # Day 17 raises this itself (db/posting_repo.py) for an event that can never post.
     _T("posting_refused", "ledger", 17, "An event could not be posted to the ledger", "controller", "high", 8,

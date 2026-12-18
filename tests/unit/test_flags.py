@@ -55,7 +55,7 @@ def test_the_revised_invoice_raises_exactly_four_types(revised):
 def test_price_vs_po_counts_what_the_new_lamp_price_costs(revised):
     f = revised["price_vs_po"]
     assert f.amount_minor == 100 * (2280 - 2200) == 8000              # $80.00 on 100 lamps at 22.80
-    assert f.owner_role == "ap_clerk" and f.spec.blocks_payment
+    assert f.owner_role == "buyer" and f.spec.blocks_payment          # the buyer owns supplier invoice problems
     assert "LY-LP-2210: invoiced at 22.80 USD, PO price 22.00 USD" in f.evidence["checks"][0]["message"]
 
 
@@ -65,9 +65,9 @@ def test_quantity_vs_po_counts_the_ten_tables_nobody_ordered(revised):
     assert f.evidence["checks"][0]["path"] == "line_items[0].quantity"
 
 
-def test_incoterm_changed_puts_the_whole_balance_at_stake_and_goes_to_ops(revised):
+def test_incoterm_changed_puts_the_whole_balance_at_stake_and_goes_to_the_buyer(revised):
     f = revised["incoterm_changed"]
-    assert f.owner_role == "ops" and f.amount_minor == 1025300        # balance due 10,253.00
+    assert f.owner_role == "buyer" and f.amount_minor == 1025300        # balance due 10,253.00
     assert "who paid for freight" in f.evidence["checks"][0]["message"]
 
 
@@ -82,7 +82,7 @@ def test_the_copy_with_new_bank_details_raises_the_fraud_signals(copy_with_new_b
 
 def test_payment_terms_changed_is_the_balance_asked_for_early(copy_with_new_bank):
     f = copy_with_new_bank["payment_terms_changed"]
-    assert f.owner_role == "ap_clerk" and f.amount_minor == 968800    # 9,688.00 before loading
+    assert f.owner_role == "buyer" and f.amount_minor == 968800    # 9,688.00 before loading
     assert "asks for money before the PO allows" in f.evidence["checks"][0]["message"]
 
 
@@ -144,5 +144,13 @@ def test_unconfirmed_sku_lines_raise_one_exception_for_ops():
 
 def test_every_mapped_type_exists_and_every_type_has_an_owner():
     assert set(flags.CHECK_TO_TYPE.values()) <= set(flags.TYPES)
-    assert {t.owner_role for t in flags.TYPES.values()} == {"controller", "ap_clerk", "ops"}
+    assert {t.owner_role for t in flags.TYPES.values()} == {"controller", "ap_clerk", "ops", "buyer"}
     assert {t.code for t in flags.TYPES.values() if t.hard_rule} == {"bank_details_changed", "instruction_in_document"}
+    assert {t.owner_role for t in flags.TYPES.values() if t.hard_rule} == {"controller"}
+
+
+def test_day_5_owners_are_day_21s_owners_except_the_hard_rules():
+    from truemargin.exceptions import taxonomy
+    for code, t in flags.TYPES.items():
+        if not t.hard_rule:
+            assert t.owner_role == taxonomy.get(code).owner, code

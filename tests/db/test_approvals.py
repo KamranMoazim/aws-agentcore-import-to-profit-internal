@@ -96,6 +96,50 @@ def test_approving_resolves_it_for_the_person_and_hands_back_the_token(raised):
     assert approvals_repo.approvals(raised, ex_id)[0]["resumed_at"] is not None
 
 
+def day13_note(db, ex_id, number="DN-2026-0001", status="pending_decision"):
+    decided = status in ("approved", "rejected", "applied")
+    db.execute("""INSERT INTO matching.debit_note (note_number, variance_key, exception_id, supplier_code, po_number,
+                      line_no, item_code, sku, invoice_number, currency, invoiced, received, quantity, unit_price_minor,
+                      amount_minor, amount_usd_minor, liability, reason, issue_date, status, draft_pdf_sha256,
+                      draft_pdf_key, drafted_by, decision, settlement, decision_reason, decided_by, decided_at, task_token)
+                  VALUES (:n, :k, :e, 'FSLY', 'PO-1042', 2, 'LY-CER-SAGE', 'LAMP-CER-SAGE', 'LY-CI-260918', 'USD', 100,
+                          95, 5, 2200, 11000, 11000, '{}', 'Five lamps short', DATE '2026-12-03', :s, repeat('a', 64),
+                          'dn/x.pdf', 'arn:aws:sts::123456789012:assumed-role/clerk/ana', :d, :set, :why, :by, :at,
+                          :tok)""",
+               {"n": number, "k": f"test:{number}", "e": ex_id, "s": status,
+                "d": ("reject" if status == "rejected" else "approve_credit") if decided else None,
+                "set": "credit_next_po" if decided and status != "rejected" else None,
+                "why": "Supplier showed all 100 left the factory" if status == "rejected" else None,
+                "tok": "dn-token" if status == "pending_decision" else None,
+                "by": "arn:aws:sts::123456789012:assumed-role/clerk/ben" if decided else None,
+                "at": LATER if decided else None})
+
+
+def test_a_day_13_debit_note_is_decided_on_its_own_screen_not_twice(raised):
+    ex_id, rec, out = waiting(raised)
+    day13_note(raised, ex_id)
+    with pytest.raises(rights.Refused, match="decided on the debit notes screen"):
+        decide(raised, ex_id, ANA, fills={"debit_note_ref": "DN-2026-0001"})
+    assert exceptions_repo.get(raised, ex_id)["status"] == "awaiting_approval"
+    raised.execute("""UPDATE matching.debit_note SET status = 'approved', decision = 'approve_credit',
+                      settlement = 'credit_next_po', task_token = NULL, decided_at = now(),
+                      decided_by = 'arn:aws:sts::123456789012:assumed-role/clerk/ben'""", {})
+    with pytest.raises(rights.Refused, match="debit note is DN-2026-0001, not DN-0007"):
+        decide(raised, ex_id, ANA)
+    res = decide(raised, ex_id, ANA, fills={"debit_note_ref": "DN-2026-0001"})
+    assert res["output"]["details"]["debit_note_ref"] == "DN-2026-0001"
+    assert exceptions_repo.get(raised, ex_id)["status"] == "resolved"
+
+
+def test_a_rejected_day_13_note_cannot_be_approved_here(raised):
+    ex_id, rec, out = waiting(raised)
+    day13_note(raised, ex_id, status="rejected")
+    with pytest.raises(rights.Refused, match="was rejected"):
+        decide(raised, ex_id, ANA, fills={"debit_note_ref": "DN-2026-0001"})
+    assert decide(raised, ex_id, ANA, "reject", note="Supplier proved it shipped all 100")["output"]["decision"] \
+        == "reject"
+
+
 def test_rejecting_sends_it_back_to_the_owner_with_the_reason(raised):
     ex_id, _, _ = waiting(raised)
     with pytest.raises(rights.Refused, match="needs a note"):

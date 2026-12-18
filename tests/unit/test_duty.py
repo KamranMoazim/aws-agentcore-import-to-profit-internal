@@ -337,7 +337,7 @@ def test_the_entry_summary_event_posts_as_day_17_reads_it():
     from truemargin.posting import Event, Journal
     raw = load_json("ledger/shp_1042_events.json")["events"]
     upto = next(i for i, e in enumerate(raw) if e["detail-type"] == ENTRY_SUMMARY_FILED)
-    ours = {**raw[upto], "source": EVENT_SOURCE, "detail": event_detail(form().summary, "SHP-1042")}
+    ours = {**raw[upto], "source": EVENT_SOURCE, "detail": event_detail(form().summary, "SHP-1042", "KCB")}
     j = Journal(rates=rates_by_currency())
     for e in raw[:upto] + [ours]:
         entry = j.post(Event.from_eventbridge(e))
@@ -347,3 +347,4 @@ def test_the_entry_summary_event_posts_as_day_17_reads_it():
     assert debit == credit
     payable = [ln for ln in entry.lines if ln.account.startswith("2") and ln.side.name == "CREDIT"]
     assert sum(ln.amount.minor for ln in payable) == 456934      # 4,474.90 + 69.40 + 25.04 owed to the broker
+    assert {ln.supplier_code for ln in payable} == {"KCB"}         # where day 26's paid bill looks for it

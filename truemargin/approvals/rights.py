@@ -16,8 +16,8 @@ Rules, all checked here before anything is written:
     their own limit (they escalate instead)
   * reject and escalate need a note saying why
 
-The limit is my choice for a small importer: PLAN.md says the AP clerk approves "within limits"
-and the controller approves over-limit exceptions, without a number. It sits next to the decision
+The limit was module 5's pick and Kamran confirmed it on 18 Dec 2026: PLAN.md says the AP clerk
+approves "within limits" and the controller approves over-limit exceptions, without a number. It sits next to the decision
 rights' 1,000.00 USD fleet cap: the system settles less than a clerk, and a clerk less than the controller.
 """
 from __future__ import annotations

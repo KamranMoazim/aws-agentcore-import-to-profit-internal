@@ -410,6 +410,33 @@ def packet(db: Executor, exception_id: int, actor: lifecycle.Actor, *, now: date
 
 # ---- the person's decision ----------------------------------------------------------------------------
 
+DEBIT_NOTE_DECIDED = ("approved", "applied")
+
+
+def one_debit_note_path(db: Executor, exception_id: int, ref: str | None) -> None:
+    """A debit note module 3 drafted (day 13) is decided there and only there: that is where the
+    person who drafted it can't approve it and where the credit is applied to the next PO. An
+    approval here may only record a note that was already approved there, by its own number."""
+    notes = db.execute("""SELECT note_number, status FROM matching.debit_note WHERE exception_id = :e
+                          ORDER BY id DESC""", {"e": exception_id})
+    if ref:
+        other = db.execute("""SELECT note_number, exception_id FROM matching.debit_note WHERE note_number = :n""",
+                           {"n": ref})
+        if other and other[0]["exception_id"] != exception_id:
+            raise rights.Refused(f"debit note {ref} belongs to another exception", "invalid")
+    if not notes:
+        return
+    n = notes[0]
+    if n["status"] == "rejected":
+        raise rights.Refused(f"debit note {n['note_number']} was rejected on the debit notes screen; "
+                             "choose another resolution", "state")
+    if n["status"] not in DEBIT_NOTE_DECIDED:
+        raise rights.Refused(f"debit note {n['note_number']} is decided on the debit notes screen, where the credit "
+                             "is applied; decide it there first", "state")
+    if ref != n["note_number"]:
+        raise rights.Refused(f"this exception's debit note is {n['note_number']}, not {ref}", "invalid")
+
+
 def decide(db: Executor, exception_id: int, actor: lifecycle.Actor, *, decision: str, packet_hash_seen: str,
            note: str = "", fills: dict | None = None, resolution: str | None = None, details: dict | None = None,
            now: datetime | None = None) -> dict:
@@ -447,6 +474,8 @@ def decide(db: Executor, exception_id: int, actor: lifecycle.Actor, *, decision:
         if result is not None:
             risk, _ = at_risk(tx, row)
             rights.edit_within_limit(actor.roles, approved_usd(result.details, row, risk))
+            if result.resolution == "debit_note":
+                one_debit_note_path(tx, row["id"], (result.details or {}).get("debit_note_ref"))
         kind = rights.RECORD_KIND[decision]
         body = {"kind": kind, "decision": decision, "exceptionId": row["id"], "exceptionType": row["type"],
                 "proposalRecordId": proposal["id"], "proposalHash": proposal["hash"], "approvalId": a["id"],

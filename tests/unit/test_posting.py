@@ -299,3 +299,67 @@ def test_the_put_events_file_matches_the_events():
     put = load_json("ledger/put_events_shp_1042.json")
     assert [(p["Source"], p["DetailType"], json.loads(p["Detail"])) for p in put] == \
         [(e["source"], e["detail-type"], e["detail"]) for e in raw]
+
+
+# ---- the module-6 links: day 26's paid bills and day 13's debit notes ----------------------------
+
+def later(detail_type, detail):
+    return Event.from_eventbridge({"id": "eb-" + detail["event_id"], "source": "truemargin",
+                                   "detail-type": detail_type, "detail": detail})
+
+
+BWF_PAID = {"event_id": "pay:PR-2026-12-30:BWF-INV-26-4471", "bill_ref": "BWF-INV-26-4471", "supplier_code": "BWF",
+            "currency": "USD", "amount": "4485.00", "paid_on": "2026-12-30"}
+NOTE = {"note_number": "DN-2026-0001", "supplier_code": "FSLY", "shipment_ref": "SHP-1042", "currency": "USD",
+        "amount": "110.00"}
+APPLIED = {"event_id": "DN-2026-0001:applied:PO-1044", **NOTE, "from_po_number": "PO-1042", "po_number": "PO-1044",
+           "applied_on": "2027-01-12"}
+REJECTED = {"event_id": "DN-2026-0001:rejected", **NOTE, "po_number": "PO-1042", "rejected_on": "2027-01-05",
+            "reason": "Supplier says all 100 left the factory"}
+NEXT_PO = {"event_id": "bl:BWFSZX27010411", "shipment_ref": "SHP-1044", "bl_number": "BWFSZX27010411",
+           "on_board_date": "2027-01-10",
+           "pos": [{"po_number": "PO-1044", "supplier_code": "FSLY", "currency": "USD", "goods_value": "9000.00",
+                    "deposit": "0.00"}]}
+
+
+def test_a_paid_freight_bill_clears_what_is_owed_the_forwarder():
+    j = journal()
+    j.post(later("Supplier Bill Paid", BWF_PAID))
+    assert lines_of(j.entries[-1]) == [("2000", D, usd("4485.00")), ("1000", C, usd("4485.00"))]
+    assert bal(j, "2000", supplier_code="BWF") == usd("0.00")
+
+
+def test_a_bill_paid_before_it_is_booked_waits_and_a_foreign_currency_bill_is_refused():
+    with pytest.raises(posting.NotReady, match="isn't booked yet"):
+        journal(7).post(later("Supplier Bill Paid", BWF_PAID))
+    with pytest.raises(ledger.Invalid, match="bills are paid in USD"):
+        journal().post(later("Supplier Bill Paid", BWF_PAID | {"currency": "CNY"}))
+
+
+def test_a_rejected_claim_puts_the_short_lamps_cost_back_on_the_lamps_that_came():
+    j = journal()
+    j.post(later("Supplier Claim Rejected", REJECTED))
+    assert lines_of(j.entries[-1]) == [("1310", D, usd("110.00")), ("1320", C, usd("110.00"))]
+    assert bal(j, "1320") == usd("0.00")
+    with pytest.raises(posting.NotReady, match="claimed on the books"):
+        j.post(later("Supplier Credit Applied", APPLIED))                     # nothing left to apply
+
+
+def test_a_credit_comes_off_the_next_po_once_that_po_is_owed():
+    j = journal()
+    with pytest.raises(posting.NotReady, match="PO-1044"):
+        j.post(later("Supplier Credit Applied", APPLIED))                     # PO-1044 isn't loaded yet
+    j.post(later("Loaded On Board", NEXT_PO))
+    j.post(later("Supplier Credit Applied", APPLIED))
+    e = j.entries[-1]
+    assert lines_of(e) == [("2000", D, usd("110.00")), ("1320", C, usd("110.00"))]
+    assert [(ln.po_number, ln.supplier_code) for ln in e.lines] == [("PO-1044", "FSLY"), ("PO-1042", "FSLY")]
+    assert bal(j, "1320") == usd("0.00")
+    assert facts(j.entries).foreign("2000", po_number="PO-1044") == usd("8890.00")
+
+
+def test_a_credit_waits_for_the_receipt_that_books_the_claim():
+    j = journal(6)
+    j.post(later("Loaded On Board", NEXT_PO))
+    with pytest.raises(posting.NotReady, match="claimed on the books"):
+        j.post(later("Supplier Credit Applied", APPLIED))

@@ -32,10 +32,12 @@ Found by the check, reported in every pack under `notCoveredByHash`, and not fix
 
 The fix belongs to module 5: hash a canonical object of the columns plus the body, with a version field so old records verify under the old rule.
 
+**Fixed 18 Dec 2026 (ADR 0031).** The hash now covers `{v: 2, exceptionId, kind, actor, actorKind, evidence, body}`; `created_at` stays out (the body's `at` repeats it and the check compares them). Nothing had been written under the old rule outside tests, so there is no version-1 fallback. `notCoveredByHash` is now empty for every kind.
+
 ## Consequences
 
 - COMPLIANCE cannot be undone. A bucket deployed with 2,557 days holds its packs, and costs their storage, for seven years, and CloudFormation cannot delete the stack's bucket while it holds locked objects. `-c evidence_retention_days=1` is there for a trial deploy.
 - The monthly Lambda reads the whole decision log each run. At this importer's volume (a few hundred records a month) that is nothing; at a much larger one the check should start from the anchor.
 - The pack of the 1st usually says "not ready": the fixes are posted after it. That is the point; the final pack shows what changed.
-- The close found a real gap: day 26 releases a supplier bill payment (`Supplier Bill Paid`) and no posting rule books it, so the cash leaves the bank and not the ledger. The close reports it as a fix each month until a rule exists.
+- The close found a real gap: day 26 releases a supplier bill payment (`Supplier Bill Paid`) and no posting rule books it, so the cash leaves the bank and not the ledger. Since 18 Dec 2026 day 17 posts it (ADR 0031); the close still reports a released payment whose entry is missing.
 - [confirm] Nothing here ran on AWS: the Object Lock bucket, the bucket policy denies, the checksum upload, AppConfig's list and get calls, and the schedule are checked against the synthesized template and fakes only.

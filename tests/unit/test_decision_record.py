@@ -17,9 +17,11 @@ def chain(n: int) -> list[dict]:
     out, prev = [], dr.GENESIS
     for i in range(n):
         b = {k: (v.isoformat() if isinstance(v, datetime) else v) for k, v in body(i).items()}
-        h = dr.chain_hash(prev, b)
-        out.append({"prev_hash": prev, "hash": h, "body": b})
-        prev = h
+        row = {"exception_id": i, "kind": "proposal", "actor": "agent:triage", "actor_kind": "agent",
+               "evidence": ["variance:3"], "prev_hash": prev, "body": b}
+        row["hash"] = dr.chain_hash(prev, dr.sealed_row(row))
+        out.append(row)
+        prev = row["hash"]
     return out
 
 
@@ -56,8 +58,19 @@ def test_a_removed_record_breaks_the_chain_where_it_was():
 def test_a_record_rewritten_with_a_fresh_hash_still_breaks_the_next_link():
     c = chain(4)
     c[1]["body"]["resolution"] = "debit_note"
-    c[1]["hash"] = dr.chain_hash(c[1]["prev_hash"], c[1]["body"])
+    c[1]["hash"] = dr.chain_hash(c[1]["prev_hash"], dr.sealed_row(c[1]))
     assert dr.first_break(c) == 2
+
+
+def test_the_columns_beside_the_body_are_in_the_hash_too():
+    for col, val in (("exception_id", 99), ("kind", "approval"), ("actor", "user:ana@example.com"),
+                     ("actor_kind", "person"), ("evidence", [])):
+        c = chain(3)
+        c[1][col] = val
+        assert dr.first_break(c) == 1, col
+    c = chain(3)
+    c[1]["evidence"] = ["variance:3", "variance:3"]          # order and repeats don't change what was cited
+    assert dr.first_break(c) is None
 
 
 @given(st.integers(min_value=1, max_value=12), st.data())

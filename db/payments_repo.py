@@ -220,9 +220,16 @@ def _run(db: Executor, run_ref: str, lock: bool = False) -> dict:
 
 
 def requests(db: Executor, run_id: int, statuses: tuple[str, ...] | None = None, lock: bool = False) -> list[dict]:
+    # ledger_code: the payee's supplier code in the books (its master.supplier, else the vendor the
+    # QuickBooks sync maps by name, as day 9 names the forwarder), so a paid bill clears the payable
+    # that Freight Billed or Entry Summary Filed booked under that code.
     sql = """SELECT q.*, p.code AS payee_code, p.name AS payee_name, a.version AS account_version,
-                    a.mercury_recipient_id, a.account_last4, a.routing_last4
+                    a.mercury_recipient_id, a.account_last4, a.routing_last4,
+                    COALESCE(sup.code, (SELECT vm.supplier_code FROM integration.qbo_vendor_map vm
+                                        WHERE lower(vm.qbo_name) = lower(p.name)
+                                        ORDER BY vm.supplier_code LIMIT 1), p.code) AS ledger_code
              FROM ops.payment_request q JOIN ops.payee p ON p.id = q.payee_id
+             LEFT JOIN master.supplier sup ON sup.id = p.supplier_id
              LEFT JOIN ops.payee_account a ON a.id = q.payee_account_id
              WHERE q.run_id = :r"""
     params: dict[str, Any] = {"r": run_id}

@@ -56,7 +56,7 @@ def test_the_untouched_chain_passes_and_module_5_agrees(log):
     rep = check(log)
     assert rep.intact and rep.records == 9 and rep.head.record_id == 9
     assert triage_repo.verify_chain(log)["intact"] is True
-    assert rep.uncovered["proposal"] == {"actor_kind": 4}
+    assert rep.uncovered == {}
 
 
 def test_the_log_refuses_an_update_or_delete_without_superuser_tricks(log):
@@ -89,12 +89,12 @@ def test_a_reordered_row_is_found(log):
     assert found(check(log)) == [(4, "out_of_order"), (5, "out_of_order"), (6, "out_of_order")]
 
 
-def test_a_column_the_body_repeats_is_found_and_one_it_does_not_is_the_gap(log):
+def test_a_changed_column_is_found_whether_or_not_the_body_repeats_it(log):
     tamper(log, "UPDATE ops.decision_record SET actor = 'user:ana@example.com' WHERE id = 4",
            "UPDATE ops.decision_record SET actor_kind = 'person' WHERE id = 1")
     rep = check(log)
-    assert found(rep) == [(4, "column_differs")]            # the actor_kind change on record 1 is not seen
-    assert triage_repo.verify_chain(log)["intact"] is True  # module 5's own check sees neither
+    assert found(rep) == [(1, "content_changed"), (4, "column_differs"), (4, "content_changed")]
+    assert triage_repo.verify_chain(log)["firstBrokenId"] == 1  # module 5's own check sees it too
 
 
 def test_cutting_the_newest_records_needs_last_months_anchor(log):
@@ -130,7 +130,7 @@ def test_released_payments_carry_the_ledger_key_their_event_posts_under(pay, pg_
     deposits = [p for p in got if p.run_ref == "PR-2026-09-04"]
     assert deposits and all(p.ledger_key and p.ledger_key.startswith("event:truemargin:PR-2026-09-04:") for p in deposits)
     bills = [p for p in got if p.source_ref in {r.split(":", 2)[2] for r in released}]
-    assert bills and all(p.ledger_key is None for p in bills)          # day 26 has no posting rule for a paid bill
+    assert bills and all(p.ledger_key == f"event:truemargin:{p.run_ref}:{p.source_ref}" for p in bills)  # Supplier Bill Paid
     runs = evidence_repo.payment_runs(pay, f"{to:%Y-%m}")
     assert {r["run_ref"] for r in runs["runs"]} >= {"PR-2026-11-02"} and runs["events"]
 

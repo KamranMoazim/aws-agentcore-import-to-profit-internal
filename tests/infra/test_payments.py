@@ -272,7 +272,7 @@ class Bank:
         if self.pending > 0:
             self.pending -= 1
             return {"open": 1, "released": [], "attempts": n, "closed": False}
-        return {"open": 0, "released": [{"source": "truemargin.payments", "detail_type": "Supplier Bill Paid",
+        return {"open": 0, "released": [{"source": "truemargin", "detail_type": "Supplier Bill Paid",
                                          "detail": {"payment_ref": "BILL/KEYSTONE/KCB264471", "amount": "510.00"}}],
                 "attempts": n, "closed": True}
 
@@ -289,7 +289,7 @@ def test_walk_submit_wait_check_release_announce_done():
     assert trace == ["SubmitToBank", "StartChecks", "CheckBank", "AnnounceReleased", "AllSettled?",
                      "WaitForRelease", "CheckBank", "AnnounceReleased", "AllSettled?",
                      "WaitForRelease", "CheckBank", "AnnounceReleased", "AnnouncePayment", "AllSettled?", "Done"]
-    assert bank.announced == [{"Source": "truemargin.payments", "DetailType": "Supplier Bill Paid",
+    assert bank.announced == [{"Source": "truemargin", "DetailType": "Supplier Bill Paid",
                                "Detail": {"payment_ref": "BILL/KEYSTONE/KCB264471", "amount": "510.00"}}]
     assert out["check"]["open"] == 0
 

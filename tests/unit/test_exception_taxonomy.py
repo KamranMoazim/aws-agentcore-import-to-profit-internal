@@ -102,3 +102,13 @@ def test_missing_fields_names_what_the_resolution_needs():
     assert taxonomy.missing_fields("debit_note", {"debit_note_ref": "DN-1", "amount_minor": 11000,
                                                   "currency": "USD"}) == []
     assert taxonomy.missing_fields("made_up", {}) == ["unknown resolution 'made_up'"]
+
+
+def test_every_type_the_code_raises_by_name_is_in_the_taxonomy():
+    """Types raised directly (not through a check) must be here too, or they'd be decided as unclassified."""
+    root = Path(__file__).resolve().parents[2]
+    raised = set()
+    for f in [*root.glob("db/*.py"), *root.glob("lambdas/*/handler.py")]:
+        raised |= set(re.findall(r'type_="([a-z_.]+)"', f.read_text()))
+    assert raised >= {"inventory.oversold", "inventory.true_up_refused"}
+    assert raised <= set(taxonomy.BY_CODE)

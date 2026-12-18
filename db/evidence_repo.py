@@ -103,8 +103,9 @@ def debit_notes(db: Executor, to: date) -> list[close.DebitNote]:
 
 
 def payments(db: Executor, to: date) -> list[close.Payment]:
-    """Day 26's requests with their run's approval; released PO instalments post under the key the
-    posting rules give them (event:<event_id>); a paid bill has no posting rule yet."""
+    """Day 26's requests with their run's approval. A released request posts under the key the posting
+    rules give its event (event:<event_id>): Deposit Paid or Balance Paid for a PO instalment,
+    Supplier Bill Paid for a bill."""
     rows = db.execute("""
         SELECT r.run_ref, q.source_ref, p.name AS payee, q.amount_minor, q.currency, q.status,
                r.approved_at, q.released_at, q.idempotency_key
@@ -112,10 +113,8 @@ def payments(db: Executor, to: date) -> list[close.Payment]:
         WHERE r.approved_at IS NOT NULL AND r.approved_at::date <= :to ORDER BY q.id""", {"to": to})
     out = []
     for r in rows:
-        bill = str(r["source_ref"]).startswith("BILL/")
         out.append(close.Payment(r["run_ref"], r["source_ref"], r["payee"], Money(int(r["amount_minor"]), r["currency"].strip()),
-                                 r["status"], _d(r["approved_at"]), _d(r["released_at"]),
-                                 None if bill else f"event:{r['idempotency_key']}"))
+                                 r["status"], _d(r["approved_at"]), _d(r["released_at"]), f"event:{r['idempotency_key']}"))
     return out
 
 

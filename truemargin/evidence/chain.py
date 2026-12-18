@@ -3,8 +3,9 @@
 Module 5 (day 22, truemargin/triage/decision_record.py and db/triage_repo.append) writes
 ops.decision_record as one chain in id order:
 
-    hash = sha256( prev_hash (64 hex, ASCII) + "\\n" + canonical(body) )
-    canonical(body) = JSON, keys sorted, separators (",", ":"), UTF-8, datetimes as ISO text
+    hash = sha256( prev_hash (64 hex, ASCII) + "\\n" + canonical(sealed) )
+    sealed = {"v": 2, "exceptionId", "kind", "actor", "actorKind", "evidence" (sorted, unique), "body"}
+    canonical(x) = JSON, keys sorted, separators (",", ":"), UTF-8, datetimes as ISO text
     the first record's prev_hash is 64 zeros
 
 This file computes the same hash independently (a test ties it to module 5's function), so the
@@ -50,8 +51,18 @@ def canonical(body: dict) -> bytes:
                       default=default).encode("utf-8")
 
 
-def record_hash(prev_hash: str, body: dict) -> str:
-    return hashlib.sha256(prev_hash.encode("ascii") + b"\n" + canonical(body)).hexdigest()
+def record_hash(prev_hash: str, payload: dict) -> str:
+    return hashlib.sha256(prev_hash.encode("ascii") + b"\n" + canonical(payload)).hexdigest()
+
+
+# Columns the hash itself covers (with the body), so editing one breaks the chain.
+SEALED = ("exception_id", "kind", "actor", "actor_kind", "evidence")
+
+
+def sealed(r: dict) -> dict:
+    """The hashed content of a row, written out here again so the check doesn't trust module 5's code."""
+    return {"v": 2, "exceptionId": int(r["exception_id"]), "kind": r["kind"], "actor": r["actor"],
+            "actorKind": r["actor_kind"], "evidence": sorted(set(r.get("evidence") or [])), "body": r["body"]}
 
 
 @dataclass(frozen=True)
@@ -95,7 +106,8 @@ class Report:
                 "head": self.head.as_dict() if self.head else None,
                 "findings": [f.as_dict() for f in self.findings],
                 "notCoveredByHash": self.uncovered,
-                "definition": "sha256(prev_hash + '\\n' + canonical JSON of body); genesis 64 zeros"}
+                "definition": "sha256(prev_hash + '\\n' + canonical JSON of {v: 2, exceptionId, kind, actor, "
+                              "actorKind, evidence, body}); genesis 64 zeros"}
 
 
 def _iso(v) -> str:
@@ -119,7 +131,8 @@ def _column_checks(r: dict) -> tuple[list[Finding], list[str]]:
     for col in COLUMNS:
         keys = [k for k in BODY_KEYS[col] if k in body]
         if not keys or col not in r:
-            uncovered.append(col)
+            if col not in SEALED:
+                uncovered.append(col)
             continue
         val, inner = r[col], body[keys[0]]
         if col == "evidence":
@@ -148,7 +161,7 @@ def verify(records: list[dict], anchor: Anchor | None = None) -> Report:
             else:
                 rep.findings.append(Finding(r["id"], "record_missing",
                                             "links to a hash no record has: a record before it was removed or rewritten"))
-        if record_hash(r["prev_hash"], r["body"]) != r["hash"]:
+        if record_hash(r["prev_hash"], sealed(r)) != r["hash"]:
             rep.findings.append(Finding(r["id"], "content_changed",
                                         "its content no longer gives its stored hash: it was edited after it was written"))
         cols, uncovered = _column_checks(r)

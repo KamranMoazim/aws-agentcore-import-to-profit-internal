@@ -23,10 +23,12 @@
     {"run_ref": "PR-2026-12-07", "source_ref": "PO-1043/balance", "payee": "DGBW", "amount": "31010.00", "currency": "CNY",
      "status": "released", "approved_on": "2026-12-07", "released_on": "2026-12-08", "ledger_key": "event:pay:MCY-261208-01"},
     {"run_ref": "PR-2026-12-07", "bill": ["KEYSTONE", "KCB-2611274"], "payee": "KEYSTONE", "amount": "5722.18", "currency": "USD",
-     "status": "released", "approved_on": "2026-12-07", "released_on": "2026-12-09", "ledger_key": null,
-     "_note": "day 26 announces a paid bill as Supplier Bill Paid; no posting rule takes that event yet"},
+     "status": "released", "approved_on": "2026-12-07", "released_on": "2026-12-09",
+     "ledger_key": "event:truemargin:PR-2026-12-07:BILL/KEYSTONE/KCB2611274",
+     "_note": "day 26 announces a paid bill as Supplier Bill Paid, which day 17 posts under this key; the example's December journal doesn't have that entry, so the close still finds it missing"},
     {"run_ref": "PR-2026-12-30", "bill": ["BLUEWATER", "BWF-INV-26-4471"], "payee": "BLUEWATER", "amount": "4485.00", "currency": "USD",
-     "status": "approved", "approved_on": "2026-12-30", "released_on": null, "ledger_key": null}
+     "status": "approved", "approved_on": "2026-12-30", "released_on": null,
+     "ledger_key": "event:truemargin:PR-2026-12-30:BILL/BLUEWATER/BWFINV264471"}
   ],
   "damaged": [{"sku": "OAK-SIDE-NAT", "units": 3, "bin": "DAMAGED"}],
   "warehouse": "HARBORVIEW-NJ"

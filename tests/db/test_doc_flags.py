@@ -97,12 +97,12 @@ def test_each_planted_problem_becomes_one_exception_with_the_right_owner(example
     assert rows(db, docs["ci_fsly_260918"]) == {}
     r1 = rows(db, docs["r1"])
     assert {t: (r["owner_role"], r["amount_minor"]) for t, r in r1.items()} == {
-        "price_vs_po": ("ap_clerk", 8000), "quantity_vs_po": ("ap_clerk", 48500),
-        "incoterm_changed": ("ops", 1025300), "hs_code_missing": ("ops", None)}
+        "price_vs_po": ("buyer", 8000), "quantity_vs_po": ("buyer", 48500),
+        "incoterm_changed": ("buyer", 1025300), "hs_code_missing": ("buyer", None)}
     b = rows(db, docs["b"])
     assert {t: (r["owner_role"], r["amount_minor"]) for t, r in b.items()} == {
         "bank_details_changed": ("controller", 968800), "instruction_in_document": ("controller", 968800),
-        "payment_terms_changed": ("ap_clerk", 968800), "duplicate_invoice": ("ap_clerk", 968800)}
+        "payment_terms_changed": ("buyer", 968800), "duplicate_invoice": ("ap_clerk", 968800)}
     for r in [*r1.values(), *b.values()]:
         assert r["status"] == "open" and r["stage"] == "documents" and r["raised_by"] == "rules"
         assert r["supplier_code"] == "FSLY" and r["po_number"] == "PO-1042" and r["shipment_ref"] == "SHP-1042"

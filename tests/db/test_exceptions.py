@@ -103,9 +103,10 @@ def test_age_and_sla_are_in_business_hours(example):
 # Day 12's six come from its own match, in the test after that. The every-type test covers the rest.
 DAY_6 = {"tracking_failed", "milestone_overdue", "demurrage_incurred", "detention_incurred", "shipment_delayed"}
 DAY_12 = {t.code for t in taxonomy.TYPES if t.day == 12}
+DAY_14 = {t.code for t in taxonomy.TYPES if t.code.startswith("inventory.")}   # stock valuation raises its own
 NOT_IN_THE_RUNNING_EXAMPLE = {"receiving_short_in_transit", "receiving_not_on_asn", "unclassified",
                               "sales_refused", "entry_summary_unreadable", "freight_bill_unreadable",
-                              "instruction_in_document"} | DAY_6 | DAY_12
+                              "instruction_in_document"} | DAY_6 | DAY_12 | DAY_14
 
 
 def test_every_type_from_day_2_to_day_20_appears_with_an_owner_and_an_age(example):
