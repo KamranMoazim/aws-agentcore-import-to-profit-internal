@@ -24,6 +24,8 @@ The public repo is a **copy, not a fork**. It starts with one fresh commit. None
 | `docs/adr/`, `docs/diagrams/`, `docs/examples/` | Yes | None |
 | `docs/articles/` (30 articles, covers, LinkedIn posts) | Yes | Delete the "[Before posting: ...]" line from each article |
 | `docs/public-release.md` | Yes | It's part of day 30's story |
+| `docs/testing.md`, `docs/articles/images/` | Yes | Screenshots cropped first (see testing.md) |
+| `docs/test-runs/` | Your choice | The pytest summaries are fine. `aws-outputs.txt` is ignored by git and never goes |
 | `PLAN.md`, `README.md` | Yes | Replace the private repo names |
 | `docs/public-repo-migration.md` (this page) | **No** | It's your own runbook |
 | Git history | **No** | Fresh `git init` |
