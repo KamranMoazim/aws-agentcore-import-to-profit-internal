@@ -8,7 +8,7 @@ A step-by-step guide for making the public copy. [public-release.md](public-rele
 | --- | --- |
 | Private repo (stays private, keeps its history) | `KamranMoazim/aws-agentcore-import-to-profit-internal` |
 | Public repo (to create) | `KamranMoazim/aws-agentcore-import-to-profit` |
-| Scanner result on main today | remove 0, scrub 63, review 104. One scrub hit is this page, which is not copied, so the copy starts at 62 |
+| Scanner result on main today | remove 0, scrub 63, review 105. One scrub hit is this page, which is not copied, so the copy starts at 62 |
 
 The public repo is a **copy, not a fork**. It starts with one fresh commit. None of the private history goes with it, because anything removed in a later commit is still readable in an earlier one.
 
@@ -43,11 +43,11 @@ The scanner fails until all of these are gone.
 | EventBridge `account` field `111111111111` in the Shopify fixture | 6 | `111122223333` (AWS's documentation account) |
 | Private repo names in `PLAN.md` | 4 | `aws-agentcore-import-to-profit`, and "CartLock" without the `-internal` repo name |
 
-## What a person decides (review, 104)
+## What a person decides (review, 105)
 
 These don't fail the scan, but each needs a look.
 
-- **Email addresses (25).** Made-up supplier and forwarder names at `.com` and `.cn` domains that could belong to someone real. Change the domain to `.example`, for example `accounts@foshan-lianyi.example`.
+- **Email addresses (26).** Made-up supplier and forwarder names at `.com` and `.cn` domains that could belong to someone real. Change the domain to `.example`, for example `accounts@foshan-lianyi.example`.
 - **Shop domains (12).** `*.myshopify.com` names. Change to a name you're sure nobody owns, or keep if the test needs the Shopify format and the name is clearly made up.
 - **Integration fixtures (67).** Every one was written by hand or by a script in `scripts/`. Add a note near the top of each file that says so, such as `"_note": "synthetic, written by hand"`, and the scanner marks it keep.
 
